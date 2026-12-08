@@ -1,0 +1,696 @@
+id,class,file,lat,lon,worldcover_purity,source,worldcover_shares,human_check,pixels_filled
+BD_00003,AnnualCrop,AnnualCrop/BD_00003.tif,23.06817259345697,90.32193361253053,0.797,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00004,AnnualCrop,AnnualCrop/BD_00004.tif,23.052002918342822,91.28852085824315,0.996,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00005,AnnualCrop,AnnualCrop/BD_00005.tif,23.22986934459849,91.14658704335227,0.776,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00009,AnnualCrop,AnnualCrop/BD_00009.tif,25.71101615933661,88.95649438066886,0.739,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00011,AnnualCrop,AnnualCrop/BD_00011.tif,24.958227951244446,88.73011892907073,0.732,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00012,AnnualCrop,AnnualCrop/BD_00012.tif,24.2521521379265,89.52782290136889,0.869,WorldCover majority class (>=70% of tile),,correct,0
+BD_00014,AnnualCrop,AnnualCrop/BD_00014.tif,24.55757933452714,88.55045587224686,0.833,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00017,AnnualCrop,AnnualCrop/BD_00017.tif,24.613274882142548,92.02154613008469,0.773,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00018,AnnualCrop,AnnualCrop/BD_00018.tif,22.938815192543764,90.2321020841186,0.744,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00019,AnnualCrop,AnnualCrop/BD_00019.tif,23.380786312330564,90.4387145994661,0.837,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00023,AnnualCrop,AnnualCrop/BD_00023.tif,24.60069846816488,91.88140894576202,0.758,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00028,AnnualCrop,AnnualCrop/BD_00028.tif,23.84970689064096,88.92954492214528,0.755,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00029,AnnualCrop,AnnualCrop/BD_00029.tif,24.559375965095377,91.66581327757336,0.746,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00031,AnnualCrop,AnnualCrop/BD_00031.tif,25.096568504998856,90.96692398652834,0.76,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00032,AnnualCrop,AnnualCrop/BD_00032.tif,24.665377168621482,90.29857741514343,0.949,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00034,AnnualCrop,AnnualCrop/BD_00034.tif,22.65854082389847,91.37835238665508,0.748,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00035,AnnualCrop,AnnualCrop/BD_00035.tif,25.110941549544762,91.39272543120103,0.79,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00039,AnnualCrop,AnnualCrop/BD_00039.tif,24.063505928261407,89.50267007341353,0.794,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00043,AnnualCrop,AnnualCrop/BD_00043.tif,22.17165393990569,90.95255094198245,0.739,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00045,AnnualCrop,AnnualCrop/BD_00045.tif,24.771378372147588,88.90439209418992,0.925,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00055,AnnualCrop,AnnualCrop/BD_00055.tif,25.642744197743525,88.96008764180533,0.731,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00056,AnnualCrop,AnnualCrop/BD_00056.tif,21.941685227171092,90.2105425172997,0.949,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00057,AnnualCrop,AnnualCrop/BD_00057.tif,24.115608214740334,89.74521520012581,0.943,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00062,AnnualCrop,AnnualCrop/BD_00062.tif,24.774971633284068,89.44158463409343,0.922,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00067,AnnualCrop,AnnualCrop/BD_00067.tif,25.826000515703903,88.686999795433,0.786,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00070,AnnualCrop,AnnualCrop/BD_00070.tif,23.104105204821757,89.60328138523494,0.706,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00071,AnnualCrop,AnnualCrop/BD_00071.tif,25.12351796352244,89.81169053115065,0.723,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00072,AnnualCrop,AnnualCrop/BD_00072.tif,23.94313168018939,89.23317548817766,0.962,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00074,AnnualCrop,AnnualCrop/BD_00074.tif,25.843966821386296,89.18646309340346,0.995,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00078,AnnualCrop,AnnualCrop/BD_00078.tif,25.13429774693187,89.6895196525104,0.788,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00081,AnnualCrop,AnnualCrop/BD_00081.tif,24.85582000885482,89.17927657113052,0.753,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00084,AnnualCrop,AnnualCrop/BD_00084.tif,24.22520267940292,91.28852085824315,0.834,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00088,AnnualCrop,AnnualCrop/BD_00088.tif,24.90612566476551,88.9169685081676,0.805,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00092,AnnualCrop,AnnualCrop/BD_00092.tif,23.206513147211382,90.08477837752298,0.896,WorldCover majority class (>=70% of tile),,not sampled,1
+BD_00094,AnnualCrop,AnnualCrop/BD_00094.tif,25.384029395917103,89.30863397204371,0.826,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00096,AnnualCrop,AnnualCrop/BD_00096.tif,24.350966819179654,89.39487223931917,0.736,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00097,AnnualCrop,AnnualCrop/BD_00097.tif,24.776768263852304,91.85805274837492,0.96,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00099,AnnualCrop,AnnualCrop/BD_00099.tif,25.696643114790696,89.13436080692452,0.775,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00101,AnnualCrop,AnnualCrop/BD_00101.tif,23.35743011494346,89.14873385147047,0.737,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00102,AnnualCrop,AnnualCrop/BD_00102.tif,22.680100390717342,91.35858945040445,0.754,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00108,AnnualCrop,AnnualCrop/BD_00108.tif,25.551116038763332,88.97805394748775,0.745,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00111,AnnualCrop,AnnualCrop/BD_00111.tif,24.98338077919979,88.64028740065879,0.979,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00114,AnnualCrop,AnnualCrop/BD_00114.tif,24.854023378286584,91.88679883746676,0.707,WorldCover majority class (>=70% of tile),,correct,0
+BD_00116,AnnualCrop,AnnualCrop/BD_00116.tif,24.347373558043174,88.52889630542796,0.803,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00119,AnnualCrop,AnnualCrop/BD_00119.tif,24.08686212564851,88.76784817100378,0.8,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00121,AnnualCrop,AnnualCrop/BD_00121.tif,25.732575726155474,88.89900220248524,0.856,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00125,AnnualCrop,AnnualCrop/BD_00125.tif,24.854023378286584,89.96260749888273,0.796,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00128,AnnualCrop,AnnualCrop/BD_00128.tif,24.435408455886886,92.01435960781174,0.72,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00131,AnnualCrop,AnnualCrop/BD_00131.tif,24.545002920549464,91.32265683903967,0.823,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00132,AnnualCrop,AnnualCrop/BD_00132.tif,22.73579593833275,89.91769173467674,0.847,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00133,AnnualCrop,AnnualCrop/BD_00133.tif,25.694846484222452,88.50554010804086,0.703,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00135,AnnualCrop,AnnualCrop/BD_00135.tif,23.425702076536545,89.60507801580314,0.726,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00140,AnnualCrop,AnnualCrop/BD_00140.tif,24.46774780611519,88.55225250281507,0.958,WorldCover majority class (>=70% of tile),,correct,0
+BD_00142,AnnualCrop,AnnualCrop/BD_00142.tif,24.27910159645009,89.27449799124719,0.991,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00143,AnnualCrop,AnnualCrop/BD_00143.tif,23.83892710723152,90.75851484061263,0.953,WorldCover majority class (>=70% of tile),,unsure,0
+BD_00147,AnnualCrop,AnnualCrop/BD_00147.tif,26.050579336733783,88.30072422326162,0.903,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00150,AnnualCrop,AnnualCrop/BD_00150.tif,23.741909056546618,89.468534092617,0.772,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00153,AnnualCrop,AnnualCrop/BD_00153.tif,24.33300051349726,91.42506478142928,0.945,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00159,AnnualCrop,AnnualCrop/BD_00159.tif,24.719276085668653,90.85912615243399,0.927,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00160,AnnualCrop,AnnualCrop/BD_00160.tif,23.6215348084746,89.02476634226196,0.76,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00166,AnnualCrop,AnnualCrop/BD_00166.tif,24.9330751232891,91.79696730905482,0.708,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00171,AnnualCrop,AnnualCrop/BD_00171.tif,24.29527127156424,90.97590713936955,0.799,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00173,AnnualCrop,AnnualCrop/BD_00173.tif,24.045539622579014,91.19150280755827,0.713,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00174,AnnualCrop,AnnualCrop/BD_00174.tif,24.56117259566362,88.69777957884247,0.957,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00177,AnnualCrop,AnnualCrop/BD_00177.tif,25.592438541832827,89.46134757034406,0.838,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00178,AnnualCrop,AnnualCrop/BD_00178.tif,24.954634690107966,88.57740533077043,0.863,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00179,AnnualCrop,AnnualCrop/BD_00179.tif,23.91977548280228,90.03986261331698,0.815,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00180,AnnualCrop,AnnualCrop/BD_00180.tif,24.79832783067117,89.80989390058244,0.852,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00183,AnnualCrop,AnnualCrop/BD_00183.tif,24.967211104085642,90.32912013480347,0.879,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00187,AnnualCrop,AnnualCrop/BD_00187.tif,23.048409657206342,88.93673144441823,0.983,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00188,AnnualCrop,AnnualCrop/BD_00188.tif,25.04626284908816,89.21161592135883,0.769,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00189,AnnualCrop,AnnualCrop/BD_00189.tif,23.72214612029599,89.83684335910601,0.999,WorldCover majority class (>=70% of tile),,correct,1
+BD_00192,AnnualCrop,AnnualCrop/BD_00192.tif,25.105551657840046,92.06825852485889,0.759,WorldCover majority class (>=70% of tile),,correct,0
+BD_00195,AnnualCrop,AnnualCrop/BD_00195.tif,24.374323016566755,91.46638728449881,0.973,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00197,AnnualCrop,AnnualCrop/BD_00197.tif,24.97978751806332,91.52387946268249,0.705,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00201,AnnualCrop,AnnualCrop/BD_00201.tif,25.96254443889007,88.11567127473302,0.764,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00215,AnnualCrop,AnnualCrop/BD_00215.tif,22.705253218672688,90.73156538208906,0.818,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00216,AnnualCrop,AnnualCrop/BD_00216.tif,24.737242391351046,88.94391796669117,0.709,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00217,AnnualCrop,AnnualCrop/BD_00217.tif,21.875209896146252,90.15484696968429,0.817,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00218,AnnualCrop,AnnualCrop/BD_00218.tif,24.462357914410468,88.46242097440313,0.93,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00219,AnnualCrop,AnnualCrop/BD_00219.tif,23.07895237686641,90.54112254185571,0.796,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00221,AnnualCrop,AnnualCrop/BD_00221.tif,26.108071514917434,88.73910208191194,0.706,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00222,AnnualCrop,AnnualCrop/BD_00222.tif,24.48751074236582,91.99639330212932,0.739,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00223,AnnualCrop,AnnualCrop/BD_00223.tif,22.25250231547645,90.19257621161734,0.825,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00224,AnnualCrop,AnnualCrop/BD_00224.tif,23.350243592670502,88.87205274396166,0.963,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00227,AnnualCrop,AnnualCrop/BD_00227.tif,22.103381978312605,91.98022362701516,0.758,WorldCover majority class (>=70% of tile),,unsure,0
+BD_00232,AnnualCrop,AnnualCrop/BD_00232.tif,23.811977648707938,90.85912615243399,0.723,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00237,AnnualCrop,AnnualCrop/BD_00237.tif,23.4005492485812,90.33091676537174,0.746,WorldCover majority class (>=70% of tile),,correct,0
+BD_00238,AnnualCrop,AnnualCrop/BD_00238.tif,25.16484046659194,91.8005605701913,0.882,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00241,AnnualCrop,AnnualCrop/BD_00241.tif,26.21766597958002,88.68879642600126,0.904,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00243,AnnualCrop,AnnualCrop/BD_00243.tif,25.987697266845416,89.33738006113555,0.844,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00244,AnnualCrop,AnnualCrop/BD_00244.tif,24.94924479840325,88.62950761724937,0.873,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00246,AnnualCrop,AnnualCrop/BD_00246.tif,25.84217019081806,88.58638848361164,0.982,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00247,AnnualCrop,AnnualCrop/BD_00247.tif,24.954634690107966,89.17747994056225,0.886,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00248,AnnualCrop,AnnualCrop/BD_00248.tif,24.70490304112274,88.93673144441823,0.967,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00249,AnnualCrop,AnnualCrop/BD_00249.tif,23.436481859945978,89.14154732919746,0.75,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00250,AnnualCrop,AnnualCrop/BD_00250.tif,25.491827230011445,88.68520316486479,0.899,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00255,AnnualCrop,AnnualCrop/BD_00255.tif,25.089381982725897,91.46998054563528,0.775,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00257,AnnualCrop,AnnualCrop/BD_00257.tif,24.75520869703344,90.17640653650318,0.869,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00260,AnnualCrop,AnnualCrop/BD_00260.tif,24.90971892590199,89.99494684911105,0.728,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00261,AnnualCrop,AnnualCrop/BD_00261.tif,25.062432524202315,89.5978914935302,0.78,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00262,AnnualCrop,AnnualCrop/BD_00262.tif,22.277655143431794,90.36505274616826,0.708,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00263,AnnualCrop,AnnualCrop/BD_00263.tif,22.884916275496593,90.72078559867958,0.916,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00265,AnnualCrop,AnnualCrop/BD_00265.tif,24.138964412127443,89.43978800352517,0.916,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00266,AnnualCrop,AnnualCrop/BD_00266.tif,24.735445760782802,91.10346790971454,0.773,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00267,AnnualCrop,AnnualCrop/BD_00267.tif,23.055596179479302,91.11424769312396,0.822,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00275,AnnualCrop,AnnualCrop/BD_00275.tif,22.77352518026577,89.55477235989247,0.708,WorldCover majority class (>=70% of tile),,not sampled,3
+BD_00276,AnnualCrop,AnnualCrop/BD_00276.tif,25.066025785338788,88.67801664259184,0.979,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00277,AnnualCrop,AnnualCrop/BD_00277.tif,25.51698005796679,89.56914540443836,0.743,WorldCover majority class (>=70% of tile),,unsure,0
+BD_00278,AnnualCrop,AnnualCrop/BD_00278.tif,23.855096782345676,90.61658102572176,0.883,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00279,AnnualCrop,AnnualCrop/BD_00279.tif,24.981584148631555,90.78726092970447,0.99,WorldCover majority class (>=70% of tile),,unsure,0
+BD_00280,AnnualCrop,AnnualCrop/BD_00280.tif,24.05092951428373,91.1663499796029,0.833,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00283,AnnualCrop,AnnualCrop/BD_00283.tif,24.958227951244446,90.74773505720322,0.836,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00284,AnnualCrop,AnnualCrop/BD_00284.tif,23.29634467562333,88.81635719634625,0.981,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00290,AnnualCrop,AnnualCrop/BD_00290.tif,24.588122054187203,88.42828499360661,0.764,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00291,AnnualCrop,AnnualCrop/BD_00291.tif,22.349520366161357,90.00572663252046,0.824,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00292,AnnualCrop,AnnualCrop/BD_00292.tif,24.309644316110152,89.48650039829937,0.772,WorldCover majority class (>=70% of tile),,correct,0
+BD_00301,AnnualCrop,AnnualCrop/BD_00301.tif,25.03009317397401,90.57525852265223,0.821,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00308,AnnualCrop,AnnualCrop/BD_00308.tif,24.439001717023366,91.35679281983624,0.944,WorldCover majority class (>=70% of tile),,correct,0
+BD_00309,AnnualCrop,AnnualCrop/BD_00309.tif,24.695919888281544,88.94391796669117,0.761,WorldCover majority class (>=70% of tile),,correct,0
+BD_00313,AnnualCrop,AnnualCrop/BD_00313.tif,25.957154547185354,89.38948234761449,0.802,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00314,AnnualCrop,AnnualCrop/BD_00314.tif,24.246762246221785,91.5490322906378,0.985,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00318,AnnualCrop,AnnualCrop/BD_00318.tif,23.56404263029095,90.03267609104404,0.7,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00322,AnnualCrop,AnnualCrop/BD_00322.tif,25.082195460452944,91.89937525144444,0.739,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00323,AnnualCrop,AnnualCrop/BD_00323.tif,23.67902698665825,88.62052446440816,0.736,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00332,AnnualCrop,AnnualCrop/BD_00332.tif,25.605014955810503,89.2619215772695,0.93,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00333,AnnualCrop,AnnualCrop/BD_00333.tif,23.763468623365483,90.08657500809124,0.968,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00336,AnnualCrop,AnnualCrop/BD_00336.tif,25.47565755489729,88.86666285225692,0.721,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00339,AnnualCrop,AnnualCrop/BD_00339.tif,23.09512205198056,91.17712976301232,0.735,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00347,AnnualCrop,AnnualCrop/BD_00347.tif,24.850430117150104,91.72330545575699,0.95,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00350,AnnualCrop,AnnualCrop/BD_00350.tif,24.415645519636257,91.64425371075447,0.934,WorldCover majority class (>=70% of tile),,correct,0
+BD_00353,AnnualCrop,AnnualCrop/BD_00353.tif,23.98086092212241,91.18970617699,0.718,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00357,AnnualCrop,AnnualCrop/BD_00357.tif,25.73437235672371,88.41570857962893,0.8,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00359,AnnualCrop,AnnualCrop/BD_00359.tif,24.8594132699913,90.38840894355536,0.711,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00363,AnnualCrop,AnnualCrop/BD_00363.tif,24.60788499043783,90.61119113401702,0.702,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00364,AnnualCrop,AnnualCrop/BD_00364.tif,23.100511943685277,90.00393000195226,0.802,WorldCover majority class (>=70% of tile),,not sampled,1
+BD_00365,AnnualCrop,AnnualCrop/BD_00365.tif,25.73796561786019,89.6428072577362,0.753,WorldCover majority class (>=70% of tile),,not sampled,1
+BD_00373,AnnualCrop,AnnualCrop/BD_00373.tif,25.136094377500115,90.19077958104907,0.929,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00374,AnnualCrop,AnnualCrop/BD_00374.tif,24.354560080316126,89.83863998967422,0.815,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00376,AnnualCrop,AnnualCrop/BD_00376.tif,22.88311964492835,89.07507199817263,0.987,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00377,AnnualCrop,AnnualCrop/BD_00377.tif,22.694473435263255,91.30109727222083,0.909,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00379,AnnualCrop,AnnualCrop/BD_00379.tif,23.452651535060127,90.55908884753808,0.754,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00384,AnnualCrop,AnnualCrop/BD_00384.tif,24.532426506571795,90.72797212095259,0.752,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00386,AnnualCrop,AnnualCrop/BD_00386.tif,23.33587054812459,90.6704799427689,0.8,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00389,AnnualCrop,AnnualCrop/BD_00389.tif,24.173100392923985,91.02261953414376,0.776,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00390,AnnualCrop,AnnualCrop/BD_00390.tif,25.847560082522776,88.49476032463144,0.837,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00391,AnnualCrop,AnnualCrop/BD_00391.tif,22.502233964461674,91.13401062937459,0.731,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00396,AnnualCrop,AnnualCrop/BD_00396.tif,24.42642530304569,88.42648836303835,0.854,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00397,AnnualCrop,AnnualCrop/BD_00397.tif,25.069619046475268,88.52170978315502,0.773,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00399,AnnualCrop,AnnualCrop/BD_00399.tif,25.592438541832827,89.25832831613303,0.863,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00001,Forest,Forest/BD_00001.tif,22.516607009007586,92.17605635895325,0.992,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00002,Forest,Forest/BD_00002.tif,22.385452977526135,91.77181448109945,0.75,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00006,Forest,Forest/BD_00006.tif,22.56870929548652,91.69635599723341,0.998,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00007,Forest,Forest/BD_00007.tif,22.748372352310426,89.92487825694974,0.711,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00013,Forest,Forest/BD_00013.tif,21.58954563579624,92.4383644219161,0.777,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00020,Forest,Forest/BD_00020.tif,23.549669585745036,90.52495286674156,0.879,WorldCover majority class (>=70% of tile),,correct,4
+BD_00021,Forest,Forest/BD_00021.tif,23.11847824936767,90.80882049652331,0.839,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00024,Forest,Forest/BD_00024.tif,22.95678149822615,91.12502747653338,0.783,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00027,Forest,Forest/BD_00027.tif,22.067449366947827,89.61046790750788,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00036,Forest,Forest/BD_00036.tif,22.901085950610742,90.94356778914124,0.961,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00041,Forest,Forest/BD_00041.tif,23.382582942898807,92.1922260340674,0.999,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00048,Forest,Forest/BD_00048.tif,22.180637092746885,89.76857139751291,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00058,Forest,Forest/BD_00058.tif,22.177043831610405,89.22059907419998,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00063,Forest,Forest/BD_00063.tif,22.038703277856,92.25690473452397,0.991,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00066,Forest,Forest/BD_00066.tif,21.58954563579624,92.28205756247934,0.957,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00068,Forest,Forest/BD_00068.tif,23.661060680975858,88.61513457270343,0.863,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00069,Forest,Forest/BD_00069.tif,22.881323014360113,92.38626213543722,0.84,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00073,Forest,Forest/BD_00073.tif,24.408458997363297,92.03412254406237,0.955,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00076,Forest,Forest/BD_00076.tif,21.977617838535878,89.78474107262707,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00087,Forest,Forest/BD_00087.tif,21.88419304898744,92.49585660009978,0.88,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00090,Forest,Forest/BD_00090.tif,23.569432521995665,92.15629342270262,1.0,WorldCover majority class (>=70% of tile),,correct,0
+BD_00091,Forest,Forest/BD_00091.tif,23.63411122245227,88.80557741293677,0.786,WorldCover majority class (>=70% of tile),,not sampled,9
+BD_00098,Forest,Forest/BD_00098.tif,21.94707511887581,92.20839570918156,0.822,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00103,Forest,Forest/BD_00103.tif,21.445815190337115,92.57850160623877,0.968,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00104,Forest,Forest/BD_00104.tif,24.494697264638774,91.9317146016727,0.972,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00106,Forest,Forest/BD_00106.tif,24.7857514166935,92.15809005327083,0.946,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00112,Forest,Forest/BD_00112.tif,24.049132883715494,90.23928860639154,0.762,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00124,Forest,Forest/BD_00124.tif,22.448335047414503,92.52100942805515,0.965,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00127,Forest,Forest/BD_00127.tif,21.808734565121405,92.504839752941,0.755,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00134,Forest,Forest/BD_00134.tif,23.72933264256894,89.52063637909595,0.858,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00137,Forest,Forest/BD_00137.tif,22.15189100365506,89.31222723318018,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00146,Forest,Forest/BD_00146.tif,23.147224338459495,91.92452807939975,0.995,WorldCover majority class (>=70% of tile),,correct,0
+BD_00148,Forest,Forest/BD_00148.tif,24.87917620624193,91.84188307326076,0.727,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00149,Forest,Forest/BD_00149.tif,23.026850090387477,91.46638728449881,0.761,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00152,Forest,Forest/BD_00152.tif,22.99810400129565,91.82930665928308,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00154,Forest,Forest/BD_00154.tif,23.09512205198056,91.97124047417401,0.848,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00158,Forest,Forest/BD_00158.tif,21.643444552843413,92.08442819997305,0.751,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00161,Forest,Forest/BD_00161.tif,22.435758633436834,89.08405515101384,0.926,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00162,Forest,Forest/BD_00162.tif,24.12818462871801,91.44662434824818,1.0,WorldCover majority class (>=70% of tile),,correct,0
+BD_00163,Forest,Forest/BD_00163.tif,24.17489702349222,91.46998054563528,0.812,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00167,Forest,Forest/BD_00167.tif,24.207236373720527,88.90798535532639,0.867,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00169,Forest,Forest/BD_00169.tif,22.701659957536208,90.62915743969944,0.849,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00182,Forest,Forest/BD_00182.tif,24.235982462812352,88.85947632998398,0.983,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00185,Forest,Forest/BD_00185.tif,22.6783037601491,90.61658102572176,0.88,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00186,Forest,Forest/BD_00186.tif,21.61290183318335,92.23714179827334,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00190,Forest,Forest/BD_00190.tif,23.643094375293465,92.23175190656866,0.967,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00193,Forest,Forest/BD_00193.tif,24.223406048834676,90.56268210867455,0.755,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00202,Forest,Forest/BD_00202.tif,22.092602194903172,92.57311171453404,0.84,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00203,Forest,Forest/BD_00203.tif,22.304604601955383,92.44734757475732,0.87,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00205,Forest,Forest/BD_00205.tif,22.459114830823935,91.96764721303748,0.713,WorldCover majority class (>=70% of tile),,not sampled,1
+BD_00206,Forest,Forest/BD_00206.tif,22.54894635923589,92.32517669611707,0.998,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00207,Forest,Forest/BD_00207.tif,21.6290715082975,92.58928138964819,0.918,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00208,Forest,Forest/BD_00208.tif,24.31144094667839,90.23030545355033,0.772,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00209,Forest,Forest/BD_00209.tif,21.821310979099074,92.58209486737525,0.706,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00212,Forest,Forest/BD_00212.tif,21.98839762194531,92.01615623837995,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00214,Forest,Forest/BD_00214.tif,21.695546839322347,92.24612495111455,0.911,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00226,Forest,Forest/BD_00226.tif,22.169857309337452,92.37727898259601,0.972,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00228,Forest,Forest/BD_00228.tif,24.135371150990963,90.35966285446358,0.823,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00233,Forest,Forest/BD_00233.tif,24.769581741579344,88.1210611664377,0.955,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00234,Forest,Forest/BD_00234.tif,22.394436130367332,91.77540774223593,0.994,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00240,Forest,Forest/BD_00240.tif,22.65854082389847,92.12754733361078,0.96,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00242,Forest,Forest/BD_00242.tif,22.554336250940608,92.47968692498563,0.888,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00245,Forest,Forest/BD_00245.tif,22.200400028997514,90.7621081017491,0.98,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00251,Forest,Forest/BD_00251.tif,22.080025780925503,92.28924408475228,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00252,Forest,Forest/BD_00252.tif,24.834260442035955,91.99818993269758,0.947,WorldCover majority class (>=70% of tile),,correct,0
+BD_00254,Forest,Forest/BD_00254.tif,23.158004121868927,89.67873986910098,0.739,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00256,Forest,Forest/BD_00256.tif,22.74298246060571,92.21737886202271,0.99,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00258,Forest,Forest/BD_00258.tif,21.805141303984925,92.51561953635041,0.735,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00264,Forest,Forest/BD_00264.tif,21.50510399908901,92.35931267691359,0.828,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00270,Forest,Forest/BD_00270.tif,22.3099944936601,89.4361947423887,0.894,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00271,Forest,Forest/BD_00271.tif,21.72968282011889,92.4814835555539,0.704,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00272,Forest,Forest/BD_00272.tif,23.012477045841564,91.78079763394067,0.927,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00273,Forest,Forest/BD_00273.tif,22.4573182002557,92.48867007782684,0.754,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00274,Forest,Forest/BD_00274.tif,22.85078029470005,91.55801544347901,0.967,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00281,Forest,Forest/BD_00281.tif,23.010680415273328,90.33810328764469,0.722,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00282,Forest,Forest/BD_00282.tif,24.95643132067621,91.97303710474222,0.97,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00288,Forest,Forest/BD_00288.tif,24.341983666338457,90.07579522468177,0.934,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00289,Forest,Forest/BD_00289.tif,21.747649125801274,92.07005515542716,0.758,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00295,Forest,Forest/BD_00295.tif,24.24137235451707,91.78978078678182,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00298,Forest,Forest/BD_00298.tif,23.42749870710478,92.26948114850165,0.98,WorldCover majority class (>=70% of tile),,correct,0
+BD_00299,Forest,Forest/BD_00299.tif,21.675783903071718,92.46351724987147,0.804,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00304,Forest,Forest/BD_00304.tif,24.19465995974285,90.17460990593491,0.706,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00305,Forest,Forest/BD_00305.tif,23.359226745511698,92.13473385588372,0.981,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00310,Forest,Forest/BD_00310.tif,21.90754924637455,92.07185178599536,0.994,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00311,Forest,Forest/BD_00311.tif,21.95785490228525,91.97124047417401,0.888,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00315,Forest,Forest/BD_00315.tif,22.33694395218368,89.34636321397676,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00326,Forest,Forest/BD_00326.tif,23.472414471310756,90.27342458718806,0.757,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00328,Forest,Forest/BD_00328.tif,21.700936731027063,92.41680485509727,0.801,WorldCover majority class (>=70% of tile),,correct,0
+BD_00329,Forest,Forest/BD_00329.tif,24.338390405201977,91.79157741735008,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00330,Forest,Forest/BD_00330.tif,22.83281398901766,91.92991797110449,0.999,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00331,Forest,Forest/BD_00331.tif,22.852576925268288,91.06933192891796,0.85,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00334,Forest,Forest/BD_00334.tif,21.929108813193423,89.7577916141035,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00335,Forest,Forest/BD_00335.tif,23.147224338459495,92.16347994497556,0.833,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00337,Forest,Forest/BD_00337.tif,22.75915213571986,91.68377958325573,0.914,WorldCover majority class (>=70% of tile),,correct,0
+BD_00344,Forest,Forest/BD_00344.tif,25.04626284908816,88.57381206963396,0.856,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00346,Forest,Forest/BD_00346.tif,22.834610619585895,88.99063036146543,0.708,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00348,Forest,Forest/BD_00348.tif,22.18243372331513,89.50087344284532,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00354,Forest,Forest/BD_00354.tif,22.733999307764513,92.35931267691359,0.985,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00355,Forest,Forest/BD_00355.tif,22.818440944471746,92.33954974066296,0.983,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00356,Forest,Forest/BD_00356.tif,24.473137697819908,90.47105394969441,0.705,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00358,Forest,Forest/BD_00358.tif,23.382582942898807,92.22097212315919,0.98,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00360,Forest,Forest/BD_00360.tif,23.52092349665321,92.26229462622871,0.972,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00362,Forest,Forest/BD_00362.tif,22.76633865799281,89.25473505499656,0.782,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00368,Forest,Forest/BD_00368.tif,22.680100390717342,90.64892037595007,0.826,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00369,Forest,Forest/BD_00369.tif,22.076432519789023,92.17964962008972,0.795,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00372,Forest,Forest/BD_00372.tif,21.623681616592783,92.50304312237273,0.919,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00375,Forest,Forest/BD_00375.tif,23.20830977777962,90.33271339593995,0.983,WorldCover majority class (>=70% of tile),,correct,0
+BD_00378,Forest,Forest/BD_00378.tif,24.421035411340974,90.79804071311389,0.805,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00380,Forest,Forest/BD_00380.tif,22.482471028211044,92.38266887430075,0.865,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00382,Forest,Forest/BD_00382.tif,23.626924700179316,92.00537645497053,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00385,Forest,Forest/BD_00385.tif,22.198603398429277,89.52243300966416,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00387,Forest,Forest/BD_00387.tif,24.180286915196945,89.27988788295187,0.7,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00388,Forest,Forest/BD_00388.tif,23.032239982092193,92.31080365157118,0.906,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00392,Forest,Forest/BD_00392.tif,21.49432421567957,92.4832801861221,0.986,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00393,Forest,Forest/BD_00393.tif,23.75268883995605,88.62950761724937,0.832,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00394,Forest,Forest/BD_00394.tif,22.653150932193753,92.45812735816673,0.717,WorldCover majority class (>=70% of tile),,correct,0
+BD_00395,Forest,Forest/BD_00395.tif,21.73327608125536,92.14910690042967,0.934,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00402,Forest,Forest/BD_00402.tif,21.53564671874907,92.24432832054634,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00405,Forest,Forest/BD_00405.tif,24.465951175546948,88.77144143214025,0.79,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00406,Forest,Forest/BD_00406.tif,22.241722532067016,92.06286863315415,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00408,Forest,Forest/BD_00408.tif,24.38689943054443,92.05927537201768,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00409,Forest,Forest/BD_00409.tif,21.986600991377067,92.5299925808963,0.704,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00410,Forest,Forest/BD_00410.tif,22.974747803908542,92.34853289350417,0.984,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00412,Forest,Forest/BD_00412.tif,23.18854684152899,89.65897693285035,0.728,WorldCover majority class (>=70% of tile),,not sampled,7
+BD_00414,Forest,Forest/BD_00414.tif,24.365339863725566,88.75347512645783,0.841,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00415,Forest,Forest/BD_00415.tif,23.422108815400065,91.94429101565038,0.935,WorldCover majority class (>=70% of tile),,correct,0
+BD_00416,Forest,Forest/BD_00416.tif,23.801197865298505,90.02728619933936,0.727,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00417,Forest,Forest/BD_00417.tif,24.7857514166935,88.236045522805,0.87,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00424,Forest,Forest/BD_00424.tif,21.76022553977895,92.43117789964316,0.853,WorldCover majority class (>=70% of tile),,correct,0
+BD_00425,Forest,Forest/BD_00425.tif,23.22268282232553,90.02908282990757,0.7,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00426,Forest,Forest/BD_00426.tif,22.504030595029917,91.87781568462555,0.851,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00427,Forest,Forest/BD_00427.tif,22.76993191912929,92.02693602178937,0.983,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00429,Forest,Forest/BD_00429.tif,22.51840363957583,92.37907561316422,0.798,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00431,Forest,Forest/BD_00431.tif,23.86587656575511,90.26264480377864,0.72,WorldCover majority class (>=70% of tile),,not sampled,1
+BD_00433,Forest,Forest/BD_00433.tif,23.589195458246294,90.94716105027771,0.72,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00434,Forest,Forest/BD_00434.tif,22.318977646501295,89.82067368399186,0.777,WorldCover majority class (>=70% of tile),,not sampled,1
+BD_00436,Forest,Forest/BD_00436.tif,21.86982000444153,90.0488457661582,0.865,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00437,Forest,Forest/BD_00437.tif,24.8180907669218,92.05208884974473,0.82,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00438,Forest,Forest/BD_00438.tif,21.975821207967634,92.15090353099788,0.786,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00439,Forest,Forest/BD_00439.tif,21.31466115885567,92.06107200258595,0.887,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00441,Forest,Forest/BD_00441.tif,22.73579593833275,92.32876995725354,0.995,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00442,Forest,Forest/BD_00442.tif,22.451928308550983,91.81852687587366,0.809,WorldCover majority class (>=70% of tile),,unsure,0
+BD_00443,Forest,Forest/BD_00443.tif,22.484267658779288,91.77540774223593,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00446,Forest,Forest/BD_00446.tif,21.93090544376166,92.48507681669037,0.801,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00450,Forest,Forest/BD_00450.tif,23.69160340063592,91.96585058246927,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00452,Forest,Forest/BD_00452.tif,23.837130476663283,89.23137885760946,0.788,WorldCover majority class (>=70% of tile),,correct,0
+BD_00453,Forest,Forest/BD_00453.tif,22.27046862115884,92.504839752941,0.781,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00456,Forest,Forest/BD_00456.tif,23.57482241370038,88.80018752123209,0.811,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00458,Forest,Forest/BD_00458.tif,22.68189702128558,92.32338006554886,0.999,WorldCover majority class (>=70% of tile),,correct,0
+BD_00460,Forest,Forest/BD_00460.tif,22.43396200286859,91.92991797110449,0.716,WorldCover majority class (>=70% of tile),,not sampled,0
+BDX_00156,Industrial,Industrial/BDX_00156.tif,23.901140568161413,90.403324101603,,curated location + WorldCover rule,"{'tree': 0.205, 'grass': 0.0, 'crop': 0.018, 'built': 0.777, 'water': 0.0}",not sampled,27
+BDX_00157,Industrial,Industrial/BDX_00157.tif,22.27899391888164,91.77917391983347,,curated location + WorldCover rule,"{'tree': 0.093, 'grass': 0.026, 'crop': 0.014, 'built': 0.85, 'water': 0.013}",not sampled,0
+BDX_00158,Industrial,Industrial/BDX_00158.tif,22.27152969577621,91.79882879265884,,curated location + WorldCover rule,"{'tree': 0.167, 'grass': 0.044, 'crop': 0.022, 'built': 0.61, 'water': 0.012}",not sampled,0
+BDX_00159,Industrial,Industrial/BDX_00159.tif,23.900270559015475,90.41145007486321,,curated location + WorldCover rule,"{'tree': 0.171, 'grass': 0.0, 'crop': 0.018, 'built': 0.81, 'water': 0.0}",correct,5
+BDX_00160,Industrial,Industrial/BDX_00160.tif,22.281681531784276,91.7821031821328,,curated location + WorldCover rule,"{'tree': 0.135, 'grass': 0.003, 'crop': 0.007, 'built': 0.842, 'water': 0.01}",not sampled,0
+BDX_00161,Industrial,Industrial/BDX_00161.tif,22.2853947243294,91.79000241548385,,curated location + WorldCover rule,"{'tree': 0.139, 'grass': 0.02, 'crop': 0.052, 'built': 0.749, 'water': 0.036}",not sampled,0
+BDX_00162,Industrial,Industrial/BDX_00162.tif,22.278789790863783,91.79137578313662,,curated location + WorldCover rule,"{'tree': 0.13, 'grass': 0.096, 'crop': 0.018, 'built': 0.713, 'water': 0.007}",not sampled,5
+BDX_00163,Industrial,Industrial/BDX_00163.tif,22.272235166986043,91.78758906013624,,curated location + WorldCover rule,"{'tree': 0.016, 'grass': 0.0, 'crop': 0.003, 'built': 0.981, 'water': 0.0}",not sampled,0
+BDX_00164,Industrial,Industrial/BDX_00164.tif,23.702858718284126,90.5116406641468,,curated location + WorldCover rule,"{'tree': 0.165, 'grass': 0.03, 'crop': 0.049, 'built': 0.722, 'water': 0.011}",not sampled,15
+BDX_00165,Industrial,Industrial/BDX_00165.tif,23.899112288960218,90.39737314331329,,curated location + WorldCover rule,"{'tree': 0.224, 'grass': 0.0, 'crop': 0.02, 'built': 0.755, 'water': 0.0}",not sampled,11
+BDX_00166,Industrial,Industrial/BDX_00166.tif,23.69543545768556,90.51268646975645,,curated location + WorldCover rule,"{'tree': 0.081, 'grass': 0.007, 'crop': 0.041, 'built': 0.835, 'water': 0.013}",not sampled,22
+BDX_00167,Industrial,Industrial/BDX_00167.tif,23.933403018798693,90.26350560822246,,curated location + WorldCover rule,"{'tree': 0.327, 'grass': 0.011, 'crop': 0.048, 'built': 0.61, 'water': 0.0}",not sampled,2
+BDX_00168,Industrial,Industrial/BDX_00168.tif,23.946916616769364,90.27854440627631,,curated location + WorldCover rule,"{'tree': 0.146, 'grass': 0.0, 'crop': 0.013, 'built': 0.829, 'water': 0.001}",not sampled,2
+BDX_00169,Industrial,Industrial/BDX_00169.tif,23.713846791806947,90.51726944792347,,curated location + WorldCover rule,"{'tree': 0.275, 'grass': 0.0, 'crop': 0.013, 'built': 0.693, 'water': 0.008}",not sampled,38
+BDX_00170,Industrial,Industrial/BDX_00170.tif,23.881947129647543,90.41260047354388,,curated location + WorldCover rule,"{'tree': 0.135, 'grass': 0.01, 'crop': 0.037, 'built': 0.736, 'water': 0.081}",not sampled,4
+BDX_00171,Industrial,Industrial/BDX_00171.tif,23.93913615843803,90.28929143678732,,curated location + WorldCover rule,"{'tree': 0.053, 'grass': 0.0, 'crop': 0.003, 'built': 0.942, 'water': 0.0}",not sampled,6
+BDX_00172,Industrial,Industrial/BDX_00172.tif,23.936183754371868,90.27085351413703,,curated location + WorldCover rule,"{'tree': 0.093, 'grass': 0.0, 'crop': 0.0, 'built': 0.904, 'water': 0.0}",not sampled,0
+BDX_00173,Industrial,Industrial/BDX_00173.tif,22.293052067304483,91.78795966434676,,curated location + WorldCover rule,"{'tree': 0.039, 'grass': 0.0, 'crop': 0.001, 'built': 0.873, 'water': 0.0}",correct,0
+BDX_00174,Industrial,Industrial/BDX_00174.tif,23.885435384908057,90.3873026852234,,curated location + WorldCover rule,"{'tree': 0.078, 'grass': 0.001, 'crop': 0.004, 'built': 0.913, 'water': 0.0}",correct,2
+BDX_00175,Industrial,Industrial/BDX_00175.tif,23.903325721351003,90.41406963918963,,curated location + WorldCover rule,"{'tree': 0.146, 'grass': 0.005, 'crop': 0.049, 'built': 0.764, 'water': 0.029}",not sampled,1
+BDX_00176,Industrial,Industrial/BDX_00176.tif,22.28996130512654,91.77540242301423,,curated location + WorldCover rule,"{'tree': 0.077, 'grass': 0.005, 'crop': 0.007, 'built': 0.895, 'water': 0.001}",correct,1
+BDX_00177,Industrial,Industrial/BDX_00177.tif,23.95337957597856,90.27532848976155,,curated location + WorldCover rule,"{'tree': 0.316, 'grass': 0.0, 'crop': 0.015, 'built': 0.634, 'water': 0.01}",not sampled,1
+BDX_00178,Industrial,Industrial/BDX_00178.tif,23.937234472029473,90.26381222841891,,curated location + WorldCover rule,"{'tree': 0.171, 'grass': 0.018, 'crop': 0.069, 'built': 0.687, 'water': 0.01}",not sampled,9
+BDX_00179,Industrial,Industrial/BDX_00179.tif,23.69602884544132,90.51881248696847,,curated location + WorldCover rule,"{'tree': 0.237, 'grass': 0.042, 'crop': 0.034, 'built': 0.635, 'water': 0.046}",not sampled,1
+BDX_00180,Industrial,Industrial/BDX_00180.tif,23.904182282601987,90.38816512641765,,curated location + WorldCover rule,"{'tree': 0.183, 'grass': 0.008, 'crop': 0.08, 'built': 0.708, 'water': 0.001}",not sampled,5
+BDX_00181,Industrial,Industrial/BDX_00181.tif,23.886772633423544,90.40826496236515,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 1.0, 'water': 0.0}",not sampled,0
+BDX_00182,Industrial,Industrial/BDX_00182.tif,22.293616633036528,91.78538491484755,,curated location + WorldCover rule,"{'tree': 0.087, 'grass': 0.008, 'crop': 0.014, 'built': 0.786, 'water': 0.013}",correct,0
+BDX_00183,Industrial,Industrial/BDX_00183.tif,22.294582381701396,91.77729583995631,,curated location + WorldCover rule,"{'tree': 0.031, 'grass': 0.0, 'crop': 0.0, 'built': 0.961, 'water': 0.004}",not sampled,0
+BDX_00185,Industrial,Industrial/BDX_00185.tif,23.95692160987192,90.28814843915916,,curated location + WorldCover rule,"{'tree': 0.243, 'grass': 0.0, 'crop': 0.024, 'built': 0.731, 'water': 0.0}",not sampled,0
+BDX_00186,Industrial,Industrial/BDX_00186.tif,23.8836736922945,90.39955066458519,,curated location + WorldCover rule,"{'tree': 0.093, 'grass': 0.001, 'crop': 0.026, 'built': 0.776, 'water': 0.091}",not sampled,8
+BDX_00187,Industrial,Industrial/BDX_00187.tif,22.26840369714982,91.78715094582236,,curated location + WorldCover rule,"{'tree': 0.262, 'grass': 0.007, 'crop': 0.072, 'built': 0.649, 'water': 0.007}",not sampled,0
+BDX_00188,Industrial,Industrial/BDX_00188.tif,23.93546675114954,90.28215099217931,,curated location + WorldCover rule,"{'tree': 0.028, 'grass': 0.0, 'crop': 0.0, 'built': 0.972, 'water': 0.0}",not sampled,1
+BDX_00189,Industrial,Industrial/BDX_00189.tif,23.932336590522844,90.28720054404977,,curated location + WorldCover rule,"{'tree': 0.106, 'grass': 0.016, 'crop': 0.05, 'built': 0.787, 'water': 0.023}",not sampled,1
+BDX_00190,Industrial,Industrial/BDX_00190.tif,23.9472803557322,90.27445147274547,,curated location + WorldCover rule,"{'tree': 0.167, 'grass': 0.002, 'crop': 0.041, 'built': 0.788, 'water': 0.0}",not sampled,3
+BDX_00191,Industrial,Industrial/BDX_00191.tif,23.70149095413543,90.52146319045761,,curated location + WorldCover rule,"{'tree': 0.09, 'grass': 0.011, 'crop': 0.015, 'built': 0.801, 'water': 0.065}",not sampled,2
+BDX_00193,Industrial,Industrial/BDX_00193.tif,23.93135966970986,90.27700006336292,,curated location + WorldCover rule,"{'tree': 0.198, 'grass': 0.003, 'crop': 0.03, 'built': 0.743, 'water': 0.002}",not sampled,1
+BDX_00194,Industrial,Industrial/BDX_00194.tif,23.941525982748107,90.27525691064612,,curated location + WorldCover rule,"{'tree': 0.112, 'grass': 0.0, 'crop': 0.018, 'built': 0.869, 'water': 0.0}",not sampled,0
+BDX_00195,Industrial,Industrial/BDX_00195.tif,23.699605139278784,90.5302571425935,,curated location + WorldCover rule,"{'tree': 0.122, 'grass': 0.0, 'crop': 0.014, 'built': 0.857, 'water': 0.002}",not sampled,5
+BDX_00196,Industrial,Industrial/BDX_00196.tif,22.28464844109027,91.78474327061667,,curated location + WorldCover rule,"{'tree': 0.088, 'grass': 0.0, 'crop': 0.001, 'built': 0.911, 'water': 0.0}",not sampled,0
+BDX_00197,Industrial,Industrial/BDX_00197.tif,23.948431934868875,90.2883095310287,,curated location + WorldCover rule,"{'tree': 0.183, 'grass': 0.011, 'crop': 0.08, 'built': 0.722, 'water': 0.0}",unsure,0
+BDX_00198,Industrial,Industrial/BDX_00198.tif,23.891661333462086,90.38750438019069,,curated location + WorldCover rule,"{'tree': 0.064, 'grass': 0.011, 'crop': 0.052, 'built': 0.787, 'water': 0.077}",not sampled,3
+BDX_00199,Industrial,Industrial/BDX_00199.tif,23.90489981096214,90.39999426189917,,curated location + WorldCover rule,"{'tree': 0.151, 'grass': 0.0, 'crop': 0.037, 'built': 0.804, 'water': 0.002}",not sampled,0
+BDX_00200,Industrial,Industrial/BDX_00200.tif,23.881132965742985,90.40385721705583,,curated location + WorldCover rule,"{'tree': 0.073, 'grass': 0.005, 'crop': 0.023, 'built': 0.774, 'water': 0.095}",not sampled,0
+BDX_00201,Industrial,Industrial/BDX_00201.tif,22.271184668004285,91.79764797839002,,curated location + WorldCover rule,"{'tree': 0.152, 'grass': 0.003, 'crop': 0.06, 'built': 0.709, 'water': 0.027}",not sampled,0
+BDX_00202,Industrial,Industrial/BDX_00202.tif,23.933579882607976,90.25894696656873,,curated location + WorldCover rule,"{'tree': 0.249, 'grass': 0.0, 'crop': 0.009, 'built': 0.741, 'water': 0.0}",not sampled,2
+BDX_00203,Industrial,Industrial/BDX_00203.tif,23.947308953774325,90.28215814315065,,curated location + WorldCover rule,"{'tree': 0.069, 'grass': 0.0, 'crop': 0.004, 'built': 0.909, 'water': 0.0}",not sampled,6
+BDX_00205,Industrial,Industrial/BDX_00205.tif,23.707796643409974,90.5223767063229,,curated location + WorldCover rule,"{'tree': 0.226, 'grass': 0.013, 'crop': 0.045, 'built': 0.706, 'water': 0.007}",not sampled,8
+BDX_00206,Industrial,Industrial/BDX_00206.tif,23.938127242780222,90.2821423725623,,curated location + WorldCover rule,"{'tree': 0.019, 'grass': 0.001, 'crop': 0.003, 'built': 0.977, 'water': 0.0}",not sampled,5
+BDX_00207,Industrial,Industrial/BDX_00207.tif,23.69252185706038,90.51018385649644,,curated location + WorldCover rule,"{'tree': 0.017, 'grass': 0.03, 'crop': 0.01, 'built': 0.919, 'water': 0.008}",not sampled,0
+BDX_00208,Industrial,Industrial/BDX_00208.tif,22.271329025365784,91.78458125025202,,curated location + WorldCover rule,"{'tree': 0.117, 'grass': 0.017, 'crop': 0.018, 'built': 0.842, 'water': 0.0}",not sampled,0
+BDX_00209,Industrial,Industrial/BDX_00209.tif,23.896994874524015,90.39400151029929,,curated location + WorldCover rule,"{'tree': 0.131, 'grass': 0.0, 'crop': 0.095, 'built': 0.718, 'water': 0.037}",not sampled,36
+BDX_00210,Industrial,Industrial/BDX_00210.tif,23.69298329858024,90.51394710890436,,curated location + WorldCover rule,"{'tree': 0.128, 'grass': 0.022, 'crop': 0.05, 'built': 0.68, 'water': 0.092}",correct,19
+BDX_00211,Industrial,Industrial/BDX_00211.tif,23.94154292318752,90.2781042205077,,curated location + WorldCover rule,"{'tree': 0.004, 'grass': 0.003, 'crop': 0.002, 'built': 0.991, 'water': 0.0}",not sampled,4
+BDX_00213,Industrial,Industrial/BDX_00213.tif,22.286868627980443,91.77812122139068,,curated location + WorldCover rule,"{'tree': 0.183, 'grass': 0.004, 'crop': 0.005, 'built': 0.807, 'water': 0.0}",not sampled,11
+BDX_00214,Industrial,Industrial/BDX_00214.tif,23.894097093463678,90.40518113688618,,curated location + WorldCover rule,"{'tree': 0.042, 'grass': 0.001, 'crop': 0.001, 'built': 0.952, 'water': 0.002}",not sampled,2
+BDX_00215,Industrial,Industrial/BDX_00215.tif,23.885153030573335,90.39858885906284,,curated location + WorldCover rule,"{'tree': 0.333, 'grass': 0.011, 'crop': 0.039, 'built': 0.604, 'water': 0.008}",not sampled,20
+BDX_00216,Industrial,Industrial/BDX_00216.tif,23.95987989208182,90.2724933029505,,curated location + WorldCover rule,"{'tree': 0.188, 'grass': 0.004, 'crop': 0.063, 'built': 0.726, 'water': 0.003}",not sampled,2
+BDX_00217,Industrial,Industrial/BDX_00217.tif,23.942539464360056,90.2829015117829,,curated location + WorldCover rule,"{'tree': 0.038, 'grass': 0.0, 'crop': 0.005, 'built': 0.957, 'water': 0.0}",not sampled,2
+BDX_00218,Industrial,Industrial/BDX_00218.tif,23.887613457485017,90.41439266702446,,curated location + WorldCover rule,"{'tree': 0.104, 'grass': 0.021, 'crop': 0.058, 'built': 0.796, 'water': 0.019}",not sampled,2
+BDX_00219,Industrial,Industrial/BDX_00219.tif,23.890449489651925,90.40891568136084,,curated location + WorldCover rule,"{'tree': 0.029, 'grass': 0.0, 'crop': 0.008, 'built': 0.963, 'water': 0.0}",not sampled,4
+BDX_00220,Industrial,Industrial/BDX_00220.tif,22.294553520953595,91.78295202554783,,curated location + WorldCover rule,"{'tree': 0.166, 'grass': 0.005, 'crop': 0.005, 'built': 0.794, 'water': 0.019}",unsure,0
+BDX_00076,PermanentCrop,PermanentCrop/BDX_00076.tif,24.934965457936592,91.9066327138077,,curated location + WorldCover rule,"{'tree': 1.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00077,PermanentCrop,PermanentCrop/BDX_00077.tif,24.56671170597746,92.01664632715188,,curated location + WorldCover rule,"{'tree': 0.448, 'grass': 0.001, 'crop': 0.545, 'built': 0.002, 'water': 0.0}",not sampled,0
+BDX_00079,PermanentCrop,PermanentCrop/BDX_00079.tif,24.327003524427333,91.72555234066019,,curated location + WorldCover rule,"{'tree': 0.164, 'grass': 0.001, 'crop': 0.828, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00080,PermanentCrop,PermanentCrop/BDX_00080.tif,24.91523682679388,91.87812284865596,,curated location + WorldCover rule,"{'tree': 0.945, 'grass': 0.036, 'crop': 0.015, 'built': 0.004, 'water': 0.0}",not sampled,0
+BDX_00081,PermanentCrop,PermanentCrop/BDX_00081.tif,24.55310178814971,92.0464030893399,,curated location + WorldCover rule,"{'tree': 0.475, 'grass': 0.002, 'crop': 0.509, 'built': 0.012, 'water': 0.001}",not sampled,0
+BDX_00082,PermanentCrop,PermanentCrop/BDX_00082.tif,24.26895134700919,91.73259833476399,,curated location + WorldCover rule,"{'tree': 0.82, 'grass': 0.001, 'crop': 0.179, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00083,PermanentCrop,PermanentCrop/BDX_00083.tif,24.583991493892906,92.02245086720528,,curated location + WorldCover rule,"{'tree': 0.251, 'grass': 0.0, 'crop': 0.737, 'built': 0.003, 'water': 0.0}",not sampled,0
+BDX_00084,PermanentCrop,PermanentCrop/BDX_00084.tif,24.9403896619359,91.90207228625098,,curated location + WorldCover rule,"{'tree': 1.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00085,PermanentCrop,PermanentCrop/BDX_00085.tif,24.954402372217263,91.85631220748542,,curated location + WorldCover rule,"{'tree': 0.336, 'grass': 0.004, 'crop': 0.645, 'built': 0.014, 'water': 0.0}",not sampled,0
+BDX_00086,PermanentCrop,PermanentCrop/BDX_00086.tif,24.61890616994396,92.02229014205253,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.004, 'crop': 0.97, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00087,PermanentCrop,PermanentCrop/BDX_00087.tif,24.949624399012475,91.90064303320398,,curated location + WorldCover rule,"{'tree': 0.997, 'grass': 0.0, 'crop': 0.003, 'built': 0.0, 'water': 0.0}",correct,0
+BDX_00088,PermanentCrop,PermanentCrop/BDX_00088.tif,24.603361782221903,92.01205152544264,,curated location + WorldCover rule,"{'tree': 0.023, 'grass': 0.0, 'crop': 0.909, 'built': 0.001, 'water': 0.0}",not sampled,0
+BDX_00089,PermanentCrop,PermanentCrop/BDX_00089.tif,24.268284896986504,91.70713260013764,,curated location + WorldCover rule,"{'tree': 0.334, 'grass': 0.001, 'crop': 0.663, 'built': 0.002, 'water': 0.0}",not sampled,0
+BDX_00090,PermanentCrop,PermanentCrop/BDX_00090.tif,24.601503717640497,92.01617427301174,,curated location + WorldCover rule,"{'tree': 0.026, 'grass': 0.007, 'crop': 0.916, 'built': 0.0, 'water': 0.0}",correct,0
+BDX_00091,PermanentCrop,PermanentCrop/BDX_00091.tif,24.33512660856699,91.78417687141878,,curated location + WorldCover rule,"{'tree': 0.999, 'grass': 0.0, 'crop': 0.001, 'built': 0.0, 'water': 0.0}",correct,0
+BDX_00092,PermanentCrop,PermanentCrop/BDX_00092.tif,24.29508697927741,91.78667131977969,,curated location + WorldCover rule,"{'tree': 0.994, 'grass': 0.0, 'crop': 0.006, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00093,PermanentCrop,PermanentCrop/BDX_00093.tif,24.965133679985705,91.91231557518887,,curated location + WorldCover rule,"{'tree': 0.649, 'grass': 0.06, 'crop': 0.291, 'built': 0.001, 'water': 0.0}",not sampled,0
+BDX_00094,PermanentCrop,PermanentCrop/BDX_00094.tif,24.954838385168017,91.90097521943805,,curated location + WorldCover rule,"{'tree': 0.661, 'grass': 0.012, 'crop': 0.325, 'built': 0.002, 'water': 0.0}",not sampled,0
+BDX_00095,PermanentCrop,PermanentCrop/BDX_00095.tif,24.56334991955624,91.9509527187739,,curated location + WorldCover rule,"{'tree': 0.983, 'grass': 0.0, 'crop': 0.016, 'built': 0.001, 'water': 0.0}",not sampled,0
+BDX_00096,PermanentCrop,PermanentCrop/BDX_00096.tif,24.578382530327016,91.98684797530535,,curated location + WorldCover rule,"{'tree': 0.243, 'grass': 0.0, 'crop': 0.757, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00097,PermanentCrop,PermanentCrop/BDX_00097.tif,24.940323815130576,91.88445418013238,,curated location + WorldCover rule,"{'tree': 1.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00098,PermanentCrop,PermanentCrop/BDX_00098.tif,24.58813754540321,91.97760536189578,,curated location + WorldCover rule,"{'tree': 0.783, 'grass': 0.0, 'crop': 0.205, 'built': 0.012, 'water': 0.0}",not sampled,0
+BDX_00099,PermanentCrop,PermanentCrop/BDX_00099.tif,24.294436616471454,91.70721505701839,,curated location + WorldCover rule,"{'tree': 0.543, 'grass': 0.0, 'crop': 0.455, 'built': 0.003, 'water': 0.0}",not sampled,0
+BDX_00100,PermanentCrop,PermanentCrop/BDX_00100.tif,24.939474770298084,91.89381083326283,,curated location + WorldCover rule,"{'tree': 1.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00101,PermanentCrop,PermanentCrop/BDX_00101.tif,24.958431423733057,91.85063978454836,,curated location + WorldCover rule,"{'tree': 0.355, 'grass': 0.012, 'crop': 0.625, 'built': 0.001, 'water': 0.0}",not sampled,0
+BDX_00102,PermanentCrop,PermanentCrop/BDX_00102.tif,24.29234625238031,91.71890961107174,,curated location + WorldCover rule,"{'tree': 0.411, 'grass': 0.003, 'crop': 0.582, 'built': 0.003, 'water': 0.0}",not sampled,0
+BDX_00103,PermanentCrop,PermanentCrop/BDX_00103.tif,24.320081133528458,91.78313563206103,,curated location + WorldCover rule,"{'tree': 1.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00104,PermanentCrop,PermanentCrop/BDX_00104.tif,24.554673500713665,92.02425702909683,,curated location + WorldCover rule,"{'tree': 0.016, 'grass': 0.0, 'crop': 0.984, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00105,PermanentCrop,PermanentCrop/BDX_00105.tif,24.282241886218888,91.69209684898792,,curated location + WorldCover rule,"{'tree': 0.377, 'grass': 0.006, 'crop': 0.61, 'built': 0.001, 'water': 0.005}",not sampled,0
+BDX_00106,PermanentCrop,PermanentCrop/BDX_00106.tif,24.584108749773883,92.00235549894539,,curated location + WorldCover rule,"{'tree': 0.006, 'grass': 0.011, 'crop': 0.955, 'built': 0.0, 'water': 0.012}",not sampled,0
+BDX_00107,PermanentCrop,PermanentCrop/BDX_00107.tif,24.941596680553403,91.85941322936795,,curated location + WorldCover rule,"{'tree': 0.969, 'grass': 0.002, 'crop': 0.03, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00108,PermanentCrop,PermanentCrop/BDX_00108.tif,24.64165901798723,91.98829309321509,,curated location + WorldCover rule,"{'tree': 0.95, 'grass': 0.001, 'crop': 0.046, 'built': 0.003, 'water': 0.0}",not sampled,0
+BDX_00109,PermanentCrop,PermanentCrop/BDX_00109.tif,24.94208489554167,91.87765848647419,,curated location + WorldCover rule,"{'tree': 1.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00110,PermanentCrop,PermanentCrop/BDX_00110.tif,24.31018055576243,91.77035898330017,,curated location + WorldCover rule,"{'tree': 1.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00111,PermanentCrop,PermanentCrop/BDX_00111.tif,24.57243275001675,91.99063435904664,,curated location + WorldCover rule,"{'tree': 0.001, 'grass': 0.001, 'crop': 0.992, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00112,PermanentCrop,PermanentCrop/BDX_00112.tif,24.630443548747714,92.00206421805073,,curated location + WorldCover rule,"{'tree': 0.063, 'grass': 0.001, 'crop': 0.935, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00113,PermanentCrop,PermanentCrop/BDX_00113.tif,24.932067751710626,91.87526920178195,,curated location + WorldCover rule,"{'tree': 1.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00114,PermanentCrop,PermanentCrop/BDX_00114.tif,24.290867965731287,91.72998318059756,,curated location + WorldCover rule,"{'tree': 0.323, 'grass': 0.001, 'crop': 0.659, 'built': 0.017, 'water': 0.0}",not sampled,0
+BDX_00115,PermanentCrop,PermanentCrop/BDX_00115.tif,24.62147869440589,91.97732015760086,,curated location + WorldCover rule,"{'tree': 0.998, 'grass': 0.0, 'crop': 0.002, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00116,PermanentCrop,PermanentCrop/BDX_00116.tif,24.292577915279747,91.76010729484413,,curated location + WorldCover rule,"{'tree': 0.984, 'grass': 0.009, 'crop': 0.007, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00117,PermanentCrop,PermanentCrop/BDX_00117.tif,24.941376839901636,91.84790355489592,,curated location + WorldCover rule,"{'tree': 0.706, 'grass': 0.01, 'crop': 0.279, 'built': 0.006, 'water': 0.0}",not sampled,0
+BDX_00118,PermanentCrop,PermanentCrop/BDX_00118.tif,24.359121485173638,91.77887843277546,,curated location + WorldCover rule,"{'tree': 0.98, 'grass': 0.013, 'crop': 0.007, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00119,PermanentCrop,PermanentCrop/BDX_00119.tif,24.338574936162257,91.73519405047583,,curated location + WorldCover rule,"{'tree': 0.321, 'grass': 0.0, 'crop': 0.674, 'built': 0.005, 'water': 0.0}",not sampled,0
+BDX_00120,PermanentCrop,PermanentCrop/BDX_00120.tif,24.63083488031308,91.95192676014058,,curated location + WorldCover rule,"{'tree': 0.992, 'grass': 0.0, 'crop': 0.008, 'built': 0.0, 'water': 0.0}",correct,0
+BDX_00121,PermanentCrop,PermanentCrop/BDX_00121.tif,24.308700503744625,91.75446017793112,,curated location + WorldCover rule,"{'tree': 0.88, 'grass': 0.002, 'crop': 0.117, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00122,PermanentCrop,PermanentCrop/BDX_00122.tif,24.344382957126783,91.72966701445897,,curated location + WorldCover rule,"{'tree': 0.039, 'grass': 0.006, 'crop': 0.937, 'built': 0.004, 'water': 0.013}",not sampled,0
+BDX_00123,PermanentCrop,PermanentCrop/BDX_00123.tif,24.929260705339217,91.90377260902707,,curated location + WorldCover rule,"{'tree': 0.999, 'grass': 0.001, 'crop': 0.0, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00124,PermanentCrop,PermanentCrop/BDX_00124.tif,24.92693620075886,91.8928061377412,,curated location + WorldCover rule,"{'tree': 0.99, 'grass': 0.001, 'crop': 0.009, 'built': 0.0, 'water': 0.0}",correct,0
+BDX_00125,PermanentCrop,PermanentCrop/BDX_00125.tif,24.333804407595792,91.7247889533314,,curated location + WorldCover rule,"{'tree': 0.006, 'grass': 0.0, 'crop': 0.992, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00126,PermanentCrop,PermanentCrop/BDX_00126.tif,24.342512270554273,91.77911139040926,,curated location + WorldCover rule,"{'tree': 0.978, 'grass': 0.003, 'crop': 0.019, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00127,PermanentCrop,PermanentCrop/BDX_00127.tif,24.33541629485255,91.76108127386775,,curated location + WorldCover rule,"{'tree': 0.972, 'grass': 0.0, 'crop': 0.027, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00128,PermanentCrop,PermanentCrop/BDX_00128.tif,24.649477465586845,91.95956190987074,,curated location + WorldCover rule,"{'tree': 0.906, 'grass': 0.005, 'crop': 0.089, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00129,PermanentCrop,PermanentCrop/BDX_00129.tif,24.630520226010503,91.99599565088307,,curated location + WorldCover rule,"{'tree': 0.521, 'grass': 0.0, 'crop': 0.471, 'built': 0.008, 'water': 0.0}",not sampled,0
+BDX_00130,PermanentCrop,PermanentCrop/BDX_00130.tif,24.25860164002446,91.70820976325606,,curated location + WorldCover rule,"{'tree': 0.24, 'grass': 0.004, 'crop': 0.752, 'built': 0.004, 'water': 0.0}",not sampled,0
+BDX_00131,PermanentCrop,PermanentCrop/BDX_00131.tif,24.276358342303034,91.71874325710363,,curated location + WorldCover rule,"{'tree': 0.271, 'grass': 0.0, 'crop': 0.721, 'built': 0.009, 'water': 0.0}",not sampled,0
+BDX_00132,PermanentCrop,PermanentCrop/BDX_00132.tif,24.297155370305695,91.7910756891338,,curated location + WorldCover rule,"{'tree': 1.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00133,PermanentCrop,PermanentCrop/BDX_00133.tif,24.591920869638997,91.96983511112852,,curated location + WorldCover rule,"{'tree': 0.949, 'grass': 0.0, 'crop': 0.051, 'built': 0.0, 'water': 0.0}",correct,0
+BDX_00134,PermanentCrop,PermanentCrop/BDX_00134.tif,24.63122022484749,91.95753153389168,,curated location + WorldCover rule,"{'tree': 1.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00135,PermanentCrop,PermanentCrop/BDX_00135.tif,24.612252825629252,91.98837170354209,,curated location + WorldCover rule,"{'tree': 0.768, 'grass': 0.0, 'crop': 0.208, 'built': 0.024, 'water': 0.0}",not sampled,0
+BDX_00136,PermanentCrop,PermanentCrop/BDX_00136.tif,24.567508962735506,92.02443278195359,,curated location + WorldCover rule,"{'tree': 0.324, 'grass': 0.0, 'crop': 0.657, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00137,PermanentCrop,PermanentCrop/BDX_00137.tif,24.952495594387635,91.90617649811566,,curated location + WorldCover rule,"{'tree': 0.975, 'grass': 0.0, 'crop': 0.021, 'built': 0.004, 'water': 0.0}",not sampled,0
+BDX_00138,PermanentCrop,PermanentCrop/BDX_00138.tif,24.9367415987843,91.87498612629096,,curated location + WorldCover rule,"{'tree': 0.993, 'grass': 0.001, 'crop': 0.0, 'built': 0.006, 'water': 0.0}",not sampled,0
+BDX_00139,PermanentCrop,PermanentCrop/BDX_00139.tif,24.33149867757532,91.76108052993197,,curated location + WorldCover rule,"{'tree': 0.841, 'grass': 0.006, 'crop': 0.144, 'built': 0.008, 'water': 0.0}",not sampled,0
+BDX_00140,PermanentCrop,PermanentCrop/BDX_00140.tif,24.94396582269923,91.88279594439594,,curated location + WorldCover rule,"{'tree': 0.767, 'grass': 0.116, 'crop': 0.117, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00141,PermanentCrop,PermanentCrop/BDX_00141.tif,24.29302066335572,91.75534795078094,,curated location + WorldCover rule,"{'tree': 0.766, 'grass': 0.013, 'crop': 0.221, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00142,PermanentCrop,PermanentCrop/BDX_00142.tif,24.33215998251911,91.73253840754455,,curated location + WorldCover rule,"{'tree': 0.078, 'grass': 0.0, 'crop': 0.92, 'built': 0.002, 'water': 0.0}",not sampled,0
+BDX_00143,PermanentCrop,PermanentCrop/BDX_00143.tif,24.941273087034155,91.90108887028957,,curated location + WorldCover rule,"{'tree': 1.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00144,PermanentCrop,PermanentCrop/BDX_00144.tif,24.921317943859545,91.91838026167025,,curated location + WorldCover rule,"{'tree': 0.88, 'grass': 0.089, 'crop': 0.031, 'built': 0.0, 'water': 0.0}",correct,0
+BDX_00145,PermanentCrop,PermanentCrop/BDX_00145.tif,24.962646687901298,91.88949228788235,,curated location + WorldCover rule,"{'tree': 0.487, 'grass': 0.015, 'crop': 0.498, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00146,PermanentCrop,PermanentCrop/BDX_00146.tif,24.592867842481212,92.04256329123604,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.003, 'crop': 0.996, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00147,PermanentCrop,PermanentCrop/BDX_00147.tif,24.55020966171441,91.99873331157,,curated location + WorldCover rule,"{'tree': 0.047, 'grass': 0.011, 'crop': 0.932, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00148,PermanentCrop,PermanentCrop/BDX_00148.tif,24.57016903784825,91.97877682963859,,curated location + WorldCover rule,"{'tree': 0.772, 'grass': 0.0, 'crop': 0.219, 'built': 0.009, 'water': 0.0}",not sampled,0
+BDX_00149,PermanentCrop,PermanentCrop/BDX_00149.tif,24.564219538582435,91.97799864126353,,curated location + WorldCover rule,"{'tree': 0.6, 'grass': 0.001, 'crop': 0.378, 'built': 0.021, 'water': 0.0}",not sampled,0
+BDX_00150,PermanentCrop,PermanentCrop/BDX_00150.tif,24.26838527530431,91.75997513733562,,curated location + WorldCover rule,"{'tree': 0.981, 'grass': 0.0, 'crop': 0.019, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00151,PermanentCrop,PermanentCrop/BDX_00151.tif,24.28739279869318,91.76694027596803,,curated location + WorldCover rule,"{'tree': 0.998, 'grass': 0.0, 'crop': 0.002, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00152,PermanentCrop,PermanentCrop/BDX_00152.tif,24.95919673293645,91.88886144332972,,curated location + WorldCover rule,"{'tree': 0.679, 'grass': 0.258, 'crop': 0.055, 'built': 0.008, 'water': 0.0}",not sampled,0
+BDX_00153,PermanentCrop,PermanentCrop/BDX_00153.tif,24.965312416966462,91.91751817002482,,curated location + WorldCover rule,"{'tree': 0.85, 'grass': 0.063, 'crop': 0.087, 'built': 0.0, 'water': 0.0}",not sampled,0
+BDX_00154,PermanentCrop,PermanentCrop/BDX_00154.tif,24.932652744143446,91.8466770121142,,curated location + WorldCover rule,"{'tree': 0.834, 'grass': 0.041, 'crop': 0.12, 'built': 0.004, 'water': 0.0}",not sampled,0
+BDX_00155,PermanentCrop,PermanentCrop/BDX_00155.tif,24.948714506739563,91.9162647684234,,curated location + WorldCover rule,"{'tree': 1.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 0.0}",not sampled,0
+BD_00038,Residential,Residential/BD_00038.tif,22.342333843888397,91.77540774223593,0.905,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00040,Residential,Residential/BD_00040.tif,23.925165374506996,90.72078559867958,0.769,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00042,Residential,Residential/BD_00042.tif,23.7688585150702,90.35966285446358,0.992,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00044,Residential,Residential/BD_00044.tif,23.944928310757625,90.28061110946106,0.991,WorldCover majority class (>=70% of tile),,not sampled,4
+BD_00047,Residential,Residential/BD_00047.tif,23.743705687114854,90.40996851037426,0.83,WorldCover majority class (>=70% of tile),,not sampled,6
+BD_00052,Residential,Residential/BD_00052.tif,24.377916277703235,88.61513457270343,0.778,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00082,Residential,Residential/BD_00082.tif,22.354910257866074,91.78439089507714,0.862,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00086,Residential,Residential/BD_00086.tif,24.888159359083126,91.88859546803496,0.809,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00089,Residential,Residential/BD_00089.tif,24.74802217476048,90.42074829378367,0.725,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00095,Residential,Residential/BD_00095.tif,23.874859718596305,90.37583252957774,0.813,WorldCover majority class (>=70% of tile),,not sampled,8
+BD_00105,Residential,Residential/BD_00105.tif,23.71495959802303,90.47824047196735,0.745,WorldCover majority class (>=70% of tile),,not sampled,1
+BD_00107,Residential,Residential/BD_00107.tif,24.767785111011108,90.39020557412363,0.74,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00110,Residential,Residential/BD_00110.tif,23.779638298479632,90.39918872696484,0.858,WorldCover majority class (>=70% of tile),,not sampled,3
+BD_00122,Residential,Residential/BD_00122.tif,23.786824820752592,90.37403589900947,0.739,WorldCover majority class (>=70% of tile),,correct,19
+BD_00126,Residential,Residential/BD_00126.tif,24.25574539906298,90.40098535753305,0.702,WorldCover majority class (>=70% of tile),,correct,3
+BD_00129,Residential,Residential/BD_00129.tif,23.95031820246234,90.38840894355536,0.834,WorldCover majority class (>=70% of tile),,not sampled,5
+BD_00136,Residential,Residential/BD_00136.tif,23.79940123473026,90.43332470776136,0.964,WorldCover majority class (>=70% of tile),,correct,12
+BD_00139,Residential,Residential/BD_00139.tif,23.704179814613596,90.37583252957774,0.759,WorldCover majority class (>=70% of tile),,not sampled,21
+BD_00145,Residential,Residential/BD_00145.tif,23.804791126434978,90.36684937673652,0.969,WorldCover majority class (>=70% of tile),,not sampled,24
+BD_00156,Residential,Residential/BD_00156.tif,22.333350691047208,91.84367970382903,0.932,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00170,Residential,Residential/BD_00170.tif,23.743705687114854,90.38481568241889,0.94,WorldCover majority class (>=70% of tile),,not sampled,22
+BD_00172,Residential,Residential/BD_00172.tif,23.720349489727745,90.40996851037426,0.99,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00175,Residential,Residential/BD_00175.tif,22.324367538206012,91.79157741735008,0.826,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00191,Residential,Residential/BD_00191.tif,23.966487877576498,90.28240774002927,0.82,WorldCover majority class (>=70% of tile),,not sampled,7
+BD_00200,Residential,Residential/BD_00200.tif,22.333350691047208,91.85086622610197,0.79,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00211,Residential,Residential/BD_00211.tif,23.9898440749636,90.38122242128242,0.879,WorldCover majority class (>=70% of tile),,not sampled,6
+BD_00253,Residential,Residential/BD_00253.tif,23.975471030417694,90.37942579071421,0.717,WorldCover majority class (>=70% of tile),,not sampled,5
+BD_00269,Residential,Residential/BD_00269.tif,22.34413047445664,91.78439089507714,0.92,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00286,Residential,Residential/BD_00286.tif,23.69878992290888,90.43332470776136,0.974,WorldCover majority class (>=70% of tile),,not sampled,1
+BD_00287,Residential,Residential/BD_00287.tif,22.257892207181165,91.79337404791829,0.765,WorldCover majority class (>=70% of tile),,not sampled,6
+BD_00296,Residential,Residential/BD_00296.tif,23.774248406774916,90.35427296275884,0.804,WorldCover majority class (>=70% of tile),,not sampled,9
+BD_00300,Residential,Residential/BD_00300.tif,23.988047444395363,90.26084817321043,0.784,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00302,Residential,Residential/BD_00302.tif,23.87665634916454,90.38122242128242,0.853,WorldCover majority class (>=70% of tile),,not sampled,20
+BD_00317,Residential,Residential/BD_00317.tif,25.635557675470565,88.64208403122706,0.786,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00349,Residential,Residential/BD_00349.tif,23.882046240869258,90.40996851037426,0.736,WorldCover majority class (>=70% of tile),,not sampled,4
+BD_00361,Residential,Residential/BD_00361.tif,23.61794154733812,90.48722362480851,0.98,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00404,Residential,Residential/BD_00404.tif,25.628371153197612,88.63310087838585,0.878,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00407,Residential,Residential/BD_00407.tif,23.696993292340636,90.44590112173904,0.999,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00419,Residential,Residential/BD_00419.tif,21.188897019078937,92.15270016156614,0.721,WorldCover majority class (>=70% of tile),,not sampled,1
+BD_00428,Residential,Residential/BD_00428.tif,23.459838057333087,91.19150280755827,0.73,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00440,Residential,Residential/BD_00440.tif,23.46702457960604,91.19509606869474,0.727,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00461,Residential,Residential/BD_00461.tif,23.777841667911396,90.35966285446358,0.965,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00464,Residential,Residential/BD_00464.tif,23.87306308802806,90.38840894355536,0.974,WorldCover majority class (>=70% of tile),,not sampled,14
+BD_00467,Residential,Residential/BD_00467.tif,23.17237716641484,89.20083613794935,0.72,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00469,Residential,Residential/BD_00469.tif,23.743705687114854,90.42973144662488,0.958,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00470,Residential,Residential/BD_00470.tif,23.693400031204163,90.48363036367203,0.939,WorldCover majority class (>=70% of tile),,not sampled,2
+BD_00476,Residential,Residential/BD_00476.tif,23.60536513336045,90.48722362480851,0.828,WorldCover majority class (>=70% of tile),,not sampled,2
+BD_00482,Residential,Residential/BD_00482.tif,23.820960801549134,90.36145948503179,0.915,WorldCover majority class (>=70% of tile),,correct,20
+BD_00492,Residential,Residential/BD_00492.tif,23.797604604162025,90.40996851037426,0.76,WorldCover majority class (>=70% of tile),,correct,39
+BD_00493,Residential,Residential/BD_00493.tif,23.979064291554167,90.30037404571169,0.709,WorldCover majority class (>=70% of tile),,not sampled,6
+BD_00498,Residential,Residential/BD_00498.tif,23.738315795410138,90.370442637873,0.821,WorldCover majority class (>=70% of tile),,not sampled,2
+BD_00500,Residential,Residential/BD_00500.tif,24.038353100306054,90.26264480377864,0.763,WorldCover majority class (>=70% of tile),,not sampled,1
+BD_00502,Residential,Residential/BD_00502.tif,23.934148527348192,90.27162795661985,0.904,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00503,Residential,Residential/BD_00503.tif,23.673637094953534,90.48003710253556,0.815,WorldCover majority class (>=70% of tile),,not sampled,3
+BD_00505,Residential,Residential/BD_00505.tif,23.794011343025545,90.43512133832962,0.969,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00506,Residential,Residential/BD_00506.tif,22.800474638789353,89.5601622515972,0.914,WorldCover majority class (>=70% of tile),,not sampled,5
+BD_00510,Residential,Residential/BD_00510.tif,21.197880171920133,92.15449679213435,0.853,WorldCover majority class (>=70% of tile),,not sampled,3
+BD_00513,Residential,Residential/BD_00513.tif,23.639501114156992,90.51057982219567,0.866,WorldCover majority class (>=70% of tile),,not sampled,37
+BD_00515,Residential,Residential/BD_00515.tif,24.002420488941276,90.4171550326472,0.873,WorldCover majority class (>=70% of tile),,not sampled,12
+BD_00516,Residential,Residential/BD_00516.tif,22.335147321615445,91.79157741735008,0.827,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00517,Residential,Residential/BD_00517.tif,23.81916417098089,90.38122242128242,0.72,WorldCover majority class (>=70% of tile),,not sampled,3
+BD_00518,Residential,Residential/BD_00518.tif,23.855096782345676,90.25905154264217,0.796,WorldCover majority class (>=70% of tile),,not sampled,1
+BD_00519,Residential,Residential/BD_00519.tif,23.704179814613596,90.42434155492015,0.971,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00521,Residential,Residential/BD_00521.tif,24.854023378286584,89.37151604193207,0.795,WorldCover majority class (>=70% of tile),,correct,0
+BD_00522,Residential,Residential/BD_00522.tif,23.8101810181397,90.42613818548841,0.946,WorldCover majority class (>=70% of tile),,not sampled,7
+BD_00523,Residential,Residential/BD_00523.tif,22.277655143431794,91.78439089507714,0.842,WorldCover majority class (>=70% of tile),,correct,0
+BD_00524,Residential,Residential/BD_00524.tif,23.67902698665825,90.51417308333214,0.737,WorldCover majority class (>=70% of tile),,not sampled,23
+BD_00525,Residential,Residential/BD_00525.tif,22.299214710250666,91.77540774223593,0.961,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00526,Residential,Residential/BD_00526.tif,23.979064291554167,90.38122242128242,0.851,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00527,Residential,Residential/BD_00527.tif,23.763468623365483,90.39739209639657,0.908,WorldCover majority class (>=70% of tile),,not sampled,10
+BD_00528,Residential,Residential/BD_00528.tif,24.84324359487715,89.3769059336368,0.748,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00529,Residential,Residential/BD_00529.tif,23.80658775700322,90.35966285446358,0.933,WorldCover majority class (>=70% of tile),,not sampled,1
+BD_00530,Residential,Residential/BD_00530.tif,22.358503519002554,91.84367970382903,0.943,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00531,Residential,Residential/BD_00531.tif,23.458041426764844,91.17892639358058,0.812,WorldCover majority class (>=70% of tile),,correct,0
+BD_00532,Residential,Residential/BD_00532.tif,23.813774279276174,90.35786622389531,0.788,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00533,Residential,Residential/BD_00533.tif,23.72214612029599,90.36325611560005,0.781,WorldCover majority class (>=70% of tile),,not sampled,6
+BD_00534,Residential,Residential/BD_00534.tif,23.677230356090007,90.42793481605662,0.76,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00535,Residential,Residential/BD_00535.tif,23.790418081889072,90.26983132605159,0.913,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00536,Residential,Residential/BD_00536.tif,23.930555266211712,90.28959426230222,0.798,WorldCover majority class (>=70% of tile),,not sampled,27
+BD_00537,Residential,Residential/BD_00537.tif,23.709569706318312,90.45308764401199,0.957,WorldCover majority class (>=70% of tile),,not sampled,2
+BD_00538,Residential,Residential/BD_00538.tif,23.22627608346201,90.65610689822302,0.709,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00539,Residential,Residential/BD_00539.tif,23.90360580768813,90.38840894355536,0.708,WorldCover majority class (>=70% of tile),,not sampled,5
+BD_00540,Residential,Residential/BD_00540.tif,23.959301355303538,90.38481568241889,0.834,WorldCover majority class (>=70% of tile),,not sampled,3
+BD_00541,Residential,Residential/BD_00541.tif,23.693400031204163,90.44230786060257,1.0,WorldCover majority class (>=70% of tile),,not sampled,0
+BD_00542,Residential,Residential/BD_00542.tif,24.742632283055762,90.40996851037426,0.725,WorldCover majority class (>=70% of tile),,not sampled,1
+BDR_00001,River,River/BDR_00001.tif,22.63518462651136,90.71898896811138,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.01, 'grass': 0.15, 'crop': 0.418, 'built': 0.0, 'water': 0.391}",correct,0
+BDR_00003,River,River/BDR_00003.tif,23.704179814613596,90.74773505720322,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.012, 'grass': 0.095, 'crop': 0.275, 'built': 0.0, 'water': 0.566}",correct,0
+BDR_00004,River,River/BDR_00004.tif,20.903232758728926,92.28026093191107,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.598, 'grass': 0.03, 'crop': 0.005, 'built': 0.057, 'water': 0.293}",correct,0
+BDR_00005,River,River/BDR_00005.tif,22.137517959109147,90.64532711481354,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.294, 'grass': 0.036, 'crop': 0.431, 'built': 0.005, 'water': 0.223}",correct,0
+BDR_00006,River,River/BDR_00006.tif,22.746575721742182,90.65431026765475,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.241, 'grass': 0.062, 'crop': 0.317, 'built': 0.0, 'water': 0.364}",correct,0
+BDR_00007,River,River/BDR_00007.tif,21.65602096682109,92.02873265235763,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.002, 'grass': 0.025, 'crop': 0.461, 'built': 0.0, 'water': 0.474}",correct,0
+BDR_00009,River,River/BDR_00009.tif,22.43755526400507,90.44769775230725,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.238, 'grass': 0.003, 'crop': 0.419, 'built': 0.0, 'water': 0.335}",correct,0
+BDR_00014,River,River/BDR_00014.tif,22.6459644099208,90.45308764401199,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.395, 'grass': 0.023, 'crop': 0.034, 'built': 0.0, 'water': 0.547}",correct,0
+BDR_00015,River,River/BDR_00015.tif,22.61182842912426,90.4405112300343,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.157, 'grass': 0.018, 'crop': 0.304, 'built': 0.0, 'water': 0.512}",correct,0
+BDR_00017,River,River/BDR_00017.tif,23.882046240869258,91.00285659789313,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.02, 'grass': 0.001, 'crop': 0.723, 'built': 0.013, 'water': 0.173}",correct,0
+BDR_00021,River,River/BDR_00021.tif,24.38689943054443,90.99746670618845,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.021, 'grass': 0.009, 'crop': 0.537, 'built': 0.0, 'water': 0.412}",correct,0
+BDR_00023,River,River/BDR_00023.tif,22.879526383791877,89.33199016943081,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.321, 'grass': 0.0, 'crop': 0.267, 'built': 0.038, 'water': 0.358}",correct,0
+BDR_00024,River,River/BDR_00024.tif,24.401272475090344,91.11784095426043,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.255, 'grass': 0.031, 'crop': 0.31, 'built': 0.036, 'water': 0.326}",correct,0
+BDR_00026,River,River/BDR_00026.tif,23.69878992290888,89.32839690829434,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.299, 'grass': 0.012, 'crop': 0.143, 'built': 0.003, 'water': 0.538}",correct,0
+BDR_00028,River,River/BDR_00028.tif,22.56511603435004,92.19581929520388,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.242, 'grass': 0.102, 'crop': 0.176, 'built': 0.0, 'water': 0.48}",correct,0
+BDR_00029,River,River/BDR_00029.tif,25.283418084095715,89.70748595819276,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.017, 'grass': 0.011, 'crop': 0.769, 'built': 0.0, 'water': 0.202}",correct,0
+BDR_00031,River,River/BDR_00031.tif,25.03009317397401,88.74269534304841,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.431, 'grass': 0.057, 'crop': 0.253, 'built': 0.021, 'water': 0.21}",correct,0
+BDR_00033,River,River/BDR_00033.tif,22.802271269357597,90.4854269942403,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.0, 'grass': 0.058, 'crop': 0.568, 'built': 0.0, 'water': 0.368}",correct,0
+BDR_00034,River,River/BDR_00034.tif,22.81305105276703,90.35427296275884,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.078, 'grass': 0.042, 'crop': 0.295, 'built': 0.0, 'water': 0.564}",correct,0
+BDR_00035,River,River/BDR_00035.tif,23.231665975166727,90.72258222924785,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.293, 'grass': 0.0, 'crop': 0.446, 'built': 0.0, 'water': 0.261}",correct,0
+BDR_00036,River,River/BDR_00036.tif,22.954984867657913,90.35067970162237,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.125, 'grass': 0.003, 'crop': 0.291, 'built': 0.0, 'water': 0.579}",correct,0
+BDR_00037,River,River/BDR_00037.tif,24.447984869864555,91.21845226608184,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.0, 'grass': 0.0, 'crop': 0.401, 'built': 0.0, 'water': 0.558}",correct,0
+BDR_00041,River,River/BDR_00041.tif,23.043019765501626,89.81528379228712,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.294, 'grass': 0.002, 'crop': 0.424, 'built': 0.016, 'water': 0.262}",correct,3
+BDR_00044,River,River/BDR_00044.tif,22.672913868444383,90.53932591128745,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.0, 'grass': 0.007, 'crop': 0.678, 'built': 0.0, 'water': 0.315}",correct,0
+BDR_00045,River,River/BDR_00045.tif,23.662857311544094,90.2410852369598,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.088, 'grass': 0.005, 'crop': 0.452, 'built': 0.0, 'water': 0.355}",correct,0
+BDR_00046,River,River/BDR_00046.tif,23.10769846595823,90.51596971390035,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.002, 'grass': 0.001, 'crop': 0.606, 'built': 0.0, 'water': 0.391}",correct,0
+BDR_00048,River,River/BDR_00048.tif,25.41996200728188,89.62663758262204,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.172, 'grass': 0.027, 'crop': 0.563, 'built': 0.005, 'water': 0.215}",correct,0
+BDR_00050,River,River/BDR_00050.tif,23.657467419839378,90.3237302430988,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.255, 'grass': 0.107, 'crop': 0.426, 'built': 0.0, 'water': 0.184}",correct,0
+BDR_00051,River,River/BDR_00051.tif,22.892102797769546,89.57094203500662,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.344, 'grass': 0.031, 'crop': 0.053, 'built': 0.006, 'water': 0.531}",correct,0
+BDR_00052,River,River/BDR_00052.tif,22.60104864571482,89.43439811182043,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.173, 'grass': 0.006, 'crop': 0.374, 'built': 0.008, 'water': 0.416}",correct,0
+BDR_00053,River,River/BDR_00053.tif,22.32616416877425,90.61837765628997,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.177, 'grass': 0.039, 'crop': 0.24, 'built': 0.0, 'water': 0.54}",correct,0
+BDR_00055,River,River/BDR_00055.tif,23.127461402208866,89.72185900273871,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.328, 'grass': 0.011, 'crop': 0.269, 'built': 0.007, 'water': 0.379}",correct,1
+BDR_00057,River,River/BDR_00057.tif,23.58560219710982,90.03626935218051,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.004, 'grass': 0.016, 'crop': 0.571, 'built': 0.0, 'water': 0.408}",correct,0
+BDR_00058,River,River/BDR_00058.tif,22.141111220245627,90.59681808947113,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.095, 'grass': 0.049, 'crop': 0.339, 'built': 0.001, 'water': 0.51}",correct,0
+BDR_00060,River,River/BDR_00060.tif,23.069969224025215,90.4638674274214,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.355, 'grass': 0.002, 'crop': 0.446, 'built': 0.0, 'water': 0.189}",correct,0
+BDR_00061,River,River/BDR_00061.tif,23.616144916769883,90.73156538208906,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.162, 'grass': 0.002, 'crop': 0.396, 'built': 0.011, 'water': 0.345}",correct,0
+BDR_00063,River,River/BDR_00063.tif,24.243168985085305,90.98489029221076,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.0, 'grass': 0.0, 'crop': 0.585, 'built': 0.0, 'water': 0.415}",correct,0
+BDR_00064,River,River/BDR_00064.tif,23.930555266211712,89.25114179386009,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.0, 'grass': 0.079, 'crop': 0.324, 'built': 0.0, 'water': 0.595}",correct,0
+BDR_00065,River,River/BDR_00065.tif,23.18495358039251,89.7344354167164,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.706, 'grass': 0.0, 'crop': 0.008, 'built': 0.001, 'water': 0.278}",correct,1
+BDR_00066,River,River/BDR_00066.tif,24.676156952030915,91.9155449265586,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.249, 'grass': 0.014, 'crop': 0.519, 'built': 0.001, 'water': 0.216}",correct,0
+BDR_00067,River,River/BDR_00067.tif,22.21297644297519,90.5321393890145,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.617, 'grass': 0.046, 'crop': 0.129, 'built': 0.006, 'water': 0.164}",correct,0
+BDR_00069,River,River/BDR_00069.tif,23.334073917556353,90.53573265015098,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.004, 'grass': 0.016, 'crop': 0.607, 'built': 0.0, 'water': 0.357}",correct,0
+BDR_00072,River,River/BDR_00072.tif,25.089381982725897,91.43045467313402,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.194, 'grass': 0.021, 'crop': 0.398, 'built': 0.0, 'water': 0.379}",correct,0
+BDR_00073,River,River/BDR_00073.tif,22.644167779352557,90.56627536981102,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.275, 'grass': 0.0, 'crop': 0.257, 'built': 0.002, 'water': 0.465}",correct,0
+BDR_00074,River,River/BDR_00074.tif,22.631591365374888,89.51165322625474,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.215, 'grass': 0.013, 'crop': 0.274, 'built': 0.0, 'water': 0.483}",correct,1
+BDR_00075,River,River/BDR_00075.tif,23.026850090387477,90.6381405925406,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.022, 'grass': 0.003, 'crop': 0.6, 'built': 0.0, 'water': 0.374}",correct,0
+BDR_00076,River,River/BDR_00076.tif,23.350243592670502,89.61046790750788,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.375, 'grass': 0.001, 'crop': 0.21, 'built': 0.004, 'water': 0.409}",correct,0
+BDR_00078,River,River/BDR_00078.tif,24.877379575673693,92.48867007782684,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.471, 'grass': 0.0, 'crop': 0.365, 'built': 0.0, 'water': 0.164}",correct,0
+BDR_00079,River,River/BDR_00079.tif,24.722869346805133,89.49728018170885,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.26, 'grass': 0.048, 'crop': 0.484, 'built': 0.019, 'water': 0.151}",correct,0
+BDR_00080,River,River/BDR_00080.tif,24.891752620219606,92.2155822314545,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.472, 'grass': 0.001, 'crop': 0.247, 'built': 0.006, 'water': 0.273}",correct,0
+BDR_00081,River,River/BDR_00081.tif,21.641647922275176,92.04849558860826,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.0, 'grass': 0.028, 'crop': 0.387, 'built': 0.0, 'water': 0.574}",correct,0
+BDR_00082,River,River/BDR_00082.tif,24.165913870651032,88.99242699203364,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.509, 'grass': 0.005, 'crop': 0.028, 'built': 0.031, 'water': 0.397}",correct,0
+BDR_00083,River,River/BDR_00083.tif,22.888509536633066,89.92667488751795,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.302, 'grass': 0.0, 'crop': 0.495, 'built': 0.0, 'water': 0.203}",correct,0
+BDR_00084,River,River/BDR_00084.tif,22.7196262632186,90.50518993049093,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.105, 'grass': 0.06, 'crop': 0.358, 'built': 0.0, 'water': 0.41}",correct,0
+BDR_00086,River,River/BDR_00086.tif,22.123144914563234,89.13615743749278,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.618, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 0.382}",correct,0
+BDR_00088,River,River/BDR_00088.tif,24.963617842949162,91.16455334903463,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.151, 'grass': 0.017, 'crop': 0.413, 'built': 0.002, 'water': 0.41}",correct,0
+BDR_00089,River,River/BDR_00089.tif,24.64741086293909,88.07794203279997,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.158, 'grass': 0.002, 'crop': 0.314, 'built': 0.004, 'water': 0.513}",correct,0
+BDR_00091,River,River/BDR_00091.tif,23.233462605734964,90.20515262559502,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.508, 'grass': 0.0, 'crop': 0.163, 'built': 0.0, 'water': 0.329}",correct,0
+BDR_00093,River,River/BDR_00093.tif,22.41779232775444,91.9083584042856,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.711, 'grass': 0.038, 'crop': 0.017, 'built': 0.006, 'water': 0.228}",correct,0
+BDR_00096,River,River/BDR_00096.tif,23.481397624151953,89.64640051887267,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.12, 'grass': 0.0, 'crop': 0.496, 'built': 0.0, 'water': 0.297}",correct,0
+BDR_00099,River,River/BDR_00099.tif,23.19214010266547,90.21413577843617,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.189, 'grass': 0.043, 'crop': 0.209, 'built': 0.0, 'water': 0.514}",correct,0
+BDR_00103,River,River/BDR_00103.tif,22.636981257079604,89.50087344284532,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.044, 'grass': 0.021, 'crop': 0.597, 'built': 0.0, 'water': 0.319}",correct,0
+BDR_00105,River,River/BDR_00105.tif,22.54535309809941,89.48650039829937,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.216, 'grass': 0.021, 'crop': 0.341, 'built': 0.011, 'water': 0.394}",correct,0
+BDR_00106,River,River/BDR_00106.tif,22.160874156496256,90.07759185525003,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.699, 'grass': 0.024, 'crop': 0.041, 'built': 0.033, 'water': 0.198}",correct,8
+BDR_00107,River,River/BDR_00107.tif,22.644167779352557,90.55908884753808,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.008, 'grass': 0.003, 'crop': 0.42, 'built': 0.0, 'water': 0.564}",correct,0
+BDR_00108,River,River/BDR_00108.tif,23.908995699392847,89.68233313023745,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.022, 'grass': 0.105, 'crop': 0.485, 'built': 0.0, 'water': 0.362}",correct,0
+BDR_00109,River,River/BDR_00109.tif,24.210829634857006,90.99207681448371,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.022, 'grass': 0.0, 'crop': 0.448, 'built': 0.0, 'water': 0.519}",correct,0
+BDR_00110,River,River/BDR_00110.tif,25.709219528768365,89.71107921932929,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.041, 'grass': 0.063, 'crop': 0.373, 'built': 0.002, 'water': 0.509}",correct,0
+BDR_00114,River,River/BDR_00114.tif,24.293474640996003,91.1429937822158,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.0, 'grass': 0.009, 'crop': 0.779, 'built': 0.0, 'water': 0.153}",correct,0
+BDR_00116,River,River/BDR_00116.tif,25.371452981939427,89.66975671625977,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.001, 'grass': 0.115, 'crop': 0.284, 'built': 0.0, 'water': 0.558}",correct,0
+BDR_00117,River,River/BDR_00117.tif,21.774598584324863,89.41643180613806,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.77, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 0.23}",correct,0
+BDR_00118,River,River/BDR_00118.tif,24.8594132699913,92.17425972838498,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.482, 'grass': 0.0, 'crop': 0.242, 'built': 0.003, 'water': 0.273}",correct,0
+BDR_00120,River,River/BDR_00120.tif,23.43468522937774,90.19616947275381,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.0, 'grass': 0.14, 'crop': 0.387, 'built': 0.0, 'water': 0.455}",correct,0
+BDR_00121,River,River/BDR_00121.tif,23.723942750864225,90.73695527379374,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.004, 'grass': 0.0, 'crop': 0.633, 'built': 0.0, 'water': 0.345}",correct,0
+BDR_00122,River,River/BDR_00122.tif,22.54175983696293,90.81780364936452,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.004, 'grass': 0.052, 'crop': 0.506, 'built': 0.0, 'water': 0.362}",correct,0
+BDR_00123,River,River/BDR_00123.tif,22.911865734020175,92.40243181055138,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.752, 'grass': 0.0, 'crop': 0.035, 'built': 0.0, 'water': 0.205}",correct,0
+BDR_00124,River,River/BDR_00124.tif,25.242095581026213,89.6212476909173,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.008, 'grass': 0.046, 'crop': 0.442, 'built': 0.0, 'water': 0.496}",correct,0
+BDR_00125,River,River/BDR_00125.tif,22.080025780925503,89.17568330999404,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.427, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 0.573}",correct,0
+BDR_00126,River,River/BDR_00126.tif,24.5234433537306,91.06214540664502,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.0, 'grass': 0.002, 'crop': 0.605, 'built': 0.0, 'water': 0.388}",correct,0
+BDR_00129,River,River/BDR_00129.tif,23.012477045841564,90.52495286674156,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.128, 'grass': 0.025, 'crop': 0.538, 'built': 0.001, 'water': 0.306}",correct,0
+BDR_00130,River,River/BDR_00130.tif,24.42283204190921,91.0513656232356,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.077, 'grass': 0.14, 'crop': 0.32, 'built': 0.007, 'water': 0.431}",correct,0
+BDR_00131,River,River/BDR_00131.tif,24.223406048834676,91.04597573153086,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.0, 'grass': 0.0, 'crop': 0.572, 'built': 0.0, 'water': 0.428}",correct,0
+BDR_00132,River,River/BDR_00132.tif,24.76598848044287,91.18431628528526,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.11, 'grass': 0.026, 'crop': 0.656, 'built': 0.0, 'water': 0.166}",correct,0
+BDR_00134,River,River/BDR_00134.tif,22.04588980012896,89.9805738045651,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.6, 'grass': 0.003, 'crop': 0.086, 'built': 0.005, 'water': 0.304}",correct,18
+BDR_00135,River,River/BDR_00135.tif,22.87413649208716,90.33271339593995,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.115, 'grass': 0.001, 'crop': 0.336, 'built': 0.0, 'water': 0.547}",correct,0
+BDR_00136,River,River/BDR_00136.tif,22.61901495139721,90.02009967706636,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.139, 'grass': 0.001, 'crop': 0.411, 'built': 0.0, 'water': 0.449}",correct,0
+BDR_00137,River,River/BDR_00137.tif,23.758078731660767,90.04704913558999,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.367, 'grass': 0.011, 'crop': 0.417, 'built': 0.0, 'water': 0.199}",correct,2
+BDR_00138,River,River/BDR_00138.tif,22.550742989804128,89.72365563330692,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.272, 'grass': 0.074, 'crop': 0.082, 'built': 0.0, 'water': 0.547}",correct,2
+BDR_00139,River,River/BDR_00139.tif,24.056319405988447,89.65718030228209,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.0, 'grass': 0.01, 'crop': 0.443, 'built': 0.0, 'water': 0.451}",correct,0
+BDR_00140,River,River/BDR_00140.tif,25.543929516490373,89.68233313023745,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.0, 'grass': 0.143, 'crop': 0.44, 'built': 0.0, 'water': 0.377}",correct,0
+BDR_00143,River,River/BDR_00143.tif,23.529906649494407,90.60400461174407,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.236, 'grass': 0.0, 'crop': 0.338, 'built': 0.015, 'water': 0.333}",correct,0
+BDR_00146,River,River/BDR_00146.tif,22.354910257866074,89.90511532069911,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.278, 'grass': 0.004, 'crop': 0.376, 'built': 0.0, 'water': 0.342}",correct,0
+BDR_00147,River,River/BDR_00147.tif,22.318977646501295,89.16670015715283,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.053, 'grass': 0.05, 'crop': 0.524, 'built': 0.007, 'water': 0.32}",correct,0
+BDR_00149,River,River/BDR_00149.tif,22.351316996729594,90.63095407026765,,WorldCover water share 15-60 % (river channel through land),"{'tree': 0.067, 'grass': 0.375, 'crop': 0.245, 'built': 0.0, 'water': 0.303}",correct,0
+BDX_00000,SeaLake,SeaLake/BDX_00000.tif,21.79614095228748,89.5273725169907,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00001,SeaLake,SeaLake/BDX_00001.tif,21.750452220879314,89.45010887578846,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00002,SeaLake,SeaLake/BDX_00002.tif,21.245342371653944,91.7441439577742,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",correct,0
+BDX_00003,SeaLake,SeaLake/BDX_00003.tif,21.305630339294986,91.76137382605889,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00004,SeaLake,SeaLake/BDX_00004.tif,21.366763382014735,91.81224491968256,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00005,SeaLake,SeaLake/BDX_00005.tif,21.296902938868634,91.75628153647831,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00006,SeaLake,SeaLake/BDX_00006.tif,21.24287413114918,91.76661547679595,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00007,SeaLake,SeaLake/BDX_00007.tif,21.339478272755724,91.70625139527068,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00008,SeaLake,SeaLake/BDX_00008.tif,21.762717245508355,89.52854587702143,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00009,SeaLake,SeaLake/BDX_00009.tif,21.705996710288673,89.58623391605309,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00010,SeaLake,SeaLake/BDX_00010.tif,21.37386696190698,91.85754291177393,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00011,SeaLake,SeaLake/BDX_00011.tif,21.756198195529713,89.3516741404866,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00012,SeaLake,SeaLake/BDX_00012.tif,21.20908838591853,91.83212808071642,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00013,SeaLake,SeaLake/BDX_00013.tif,21.75126714874229,89.30060448171331,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00014,SeaLake,SeaLake/BDX_00014.tif,21.703604935385226,89.30930217205608,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00015,SeaLake,SeaLake/BDX_00015.tif,21.713847962352155,89.56836747725939,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00016,SeaLake,SeaLake/BDX_00016.tif,21.206017818834276,91.8281422960853,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00017,SeaLake,SeaLake/BDX_00017.tif,21.37864303606199,91.83636015875061,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",correct,0
+BDX_00018,SeaLake,SeaLake/BDX_00018.tif,21.742724014087525,89.53884581139175,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00019,SeaLake,SeaLake/BDX_00019.tif,21.258636291923697,91.81740383893876,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00020,SeaLake,SeaLake/BDX_00020.tif,21.71116857339955,89.42296132669648,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00021,SeaLake,SeaLake/BDX_00021.tif,21.288116501769593,91.78613648515103,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00022,SeaLake,SeaLake/BDX_00022.tif,21.737968180677807,89.36085441388026,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00023,SeaLake,SeaLake/BDX_00023.tif,21.343461691931083,91.75006776079323,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00024,SeaLake,SeaLake/BDX_00024.tif,21.2548009969179,91.73171956968312,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00025,SeaLake,SeaLake/BDX_00025.tif,21.726669319303998,89.43037003005709,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00026,SeaLake,SeaLake/BDX_00026.tif,21.398693073035574,91.71529898303176,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00027,SeaLake,SeaLake/BDX_00027.tif,21.397574066475148,91.79009862889033,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00028,SeaLake,SeaLake/BDX_00028.tif,21.348089208462184,91.81934105548552,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00029,SeaLake,SeaLake/BDX_00029.tif,21.340457135908828,91.75970674717703,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00030,SeaLake,SeaLake/BDX_00030.tif,21.25689759825898,91.70614222840128,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00031,SeaLake,SeaLake/BDX_00031.tif,22.544866372639703,92.21093850801363,,curated location + WorldCover rule,"{'tree': 0.009, 'grass': 0.012, 'crop': 0.014, 'built': 0.0, 'water': 0.965}",not sampled,0
+BDX_00032,SeaLake,SeaLake/BDX_00032.tif,21.776506157199005,89.32344844588143,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",correct,0
+BDX_00033,SeaLake,SeaLake/BDX_00033.tif,21.206080200426086,91.7649958606791,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00034,SeaLake,SeaLake/BDX_00034.tif,21.301080925853803,91.75264325157697,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00035,SeaLake,SeaLake/BDX_00035.tif,22.57430152038186,92.21245997052728,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00036,SeaLake,SeaLake/BDX_00036.tif,21.247308082870568,91.737524757046,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00037,SeaLake,SeaLake/BDX_00037.tif,21.28229908473003,91.7208311609903,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00038,SeaLake,SeaLake/BDX_00038.tif,22.547920763996224,92.1984148544225,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00039,SeaLake,SeaLake/BDX_00039.tif,21.798114895093878,89.54250357788818,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00040,SeaLake,SeaLake/BDX_00040.tif,21.707777210244657,89.35181886450002,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00041,SeaLake,SeaLake/BDX_00041.tif,21.73799950237802,89.46010445626162,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.016, 'crop': 0.001, 'built': 0.0, 'water': 0.969}",not sampled,0
+BDX_00042,SeaLake,SeaLake/BDX_00042.tif,21.23527017281777,91.7837454580278,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00043,SeaLake,SeaLake/BDX_00043.tif,21.312718834788882,91.76535516286724,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00044,SeaLake,SeaLake/BDX_00044.tif,21.353050060224096,91.71204842502415,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00045,SeaLake,SeaLake/BDX_00045.tif,21.772728775846033,89.51443260401072,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00046,SeaLake,SeaLake/BDX_00046.tif,21.742494401987187,89.30690295347146,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00047,SeaLake,SeaLake/BDX_00047.tif,21.34903637391096,91.79167998307672,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",correct,0
+BDX_00048,SeaLake,SeaLake/BDX_00048.tif,21.725754037540494,89.31400411103553,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00049,SeaLake,SeaLake/BDX_00049.tif,22.622110531997333,92.20349346926182,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",correct,0
+BDX_00050,SeaLake,SeaLake/BDX_00050.tif,21.733744026513474,89.31449108658403,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00051,SeaLake,SeaLake/BDX_00051.tif,22.649014140154787,92.20692791091528,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00052,SeaLake,SeaLake/BDX_00052.tif,22.651471610009438,92.20270053494666,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",correct,0
+BDX_00053,SeaLake,SeaLake/BDX_00053.tif,21.767140515490134,89.4813042662675,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00054,SeaLake,SeaLake/BDX_00054.tif,21.72775244295917,89.50673868165507,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00055,SeaLake,SeaLake/BDX_00055.tif,21.70498642073769,89.3158677727164,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00056,SeaLake,SeaLake/BDX_00056.tif,21.752884541507456,89.33411405907472,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",correct,0
+BDX_00057,SeaLake,SeaLake/BDX_00057.tif,21.709401029218835,89.32168329248653,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00058,SeaLake,SeaLake/BDX_00058.tif,21.724286145374233,89.50818833400892,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00059,SeaLake,SeaLake/BDX_00059.tif,22.62086680360187,92.19935786806766,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00060,SeaLake,SeaLake/BDX_00060.tif,21.719529747867544,89.42637525520257,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00061,SeaLake,SeaLake/BDX_00061.tif,22.583842286611127,92.17974135583997,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.001, 'crop': 0.008, 'built': 0.0, 'water': 0.991}",not sampled,0
+BDX_00062,SeaLake,SeaLake/BDX_00062.tif,22.5786481983185,92.20930533477775,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00063,SeaLake,SeaLake/BDX_00063.tif,22.649377823137737,92.21566324830383,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.016, 'crop': 0.029, 'built': 0.0, 'water': 0.955}",not sampled,0
+BDX_00064,SeaLake,SeaLake/BDX_00064.tif,22.630177322716722,92.21127574747005,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00065,SeaLake,SeaLake/BDX_00065.tif,22.62928805266115,92.20370088600403,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",correct,0
+BDX_00066,SeaLake,SeaLake/BDX_00066.tif,22.61752448281521,92.20276931172427,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00067,SeaLake,SeaLake/BDX_00067.tif,22.594840796270596,92.19849576034208,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00068,SeaLake,SeaLake/BDX_00068.tif,22.697799910351822,92.17462601038214,,curated location + WorldCover rule,"{'tree': 0.01, 'grass': 0.014, 'crop': 0.012, 'built': 0.0, 'water': 0.962}",not sampled,0
+BDX_00069,SeaLake,SeaLake/BDX_00069.tif,22.580791004559057,92.18400692578103,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00070,SeaLake,SeaLake/BDX_00070.tif,22.661041346251125,92.21898467047065,,curated location + WorldCover rule,"{'tree': 0.007, 'grass': 0.009, 'crop': 0.014, 'built': 0.0, 'water': 0.97}",not sampled,0
+BDX_00071,SeaLake,SeaLake/BDX_00071.tif,22.53445304790375,92.21573943785812,,curated location + WorldCover rule,"{'tree': 0.013, 'grass': 0.001, 'crop': 0.015, 'built': 0.0, 'water': 0.971}",not sampled,0
+BDX_00072,SeaLake,SeaLake/BDX_00072.tif,22.600055551750774,92.22436905621355,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00073,SeaLake,SeaLake/BDX_00073.tif,22.616415197094504,92.21522905488138,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00074,SeaLake,SeaLake/BDX_00074.tif,22.576989629317097,92.19861946240658,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0
+BDX_00075,SeaLake,SeaLake/BDX_00075.tif,22.64059153851909,92.20932275657236,,curated location + WorldCover rule,"{'tree': 0.0, 'grass': 0.0, 'crop': 0.0, 'built': 0.0, 'water': 1.0}",not sampled,0

@@ -1,0 +1,34 @@
+\begin{table}[t]
+\centering
+\caption{EuroSAT: Calibration (ECE, AURC in \%; NLL $\times$100) before and after temperature scaling (TS) fitted on validation.}
+\label{tab:calibration}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Split} & \textbf{Model} & \textbf{Acc.} & \textbf{ECE} & \textbf{ECE (TS)} & \textbf{NLL} & \textbf{AURC} \\
+\midrule
+random & CNN-GCN-Att v1 & 98.25 & 0.96 & 0.44 & 6.07 & 0.08 \\
+random & v2-SA (ours) & 98.58 & 0.63 & 0.38 & 4.81 & 0.05 \\
+random & CNN-GCN-Att v2 & 98.73 & 0.62 & 0.29 & 4.68 & 0.05 \\
+random & ConvNeXtTiny & 98.96 & 0.58 & 0.36 & 3.62 & 0.03 \\
+random & EfficientNetB0 & 99.13 & 0.46 & 0.30 & 3.09 & 0.02 \\
+random & MobileNetV2 & 98.89 & 0.49 & 0.29 & 3.58 & 0.04 \\
+random & ResNet18 & 99.03 & 0.50 & 0.25 & 3.12 & 0.03 \\
+random & SimpleCNN & 97.98 & 0.69 & 0.58 & 6.26 & 0.10 \\
+spatial\_block & CNN-GCN-Att v1 & 93.53 & 4.94 & 3.39 & 38.93 & 1.14 \\
+spatial\_block & v2-SA (ours) & 93.50 & 3.96 & 2.79 & 23.60 & 0.73 \\
+spatial\_block & CNN-GCN-Att v2 & 94.51 & 3.75 & 2.41 & 28.72 & 0.83 \\
+spatial\_block & EfficientNetB0 & 95.69 & 2.31 & 1.97 & 19.68 & 0.63 \\
+spatial\_block & MobileNetV2 & 95.24 & 3.26 & 2.54 & 21.17 & 0.48 \\
+spatial\_block & ResNet18 & 93.42 & 4.36 & 3.10 & 28.98 & 0.95 \\
+spatial\_block & SimpleCNN & 93.91 & 3.08 & 3.02 & 28.26 & 1.28 \\
+east\_holdout & CNN-GCN-Att v1 & 93.35 & 4.70 & 3.13 & 31.82 & 0.91 \\
+east\_holdout & v2-SA (ours) & 94.64 & 2.74 & 2.22 & 18.61 & 0.57 \\
+east\_holdout & CNN-GCN-Att v2 & 94.52 & 3.70 & 2.65 & 24.30 & 0.73 \\
+east\_holdout & EfficientNetB0 & 96.65 & 1.43 & 1.10 & 11.29 & 0.28 \\
+east\_holdout & MobileNetV2 & 96.79 & 1.67 & 1.07 & 10.62 & 0.21 \\
+east\_holdout & ResNet18 & 95.03 & 2.45 & 2.24 & 17.61 & 0.60 \\
+east\_holdout & SimpleCNN & 92.71 & 2.80 & 3.15 & 24.96 & 0.94 \\
+\bottomrule
+\end{tabular}}
+\end{table}

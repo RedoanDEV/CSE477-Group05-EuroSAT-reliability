@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\caption{EuroSAT: Random-split test results (mean $\pm$ std over seeds) and cost. CPU latency is single-threaded, batch 1.}
+\label{tab:main}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Input} & \textbf{Acc. (\%)} & \textbf{Macro-F1 (\%)} & \textbf{Params} & \textbf{GFLOPs} & \textbf{CPU ms} \\
+\midrule
+CNN-GCN-Att v1 & 224 & 98.25 $\pm$ 0.09 & 98.19 $\pm$ 0.10 & 0.33M & 3.18 & 57.00 \\
+CNN-GCN-Att v1 & 64 & 98.53 $\pm$ 0.09 & 98.46 $\pm$ 0.10 & 0.33M & 0.28 & 7.60 \\
+\textbf{v2-SA (ours)} & \textbf{224} & \textbf{98.58 $\pm$ 0.17} & \textbf{98.53 $\pm$ 0.18} & \textbf{0.92M} & \textbf{2.80} & \textbf{44.80} \\
+\textbf{v2-SA (ours)} & \textbf{64} & \textbf{98.20 $\pm$ 0.07} & \textbf{98.13 $\pm$ 0.07} & \textbf{0.92M} & \textbf{0.25} & \textbf{7.38} \\
+CNN-GCN-Att v2 & 224 & 98.73 $\pm$ 0.48 & 98.69 $\pm$ 0.50 & 0.90M & 2.80 & 45.36 \\
+CNN-GCN-Att v2 & 64 & 98.19 $\pm$ 0.59 & 98.14 $\pm$ 0.61 & 0.90M & 0.25 & 6.96 \\
+ConvNeXtTiny & 224 & 98.96 $\pm$ 0.16 & 98.92 $\pm$ 0.17 & 27.84M & 9.01 & 111.67 \\
+ConvNeXtTiny & 64 & 98.66 $\pm$ 0.36 & 98.62 $\pm$ 0.37 & 27.84M & 0.74 & 32.80 \\
+EfficientNetB0 & 224 & 99.13 $\pm$ 0.10 & 99.10 $\pm$ 0.11 & 4.02M & 0.84 & 33.29 \\
+EfficientNetB0 & 64 & 98.69 $\pm$ 0.06 & 98.64 $\pm$ 0.04 & 4.02M & 0.07 & 11.54 \\
+MobileNetV2 & 224 & 98.89 $\pm$ 0.25 & 98.85 $\pm$ 0.25 & 2.24M & 0.67 & 22.76 \\
+MobileNetV2 & 64 & 98.94 $\pm$ 0.12 & 98.91 $\pm$ 0.11 & 2.24M & 0.05 & 8.02 \\
+ResNet18 & 224 & 99.03 $\pm$ 0.19 & 98.99 $\pm$ 0.21 & 11.21M & 4.41 & 67.58 \\
+ResNet18 & 64 & 98.70 $\pm$ 0.08 & 98.67 $\pm$ 0.09 & 11.21M & 0.36 & 13.17 \\
+SimpleCNN & 224 & 97.98 $\pm$ 0.06 & 97.88 $\pm$ 0.07 & 0.14M & 3.15 & 55.55 \\
+SimpleCNN & 64 & 98.30 $\pm$ 0.08 & 98.24 $\pm$ 0.08 & 0.14M & 0.26 & 6.13 \\
+\bottomrule
+\end{tabular}}
+\end{table}

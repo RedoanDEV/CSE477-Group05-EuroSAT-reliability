@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{EuroSAT: Test accuracy (\%) on the random split and on unseen locations (64px); gap in percentage points; ECE in \%.}
+\label{tab:spatial}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\textbf{Model} & \textbf{east\_holdout} & \textbf{random} & \textbf{spatial\_block} & \textbf{gap\_spatial\_block\_pp} & \textbf{gap\_east\_holdout\_pp} & \textbf{ece\_east\_holdout} & \textbf{ece\_random} & \textbf{ece\_spatial\_block} \\
+\midrule
+SimpleCNN & 92.71 $\pm$ 1.91 & 98.30 $\pm$ 0.08 & 93.91 $\pm$ 0.47 & 4.39 & 5.59 & 2.80 & 0.38 & 3.08 \\
+ResNet18 & 95.02 $\pm$ 0.76 & 98.70 $\pm$ 0.08 & 93.42 $\pm$ 1.22 & 5.29 & 3.68 & 2.45 & 0.70 & 4.36 \\
+MobileNetV2 & 96.79 $\pm$ 0.16 & 98.94 $\pm$ 0.12 & 95.24 $\pm$ 0.72 & 3.70 & 2.15 & 1.67 & 0.48 & 3.26 \\
+EfficientNetB0 & 96.65 $\pm$ 1.05 & 98.69 $\pm$ 0.06 & 95.69 $\pm$ 1.22 & 3.00 & 2.04 & 1.42 & 0.50 & 2.31 \\
+CNN-GCN-Att v1 & 93.35 $\pm$ 0.52 & 98.53 $\pm$ 0.09 & 93.53 $\pm$ 0.50 & 5.00 & 5.19 & 4.70 & 0.83 & 4.94 \\
+CNN-GCN-Att v2 & 94.52 $\pm$ 0.61 & 98.19 $\pm$ 0.59 & 94.51 $\pm$ 0.77 & 3.68 & 3.67 & 3.70 & 0.86 & 3.75 \\
+\textbf{v2-SA (ours)} & \textbf{94.64 $\pm$ 1.03} & \textbf{98.20 $\pm$ 0.07} & \textbf{93.50 $\pm$ 1.18} & \textbf{4.70} & \textbf{3.56} & \textbf{2.74} & \textbf{0.83} & \textbf{3.96} \\
+\bottomrule
+\end{tabular}}
+\end{table}

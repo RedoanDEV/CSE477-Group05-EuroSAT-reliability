@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{EuroSAT: Int8 post-training quantisation on CPU (64px, single thread).}
+\label{tab:int8}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Quantisation} & \textbf{FP32 acc.} & \textbf{INT8 acc.} & \textbf{FP32 MB} & \textbf{INT8 MB} & \textbf{FP32 ms} & \textbf{INT8 ms} \\
+\midrule
+\textbf{v2-SA (ours)} & \textbf{static (FX, x86)} & \textbf{98.20} & \textbf{98.02} & \textbf{3.53} & \textbf{1.17} & \textbf{8.41} & \textbf{6.06} \\
+CNN-GCN-Att v1 & static (FX, x86) & 98.57 & 98.48 & 1.26 & 0.57 & 8.29 & 6.33 \\
+ResNet18 & static (FX, x86) & 98.78 & 98.57 & 42.85 & 10.82 & 14.53 & 5.50 \\
+MobileNetV2 & static (FX, x86) & 98.93 & 90.17 & 8.77 & 2.53 & 8.83 & 6.12 \\
+EfficientNetB0 & static (FX, x86) & 98.67 & 33.85 & 15.63 & 4.56 & 12.85 & 12.15 \\
+\bottomrule
+\end{tabular}}
+\end{table}

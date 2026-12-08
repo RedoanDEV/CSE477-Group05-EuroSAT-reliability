@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{EuroSAT: Ablation of v2-SA (64px, 3 seeds).}
+\label{tab:ablation}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Variant} & \textbf{Val acc.} & \textbf{Test acc.} & \textbf{Missing-band acc.} & \textbf{$\textbackslash{}Delta$ val} & \textbf{$\textbackslash{}Delta$ missing} \\
+\midrule
+\textbf{full} & \textbf{98.32 $\pm$ 0.15} & \textbf{98.20 $\pm$ 0.07} & \textbf{97.35 $\pm$ 0.07} & \textbf{0.00} & \textbf{0.00} \\
+no\_gcn & 98.25 $\pm$ 0.08 & 98.31 $\pm$ 0.07 & 97.38 $\pm$ 0.04 & -0.07 & 0.03 \\
+no\_mhsa & 98.31 $\pm$ 0.09 & 98.10 $\pm$ 0.07 & 97.26 $\pm$ 0.03 & -0.01 & -0.09 \\
+mean\_pooling & 98.00 $\pm$ 0.36 & 97.86 $\pm$ 0.36 & 96.94 $\pm$ 0.66 & -0.32 & -0.41 \\
+no\_residual\_fusion & 98.01 $\pm$ 0.50 & 97.71 $\pm$ 0.61 & 96.48 $\pm$ 1.04 & -0.31 & -0.87 \\
+scratch\_stem & 97.04 $\pm$ 0.06 & 97.05 $\pm$ 0.07 & 94.06 $\pm$ 0.03 & -1.28 & -3.29 \\
+cnn\_only & 98.32 $\pm$ 0.04 & 98.09 $\pm$ 0.13 & 97.06 $\pm$ 0.11 & 0.00 & -0.29 \\
+graph\_4\_neighbour & 98.22 $\pm$ 0.00 & 98.27 $\pm$ 0.17 & 97.39 $\pm$ 0.06 & -0.10 & 0.05 \\
+graph\_learned & 98.21 $\pm$ 0.09 & 98.13 $\pm$ 0.08 & 97.37 $\pm$ 0.01 & -0.11 & 0.02 \\
+grid\_4x4 & 98.28 $\pm$ 0.15 & 98.22 $\pm$ 0.10 & 97.29 $\pm$ 0.06 & -0.04 & -0.06 \\
+no\_film & 98.02 $\pm$ 0.12 & 98.07 $\pm$ 0.07 & 97.16 $\pm$ 0.06 & -0.30 & -0.19 \\
+no\_rescale & 98.33 $\pm$ 0.07 & 98.29 $\pm$ 0.23 & 97.07 $\pm$ 0.13 & 0.01 & -0.27 \\
+no\_band\_dropout & 98.62 $\pm$ 0.30 & 98.57 $\pm$ 0.22 & 70.57 $\pm$ 1.95 & 0.30 & -26.78 \\
+strong\_augmentation & 97.96 $\pm$ 0.55 & 97.83 $\pm$ 0.48 & 96.74 $\pm$ 0.90 & -0.36 & -0.61 \\
+\bottomrule
+\end{tabular}}
+\end{table}

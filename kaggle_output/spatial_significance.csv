@@ -1,0 +1,13 @@
+A,B,mean_diff_pp,seeds_p_below_005,max_p,verdict,split
+SimpleCNN@64,CNN_GCN_Att_v2_SA@64,-0.4108398514655905,1/3,0.47957668647454993,no significant difference,spatial_block
+ResNet18@64,CNN_GCN_Att_v2_SA@64,0.07900766374338748,2/3,0.9421914836304666,no significant difference,spatial_block
+MobileNetV2@64,CNN_GCN_Att_v2_SA@64,-1.7460693687287643,2/3,0.12416342132229323,no significant difference,spatial_block
+EfficientNetB0@64,CNN_GCN_Att_v2_SA@64,-2.196413052066045,2/3,0.6502722402634351,no significant difference,spatial_block
+CNN_GCN_Att_v1@64,CNN_GCN_Att_v2_SA@64,-0.031603065497350556,1/3,0.9026137740803215,no significant difference,spatial_block
+CNN_GCN_Att_v2@64,CNN_GCN_Att_v2_SA@64,-1.011298095915299,2/3,0.61354723759346,no significant difference,spatial_block
+SimpleCNN@64,CNN_GCN_Att_v2_SA@64,1.9320987654320998,1/3,0.6112801480437421,no significant difference,east_holdout
+ResNet18@64,CNN_GCN_Att_v2_SA@64,-0.3827160493827179,3/3,0.001354478357551105,B significantly worse,east_holdout
+MobileNetV2@64,CNN_GCN_Att_v2_SA@64,-2.148148148148151,3/3,2.6528755595268727e-05,B significantly worse,east_holdout
+EfficientNetB0@64,CNN_GCN_Att_v2_SA@64,-2.0061728395061706,3/3,3.8812332987711015e-07,B significantly worse,east_holdout
+CNN_GCN_Att_v1@64,CNN_GCN_Att_v2_SA@64,1.2962962962962954,2/3,0.7321095598413812,no significant difference,east_holdout
+CNN_GCN_Att_v2@64,CNN_GCN_Att_v2_SA@64,0.12345679012345882,0/3,0.4118646540510399,no significant difference,east_holdout

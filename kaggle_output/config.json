@@ -1,0 +1,133 @@
+{
+  "_T_START": 1796618220.466243,
+  "DATASET_DIR": "/kaggle/input/datasets/redoanmozumder/eurosatsatalite",
+  "BANGLADESH_DIR": "/kaggle/input/bangladesh-s2-test",
+  "DATASET": "eurosat",
+  "SO2SAT_DIR": "/kaggle/input/so2sat-lcz42",
+  "SO2SAT_TRAIN_SAMPLES": 30000,
+  "PREVIOUS_RUNS_DIR": "/kaggle/input/datasets/redoanmozumder/eurosat-runs2/runs",
+  "ALLOW_FRESH_START": false,
+  "RUN_MAIN": true,
+  "RUN_ABLATION": true,
+  "RUN_SPECTRAL": true,
+  "RUN_SPATIAL": true,
+  "RUN_INT8": true,
+  "RUN_BANGLADESH": true,
+  "RUN_EXPLAIN": true,
+  "SPLIT_SEED": 42,
+  "TEST_FRAC": 0.2,
+  "VAL_FRAC": 0.1,
+  "SPATIAL_BLOCK_KM": 50,
+  "SPATIAL_BUFFER_KM": 5,
+  "EAST_HOLDOUT_QUANTILE": 0.8,
+  "SEEDS": [
+    0,
+    1,
+    2
+  ],
+  "RESOLUTIONS": [
+    64,
+    224
+  ],
+  "MODELS": [
+    "SimpleCNN",
+    "ResNet18",
+    "MobileNetV2",
+    "EfficientNetB0",
+    "ConvNeXtTiny",
+    "CNN_GCN_Att_v1",
+    "CNN_GCN_Att_v2",
+    "CNN_GCN_Att_v2_SA"
+  ],
+  "INCLUDE_VIT": false,
+  "PROPOSED": "CNN_GCN_Att_v2_SA",
+  "PRETRAINED": true,
+  "SPECTRAL_RES": 64,
+  "SPECTRAL_MODELS": [
+    "ResNet18+SD",
+    "MobileNetV2+SD",
+    "EfficientNetB0+SD",
+    "CNN_GCN_Att_v2+SD"
+  ],
+  "SD_PROB": 0.5,
+  "SD_SENSOR_FRAC": 0.5,
+  "SD_MAX_RANDOM_DROP": 6,
+  "RANDOM_DROP_K": [
+    1,
+    3,
+    6
+  ],
+  "RANDOM_DROP_DRAWS": 3,
+  "SPATIAL_RES": 64,
+  "SPATIAL_SPLITS": [
+    "spatial_block",
+    "east_holdout"
+  ],
+  "SPATIAL_MODELS": [
+    "SimpleCNN",
+    "ResNet18",
+    "MobileNetV2",
+    "EfficientNetB0",
+    "CNN_GCN_Att_v1",
+    "CNN_GCN_Att_v2",
+    "CNN_GCN_Att_v2_SA"
+  ],
+  "INT8_RES": 64,
+  "INT8_MODELS": [
+    "CNN_GCN_Att_v2_SA",
+    "CNN_GCN_Att_v1",
+    "ResNet18",
+    "MobileNetV2",
+    "EfficientNetB0"
+  ],
+  "BD_CLASS_ALIASES": {
+    "Rice": "AnnualCrop",
+    "Paddy": "AnnualCrop",
+    "Cropland": "AnnualCrop",
+    "Tea": "PermanentCrop",
+    "Orchard": "PermanentCrop",
+    "Mangrove": "Forest",
+    "Tree": "Forest",
+    "Urban": "Residential",
+    "BuiltUp": "Residential",
+    "Water": "River",
+    "Grassland": "HerbaceousVegetation"
+  },
+  "EPOCHS": 30,
+  "PATIENCE": 7,
+  "BATCH_SIZE": 64,
+  "WEIGHT_DECAY": 0.0001,
+  "LABEL_SMOOTHING": 0.0,
+  "USE_CLASS_WEIGHTS": true,
+  "AUG_LEVEL": "standard",
+  "HEAD_DROPOUT": 0.3,
+  "LR_GRID": [
+    0.001,
+    0.0003,
+    0.0001
+  ],
+  "LR_SEARCH_EPOCHS": 10,
+  "NUM_WORKERS": 2,
+  "ABLATION_RESOLUTION": 64,
+  "ABLATION_SEEDS": [
+    0,
+    1,
+    2
+  ],
+  "N_BOOTSTRAP": 2000,
+  "LATENCY_RUNS": 50,
+  "ECE_BINS": 15,
+  "TIME_BUDGET_HOURS": 9.5,
+  "SMOKE_TEST": false,
+  "USE_AMP": true,
+  "MODEL_LIST": [
+    "SimpleCNN",
+    "ResNet18",
+    "MobileNetV2",
+    "EfficientNetB0",
+    "ConvNeXtTiny",
+    "CNN_GCN_Att_v1",
+    "CNN_GCN_Att_v2",
+    "CNN_GCN_Att_v2_SA"
+  ]
+}

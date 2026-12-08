@@ -1,0 +1,63 @@
+{
+  "DATASET_DIR": "/kaggle/input/datasets/redoanmozumder/eurosatsatalite",
+  "PREVIOUS_RUNS_DIR": null,
+  "SPLIT_SEED": 42,
+  "TEST_FRAC": 0.2,
+  "VAL_FRAC": 0.1,
+  "SEEDS": [
+    0,
+    1,
+    2
+  ],
+  "RESOLUTIONS": [
+    64,
+    224
+  ],
+  "MODELS": [
+    "SimpleCNN",
+    "ResNet18",
+    "MobileNetV2",
+    "EfficientNetB0",
+    "ConvNeXtTiny",
+    "CNN_GCN_Att_v1",
+    "CNN_GCN_Att_v2"
+  ],
+  "INCLUDE_VIT": false,
+  "PROPOSED": "CNN_GCN_Att_v2",
+  "PRETRAINED": true,
+  "EPOCHS": 30,
+  "PATIENCE": 7,
+  "BATCH_SIZE": 64,
+  "WEIGHT_DECAY": 0.0001,
+  "LABEL_SMOOTHING": 0.0,
+  "USE_CLASS_WEIGHTS": true,
+  "AUG_LEVEL": "standard",
+  "HEAD_DROPOUT": 0.3,
+  "LR_GRID": [
+    0.001,
+    0.0003,
+    0.0001
+  ],
+  "LR_SEARCH_EPOCHS": 10,
+  "NUM_WORKERS": 2,
+  "RUN_ABLATION": true,
+  "ABLATION_RESOLUTION": 64,
+  "ABLATION_SEEDS": [
+    0,
+    1,
+    2
+  ],
+  "N_BOOTSTRAP": 2000,
+  "LATENCY_RUNS": 50,
+  "SMOKE_TEST": false,
+  "USE_AMP": false,
+  "MODEL_LIST": [
+    "SimpleCNN",
+    "ResNet18",
+    "MobileNetV2",
+    "EfficientNetB0",
+    "ConvNeXtTiny",
+    "CNN_GCN_Att_v1",
+    "CNN_GCN_Att_v2"
+  ]
+}

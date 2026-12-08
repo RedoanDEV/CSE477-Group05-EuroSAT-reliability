@@ -1,0 +1,25 @@
+# backups and intermediate folders (not needed to reproduce the paper)
+bangladesh_s2_backup_zeros/
+bangladesh_s2_excluded/
+paper/generated_before_recipe_bd/
+paper/main_before_recipe_bd.tex
+paper/main_before_results.tex
+kaggle_output/numbers_placeholder_backup.tex
+# the Bangladesh set is in bangladesh_s2/ and on Kaggle as a zip
+bangladesh-s2-test.zip
+# label-review pages used while checking tiles
+bangladesh_review*.html
+# python / latex clutter
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.synctex.gz
+# trained model weights and secrets
+*.pt
+*.pth
+kaggle.json
+.env
