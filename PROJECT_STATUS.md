@@ -41,7 +41,7 @@
 | 224×224 resize in EDA / Task 2 / Task 3 notebooks | the three original notebooks | done, smoke-tested |
 | PyTorch installed locally (CPU) | — | done |
 | Literature review: graph models, EuroSAT results, foundation models, spatial splits, missing bands, calibration | this conversation; summarised in `paper/main.tex` Related Work | done (some references need author lists, marked `TODO verify`) |
-| **Paper pipeline notebook** (28 cells): leakage-free 70/10/20 split, 3 seeds, one training recipe, learning-rate search on validation, McNemar + bootstrap, FLOPs and latency | `Group05_EuroSAT_paper_pipeline.ipynb` | done |
+| **Paper pipeline notebook** (28 cells): leakage-free 70/10/20 split, 3 seeds, one training recipe, learning-rate search on validation, McNemar + bootstrap, FLOPs and latency | `EuroSAT_paper_pipeline.ipynb` | done |
 | Band order checked from the data (B10 cirrus position) | notebook §5 | done |
 | RQ1: GeoTIFF coordinates → 50 km spatial-block split and east-Europe hold-out (5 km buffer), split maps | notebook §4, §18 | done |
 | RQ2: missing-band and cross-sensor scenarios for every run, "+ band dropout" baselines, significance per scenario | notebook §6, §17 | done |

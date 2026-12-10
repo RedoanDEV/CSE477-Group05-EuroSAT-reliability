@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{So2Sat LCZ42: Int8 post-training quantisation on CPU (64px, single thread).}
+\label{tab:so2sat_int8}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Quantisation} & \textbf{FP32 acc.} & \textbf{INT8 acc.} & \textbf{FP32 MB} & \textbf{INT8 MB} & \textbf{FP32 ms} & \textbf{INT8 ms} \\
+\midrule
+\textbf{v2-SA (ours)} & \textbf{static (FX, x86)} & \textbf{48.82} & \textbf{43.12} & \textbf{3.53} & \textbf{1.17} & \textbf{7.14} & \textbf{5.31} \\
+CNN-GCN-Att v1 & static (FX, x86) & 64.07 & 56.67 & 1.26 & 0.57 & 7.21 & 5.34 \\
+ResNet18 & static (FX, x86) & 34.27 & 31.22 & 42.86 & 10.82 & 12.79 & 4.72 \\
+MobileNetV2 & static (FX, x86) & 34.02 & 29.77 & 8.81 & 2.54 & 8.08 & 5.34 \\
+EfficientNetB0 & static (FX, x86) & 14.85 & 13.92 & 15.66 & 4.57 & 11.30 & 10.91 \\
+\bottomrule
+\end{tabular}}
+\end{table}

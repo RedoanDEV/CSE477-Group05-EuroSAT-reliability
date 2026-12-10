@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{So2Sat LCZ42: Test accuracy (\%) on the random split and on unseen locations (64px); gap in percentage points; ECE in \%.}
+\label{tab:so2sat_spatial}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Model} & \textbf{city\_holdout} & \textbf{random} & \textbf{gap\_city\_holdout\_pp} & \textbf{ece\_city\_holdout} & \textbf{ece\_random} \\
+\midrule
+SimpleCNN & 58.76 $\pm$ 0.73 & 84.32 $\pm$ 0.46 & 25.56 & 14.59 & 2.67 \\
+ResNet18 & 62.52 $\pm$ 0.27 & 88.69 $\pm$ 0.59 & 26.18 & 25.05 & 4.97 \\
+MobileNetV2 & 64.46 $\pm$ 0.67 & 87.89 $\pm$ 0.58 & 23.43 & 20.86 & 3.81 \\
+EfficientNetB0 & 66.78 $\pm$ 0.73 & 87.83 $\pm$ 0.81 & 21.05 & 19.50 & 3.91 \\
+CNN-GCN-Att v1 & 58.19 $\pm$ 0.32 & 85.12 $\pm$ 0.35 & 26.93 & 21.72 & 2.17 \\
+CNN-GCN-Att v2 & 61.86 $\pm$ 0.49 & 86.83 $\pm$ 0.53 & 24.97 & 23.27 & 3.55 \\
+\textbf{v2-SA (ours)} & \textbf{62.07 $\pm$ 0.92} & \textbf{81.61 $\pm$ 0.44} & \textbf{19.54} & \textbf{16.97} & \textbf{2.26} \\
+\bottomrule
+\end{tabular}}
+\end{table}

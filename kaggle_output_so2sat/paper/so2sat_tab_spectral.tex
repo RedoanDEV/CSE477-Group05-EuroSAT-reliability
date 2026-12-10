@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\caption{So2Sat LCZ42: Test accuracy (\%) with bands missing at test time (64px). Missing bands are set to the training mean.}
+\label{tab:so2sat_spectral}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+\textbf{Model} & \textbf{full} & \textbf{landsat8\_like} & \textbf{rgb\_nir} & \textbf{rgb} & \textbf{no\_red\_edge} & \textbf{no\_swir} & \textbf{rand\_drop1} & \textbf{rand\_drop3} & \textbf{rand\_drop6} & \textbf{Mean missing} \\
+\midrule
+CNN-GCN-Att v1 & 85.12 $\pm$ 0.35 & 18.17 $\pm$ 1.80 & 22.51 $\pm$ 3.20 & 18.88 $\pm$ 6.23 & 22.51 $\pm$ 4.48 & 35.57 $\pm$ 0.42 & 35.86 $\pm$ 1.67 & 27.02 $\pm$ 1.66 & 11.55 $\pm$ 0.73 & 24.01 $\pm$ 1.67 \\
+\textbf{v2-SA (ours)} & \textbf{81.61 $\pm$ 0.44} & \textbf{81.44 $\pm$ 0.08} & \textbf{80.20 $\pm$ 0.60} & \textbf{73.16 $\pm$ 0.70} & \textbf{80.54 $\pm$ 0.61} & \textbf{77.92 $\pm$ 0.21} & \textbf{79.45 $\pm$ 0.23} & \textbf{76.63 $\pm$ 0.14} & \textbf{68.72 $\pm$ 0.71} & \textbf{77.26 $\pm$ 0.10} \\
+CNN-GCN-Att v2 & 86.83 $\pm$ 0.53 & 41.73 $\pm$ 3.16 & 33.86 $\pm$ 2.46 & 23.11 $\pm$ 0.24 & 48.88 $\pm$ 2.03 & 46.34 $\pm$ 7.73 & 51.90 $\pm$ 3.27 & 34.76 $\pm$ 3.14 & 19.83 $\pm$ 3.43 & 37.55 $\pm$ 1.55 \\
+ConvNeXtTiny & 89.53 $\pm$ 0.13 & 57.52 $\pm$ 0.81 & 49.83 $\pm$ 3.79 & 26.19 $\pm$ 0.59 & 76.56 $\pm$ 1.26 & 64.89 $\pm$ 2.19 & 73.12 $\pm$ 3.52 & 63.61 $\pm$ 3.43 & 38.21 $\pm$ 4.06 & 56.24 $\pm$ 1.47 \\
+EfficientNetB0 & 87.83 $\pm$ 0.81 & 54.63 $\pm$ 4.42 & 56.64 $\pm$ 5.57 & 30.62 $\pm$ 3.25 & 80.55 $\pm$ 1.02 & 57.11 $\pm$ 5.29 & 64.33 $\pm$ 3.05 & 60.49 $\pm$ 1.94 & 37.03 $\pm$ 4.98 & 55.17 $\pm$ 1.83 \\
+MobileNetV2 & 87.89 $\pm$ 0.58 & 46.89 $\pm$ 7.31 & 51.36 $\pm$ 7.02 & 27.07 $\pm$ 2.28 & 74.02 $\pm$ 2.32 & 64.86 $\pm$ 6.97 & 64.59 $\pm$ 2.84 & 64.34 $\pm$ 1.37 & 27.43 $\pm$ 3.65 & 52.57 $\pm$ 1.39 \\
+ResNet18 & 88.69 $\pm$ 0.59 & 38.89 $\pm$ 5.97 & 31.23 $\pm$ 2.99 & 21.71 $\pm$ 3.44 & 50.67 $\pm$ 0.34 & 47.03 $\pm$ 1.29 & 57.67 $\pm$ 1.67 & 39.76 $\pm$ 2.91 & 26.59 $\pm$ 2.61 & 39.19 $\pm$ 0.50 \\
+SimpleCNN & 84.32 $\pm$ 0.46 & 27.65 $\pm$ 1.14 & 16.66 $\pm$ 1.72 & 18.40 $\pm$ 2.33 & 20.04 $\pm$ 0.79 & 35.60 $\pm$ 2.53 & 38.52 $\pm$ 3.50 & 27.97 $\pm$ 2.46 & 14.27 $\pm$ 1.54 & 24.89 $\pm$ 1.02 \\
+v2 + band dropout & 81.93 $\pm$ 0.25 & 80.73 $\pm$ 0.53 & 79.12 $\pm$ 0.86 & 72.01 $\pm$ 0.51 & 80.08 $\pm$ 0.63 & 77.69 $\pm$ 1.33 & 79.08 $\pm$ 0.33 & 75.78 $\pm$ 0.30 & 62.64 $\pm$ 0.37 & 75.89 $\pm$ 0.50 \\
+EfficientNetB0 + band dropout + SA & 85.38 $\pm$ 1.13 & 84.57 $\pm$ 0.83 & 84.50 $\pm$ 1.03 & 78.92 $\pm$ 0.65 & 84.79 $\pm$ 0.95 & 84.46 $\pm$ 1.13 & 84.86 $\pm$ 1.21 & 83.79 $\pm$ 1.08 & 73.41 $\pm$ 1.95 & 82.41 $\pm$ 1.01 \\
+EfficientNetB0 + band dropout & 86.78 $\pm$ 0.78 & 84.94 $\pm$ 0.85 & 84.93 $\pm$ 0.82 & 78.36 $\pm$ 0.66 & 85.90 $\pm$ 0.48 & 85.47 $\pm$ 0.55 & 85.33 $\pm$ 0.71 & 83.52 $\pm$ 0.59 & 68.15 $\pm$ 2.58 & 82.08 $\pm$ 0.81 \\
+MobileNetV2 + band dropout + SA & 85.41 $\pm$ 0.15 & 84.48 $\pm$ 0.55 & 84.19 $\pm$ 0.21 & 78.04 $\pm$ 0.94 & 84.90 $\pm$ 0.04 & 84.18 $\pm$ 0.03 & 84.62 $\pm$ 0.06 & 83.39 $\pm$ 0.15 & 75.61 $\pm$ 0.70 & 82.43 $\pm$ 0.21 \\
+MobileNetV2 + band dropout & 84.89 $\pm$ 1.41 & 82.94 $\pm$ 1.42 & 82.99 $\pm$ 1.49 & 76.74 $\pm$ 1.89 & 83.90 $\pm$ 1.21 & 82.41 $\pm$ 1.50 & 83.26 $\pm$ 0.99 & 81.49 $\pm$ 1.24 & 68.71 $\pm$ 1.28 & 80.30 $\pm$ 1.37 \\
+ResNet18 + band dropout + SA & 84.15 $\pm$ 0.09 & 83.59 $\pm$ 0.38 & 82.76 $\pm$ 0.07 & 77.09 $\pm$ 0.28 & 83.14 $\pm$ 0.49 & 82.01 $\pm$ 0.31 & 83.32 $\pm$ 0.11 & 81.63 $\pm$ 0.19 & 74.05 $\pm$ 1.07 & 80.95 $\pm$ 0.20 \\
+ResNet18 + band dropout & 84.12 $\pm$ 0.34 & 82.38 $\pm$ 0.55 & 81.76 $\pm$ 0.51 & 74.87 $\pm$ 0.95 & 82.33 $\pm$ 0.78 & 80.78 $\pm$ 0.89 & 82.08 $\pm$ 0.26 & 79.22 $\pm$ 0.23 & 67.95 $\pm$ 1.72 & 78.92 $\pm$ 0.59 \\
+\bottomrule
+\end{tabular}}
+\end{table}

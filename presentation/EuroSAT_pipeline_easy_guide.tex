@@ -1,0 +1,672 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{float}
+\makeatletter\renewcommand{\fps@figure}{H}\makeatother
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../paper/generated/}}
+
+\definecolor{ink}{HTML}{1B2A33}
+\definecolor{pa}{HTML}{1F6FB2}   % Person A colour
+\definecolor{pb}{HTML}{B2551F}   % Person B colour
+\definecolor{soft}{HTML}{F3F6F8}
+\definecolor{green}{HTML}{2E7D4F}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=3pt}
+
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small EuroSAT paper pipeline, explained simply}
+\rhead{\small Group 05}
+\cfoot{\small\thepage}
+
+\lstset{basicstyle=\ttfamily\small, backgroundcolor=\color{soft}, frame=single,
+        rulecolor=\color{gray!40}, breaklines=true, columns=fullflexible,
+        keepspaces=true, showstringspaces=false, xleftmargin=4pt, xrightmargin=4pt}
+
+% Boxes
+\newtcolorbox{idea}[1][]{colback=green!6,colframe=green!60!black,fonttitle=\bfseries,
+  title={Everyday picture#1},breakable}
+\newtcolorbox{why}{colback=yellow!8,colframe=orange!70!black,fonttitle=\bfseries,
+  title={Why this matters},breakable}
+\newtcolorbox{say}[1]{colback=#1!5,colframe=#1,fonttitle=\bfseries,
+  title={What to say (in your own words)},breakable}
+\newtcolorbox{honest}{colback=red!4,colframe=red!55!black,fonttitle=\bfseries,
+  title={Be honest about this},breakable}
+
+\newcommand{\A}{\textcolor{pa}{\textbf{Person A}}}
+\newcommand{\B}{\textcolor{pb}{\textbf{Person B}}}
+\newcommand{\cell}[1]{\textsf{\small\colorbox{soft}{#1}}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- TITLE
+\begin{center}
+{\Huge\bfseries\color{ink} Teaching a Computer to Read Satellite Photos}\\[6pt]
+{\Large The \texttt{EuroSAT\_paper\_pipeline} notebook, explained so that anyone can follow it}\\[10pt]
+{\large Group 05 \;\textbullet\; Presentation guide and plain-language code walkthrough}
+\end{center}
+
+\vspace{4pt}
+\begin{tcolorbox}[colback=soft,colframe=ink,title=\textbf{How to use this booklet}]
+\begin{itemize}
+  \item \textbf{Part 1} (page \pageref{sec:split}) shows how the two of you split the presentation: who says what, in what order, and how long each part takes.
+  \item \textbf{Part 2} (page \pageref{sec:bigpicture}) explains the whole project in everyday words. Read it first, even if you are the person presenting the second half.
+  \item \textbf{Parts 3 and 4} walk through the notebook \emph{one block of code at a time}. Every block has: what it does, an everyday picture, the one line of code worth showing, and why it matters.
+  \item \textbf{Part 5} gives the questions faculty are likely to ask, with short answers.
+  \item \textbf{Part 6} is a small dictionary of every technical word used.
+\end{itemize}
+No programming knowledge is needed. Where you see a grey code box, you do not need to understand every symbol; the text next to it says what it means.
+\end{tcolorbox}
+
+\tableofcontents
+\newpage
+
+% ================================================================ PART 1
+\section{Part 1: Who presents what}\label{sec:split}
+
+The notebook has 28 blocks (``cells''). It splits naturally into two halves:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{>{\raggedright}p{2.6cm} >{\raggedright}p{6.3cm} >{\raggedright\arraybackslash}p{6.3cm}}
+\toprule
+ & \A: \textbf{``What we built and how we trained it''} & \B: \textbf{``What we found''} \\
+\midrule
+Notebook sections & \S1--\S10 (cells 0--10) & \S11--\S24 (cells 11--27) \\
+Topics & The problem, the data, the questions, preparing the photos, the fair train/test split, the models and our new model v2-SA, how training works, choosing settings fairly, the experiment runner & Size and speed, the main results, statistics, ablation, and the answers to the research questions on missing bands, unseen places, confidence, int8 and Bangladesh, plus explanations and the conclusion \\
+Suggested time & about 10--11 minutes & about 10--11 minutes \\
+Figures to show & Split map (Fig.~\ref{fig:splitmap}), model diagram (Fig.~\ref{fig:model}) & Accuracy vs.\ cost, missing bands, Bangladesh, Grad-CAM \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Running order (about 20 minutes plus questions)}
+\begin{enumerate}
+  \item \A{} \emph{(1 min)} Opening: ``Satellites photograph the whole Earth every few days. We want a small, cheap program that looks at a photo and says what the land is: forest, river, farmland, town\ldots''
+  \item \A{} \emph{(2 min)} The data (EuroSAT) and the 13 ``colours''. The five research questions.
+  \item \A{} \emph{(1 min)} Cells 1--3: settings, finding the photos, loading them into memory.
+  \item \A{} \emph{(2 min)} Cell 4: the fair split, and why a random split cheats. Show the split map.
+  \item \A{} \emph{(1 min)} Cells 5--6: making numbers comparable, small photo changes, ``band scenarios''.
+  \item \A{} \emph{(2 min)} Cell 7: the models, and our model v2-SA with its three tricks. Show the model diagram.
+  \item \A{} \emph{(2 min)} Cells 8--10: how training works, early stopping, choosing the learning rate on validation only, three seeds, the experiment runner.
+  \item[] \textbf{Handover line} (\A): ``So now we have the data, the models, and a fair way to train them. [Name of \B] will show you what we found.''
+  \item \B{} \emph{(1 min)} Short reminder of our five questions, then cells 11--13: size, speed and the main results table (RQ0).
+  \item \B{} \emph{(2 min)} Cells 14--16: is a difference real (statistics), where the model makes mistakes, ablation.
+  \item \B{} \emph{(3 min)} Cells 17--21: missing bands (our biggest win), unseen places, confidence.
+  \item \B{} \emph{(2 min)} Cells 22--24: shrinking the model (int8) and the Bangladesh test.
+  \item \B{} \emph{(1 min)} Cell 25: explanations (Grad-CAM). Cells 26--27: automatic paper tables.
+  \item \B{} \emph{(1 min)} Conclusion and limitations. Both answer questions.
+\end{enumerate}
+
+\begin{tcolorbox}[colback=soft,colframe=ink]
+\textbf{Tip.} Both of you should read Part 2 and Part 5 in full. Faculty often ask Person B about the model or Person A about the results; with Part 2 read, either of you can answer.
+\end{tcolorbox}
+
+% ================================================================ PART 2
+\section{Part 2: The big picture in everyday words}\label{sec:bigpicture}
+
+\subsection{The problem}
+A satellite called \textbf{Sentinel-2} photographs the whole Earth every few days. Nobody can look at all those photos by hand. We want a computer program that looks at a small square of a photo and tells us what is on the ground.
+
+\begin{idea}
+Think of a child learning animals from a picture book. You show many photos labelled ``cat'' and ``dog''. After a while the child can name a new animal photo it has never seen. Our program learns the same way, but with land types instead of animals.
+\end{idea}
+
+\subsection{The data: EuroSAT}
+\begin{itemize}
+  \item \textbf{27,000 small photos} of Europe, each \textbf{64\,$\times$\,64 dots} (pixels). One dot covers about 10\,m\,$\times$\,10\,m of ground, so one photo is about 640\,m wide.
+  \item Each photo already has the \textbf{right answer} (a ``label''), one of \textbf{10 land types}: Annual Crop, Forest, Herbaceous Vegetation (grass/shrubs), Highway, Industrial, Pasture, Permanent Crop (orchards, vineyards), Residential, River, Sea/Lake.
+  \item Each photo has \textbf{13 ``bands''}. A normal phone camera sees 3 colours (red, green, blue). The satellite sees 13, including kinds of light our eyes cannot see, such as near-infrared, which healthy plants reflect strongly.
+\end{itemize}
+
+\begin{idea}
+A normal photo is like a sandwich of 3 thin slices (red, green, blue). Our photos are a sandwich of 13 slices. Each slice shows how bright the ground is in one kind of light.
+\end{idea}
+
+\subsection{Why this is not ``just another 99\% accuracy'' project}
+Many people have already reached about 99\% correct on EuroSAT. Getting 99.2\% instead of 99.1\% is not interesting. So we asked a more useful question:
+
+\begin{center}
+\textbf{Can a small, cheap model be \emph{trusted} when real-world conditions change?}
+\end{center}
+
+We split that into five research questions (RQs):
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\bfseries}l >{\raggedright\arraybackslash}p{12.5cm}}
+\toprule
+RQ0 & When tested fairly, how good are small models compared with big famous ones, and how much do they cost (size, speed)? \\
+RQ1 & What happens on photos from \textbf{places the model never saw} (a different part of Europe)? \\
+RQ2 & What happens when some of the 13 \textbf{bands are missing}, or the photo comes from a \textbf{different satellite} with fewer bands? \\
+RQ3 & When the model says ``I am 99\% sure'', is it really right 99\% of the time? (\textbf{trustworthy confidence}) \\
+RQ4 & Does it still work in \textbf{Bangladesh} (another continent), and after \textbf{shrinking it} to run on a cheap device? \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Our model in one paragraph}
+Our model is called \textbf{v2-SA} (version 2, Spectral-Aware). It looks at the photo in three steps: (1) a \emph{pattern finder} (a CNN) picks out edges, textures and colours; (2) the photo is cut into an 8\,$\times$\,8 grid of 64 pieces, and each piece ``talks'' to its neighbours (a \emph{graph}) and to every other piece (\emph{attention}); (3) all pieces vote on the final answer. ``Spectral-aware'' means it is trained to keep working when some bands are missing, and it is told which bands are present.
+
+\subsection{The main findings, in one breath}
+\begin{enumerate}
+  \item Our model is about \textbf{98.2\% correct}, close to big models, while being \textbf{12 times smaller} than ResNet18 (0.92 million numbers vs 11.2 million) and fast on a normal laptop processor (about 7 milliseconds per photo).
+  \item With bands missing, normal models fall apart (with only red, green and blue left, ResNet18 drops to 57\%). \textbf{Ours stays at 96--98\%.}
+  \item In \textbf{unseen parts of Europe}, every model loses about 3--6 points. This shows that the usual ``random'' test is too easy.
+  \item Shrunk to \textbf{one third of its size} (int8), our model loses only 0.2 points, while some famous models break badly.
+  \item In \textbf{Bangladesh}, all 23 trained models fall to about 41--49\%. A model trained only on Europe is not enough for Bangladesh.
+\end{enumerate}
+
+\newpage
+% ================================================================ PART 3
+\section{Part 3: Code walkthrough, first half (\A): cells 0--10}
+
+\subsection*{What is a ``notebook''?}
+A Jupyter notebook is a document made of \textbf{cells}. Some cells are text; others are code that the computer runs from top to bottom. Ours ran on \textbf{Kaggle}, a website that lends free computers with a \textbf{GPU} (a graphics chip that does the maths of learning very fast). One Kaggle session stops after 12 hours, so the notebook can \emph{save its progress and continue in the next session}.
+
+% ---------------------------------------------------------------- cell 0
+\subsection{Cell 0: The title page (text only)}
+States the title, the five research questions, a description of v2-SA, the rules of fair testing, and how to run it on Kaggle. Nothing runs here. It is the ``table of contents'' of the notebook.
+
+% ---------------------------------------------------------------- cell 1
+\subsection{Cell 1 (\S1): Tools and settings}
+\textbf{What it does.} Loads the toolboxes (``libraries'') the program needs, and writes down every setting in one place.
+
+\begin{idea}
+Before cooking, you put all the ingredients and the recipe card on the table. This cell is the recipe card: how many times to practise, which models to try, how big the photos are, and so on.
+\end{idea}
+
+The most important settings, in plain words:
+\begin{lstlisting}
+SEEDS = [0, 1, 2]          # train every model 3 times
+RESOLUTIONS = [64, 224]    # photo size: original 64x64, and enlarged 224x224
+MODELS = ["SimpleCNN", "ResNet18", "MobileNetV2", "EfficientNetB0",
+          "ConvNeXtTiny", "CNN_GCN_Att_v1", "CNN_GCN_Att_v2", "CNN_GCN_Att_v2_SA"]
+EPOCHS = 30                # at most 30 passes over all training photos
+PATIENCE = 7               # stop early if no improvement for 7 passes
+TIME_BUDGET_HOURS = 9.5    # stop starting new work after 9.5 hours
+\end{lstlisting}
+
+\begin{itemize}
+  \item \textbf{Libraries}: \texttt{numpy} (fast number tables), \texttt{pandas} (spreadsheets in code), \texttt{torch}/PyTorch (the deep-learning toolbox), \texttt{matplotlib} (charts), \texttt{scikit-learn} (statistics and data splitting), \texttt{tifffile} (reads satellite image files).
+  \item \textbf{Seeds}: A ``seed'' fixes the random choices. Training 3 times with 3 seeds and reporting the \emph{average $\pm$ spread} shows the result is not luck.
+  \item \textbf{Resume}: The cell looks for results saved by an earlier session and copies them back, so finished work is never repeated.
+  \item \textbf{GPU check}: If no GPU is switched on, it stops with a clear message instead of running for days.
+\end{itemize}
+
+% ---------------------------------------------------------------- cell 2
+\subsection{Cell 2 (\S2): Make a list of all photos}
+\textbf{What it does.} Walks through the dataset folders. Each folder is named after a class (``Forest'', ``River''\ldots) and contains that class's photos. It builds a table with two columns: \emph{where the file is} and \emph{its correct answer}. Answers are turned into numbers 0--9 because computers work with numbers.
+
+\begin{idea}
+Like a school register: one line per student (photo), with their class written next to their name.
+\end{idea}
+
+\begin{lstlisting}
+df["y"] = df["label"].map({c: i for i, c in enumerate(CLASS_NAMES)})
+# "AnnualCrop" -> 0, "Forest" -> 1, ... "SeaLake" -> 9
+\end{lstlisting}
+
+The same cell can also read a second dataset, \textbf{So2Sat} (photos of 52 cities worldwide), so the same code tests our ideas on a second dataset. For this presentation, focus on EuroSAT.
+
+% ---------------------------------------------------------------- cell 3
+\subsection{Cell 3 (\S3): Load all photos into memory once}
+\textbf{What it does.} Opens all 27,000 files and stacks them into one big block of numbers (27,000 $\times$ 13 $\times$ 64 $\times$ 64 numbers, about 2.9\,GB). Saves that block to disk so the next session loads it in seconds instead of 35 minutes.
+
+\begin{idea}
+Instead of walking to the library for every page, you photocopy the whole book once and keep it on your desk.
+\end{idea}
+
+% ---------------------------------------------------------------- cell 4
+\subsection{Cell 4 (\S4): Where was each photo taken? And the fair split}
+This is one of the most important cells. Present it carefully.
+
+\textbf{Step 1: locations.} Each EuroSAT file secretly contains its map position (in a format called UTM). The code converts it to normal latitude and longitude. It even checks its own maths against known correct answers before using it.
+
+\textbf{Step 2: three ways to split the photos.} A model must be tested on photos it did \emph{not} learn from. We divide the photos into:
+\begin{itemize}
+  \item \textbf{Training} (70\%): the photos the model learns from (the ``textbook'').
+  \item \textbf{Validation} (10\%): photos used to choose settings and decide when to stop (``practice tests'').
+  \item \textbf{Test} (20\%): photos looked at \emph{only once at the very end} (``the final exam'').
+\end{itemize}
+
+We make three different splits:
+\begin{enumerate}
+  \item \textbf{Random}: photos shuffled and dealt out. Each class keeps the same share in every part (``stratified''). This is what most papers do.
+  \item \textbf{Spatial block}: the map is cut into 50\,km\,$\times$\,50\,km squares, and \emph{whole squares} go to test. Training photos within 5\,km of a test photo are thrown away (a ``buffer'').
+  \item \textbf{East hold-out}: the eastern-most 20\% of Europe is kept only for testing.
+\end{enumerate}
+
+\begin{idea}[: why random splitting is too easy]
+Two neighbouring photos of the same field look almost identical. With a random split, one can land in training and the other in test. That is like a teacher giving exam questions that are copies of the homework: high marks, but they do not prove understanding. The spatial splits make sure the exam has truly new places.
+\end{idea}
+
+\begin{lstlisting}
+assert not (set(tr) & set(va)) and not (set(tr) & set(te)) ...
+# a safety check: no photo is allowed in two parts at once
+\end{lstlisting}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{split_maps.png}
+\caption{The three splits on the map of Europe (blue = training, orange = validation, red = test). Left: random, everything mixed. Middle: whole 50\,km blocks held out. Right: the east of Europe held out.}
+\label{fig:splitmap}
+\end{figure}
+
+% ---------------------------------------------------------------- cell 5
+\subsection{Cell 5 (\S5): Check band order and make numbers comparable}
+\textbf{Band order check.} Two documents disagreed about the order of the 13 bands in the files. The code settles it with the data itself: band B10 (``cirrus'') measures light that water vapour in the air absorbs, so it is almost black over land. Whichever position has the darkest average is B10. This proved the old notebooks had some bands \emph{mislabelled}.
+
+\textbf{Normalisation.} Some bands have values around 200, others around 3000. The code subtracts each band's average and divides by its spread, so every band is on a similar scale. The averages are computed from \emph{training photos only}, so nothing about the test leaks in.
+
+\begin{idea}
+Comparing marks from a test out of 10 and a test out of 100: you first convert both to percentages. Normalisation does the same for the 13 bands.
+\end{idea}
+
+\textbf{Class weights.} If one class has fewer photos, mistakes on it count a little more, so the model does not ignore it.
+
+% ---------------------------------------------------------------- cell 6
+\subsection{Cell 6 (\S6): Serving photos, small changes, and band scenarios}
+\textbf{Data loader.} Feeds photos to the model in small groups of 64 (a ``batch'').
+
+\textbf{Augmentation.} During training, each photo is randomly flipped or rotated by 90\textdegree. A forest seen upside down is still a forest, so the model learns that direction does not matter, and it effectively sees more varied examples.
+
+\textbf{Band scenarios (for RQ2).} A ``scenario'' is a list of bands that are \emph{kept}; the rest are blanked out. Examples:
+\begin{itemize}
+  \item \texttt{rgb}: only red, green, blue (like a normal camera),
+  \item \texttt{rgb\_nir}: red, green, blue + near-infrared (like many cheap satellites),
+  \item \texttt{landsat8\_like}: the bands an older satellite, Landsat-8, also has,
+  \item \texttt{no\_red\_edge}, \texttt{no\_swir}: groups never removed during training (a surprise test),
+  \item \texttt{rand\_drop1/3/6}: 1, 3 or 6 random bands missing.
+\end{itemize}
+
+\textbf{Band dropout} (\texttt{sample\_band\_masks}): during training, half of the photos are shown with some bands blanked out on purpose.
+
+\begin{idea}
+A football team that sometimes practises with only 9 players is ready when someone gets a red card in a real match.
+\end{idea}
+
+% ---------------------------------------------------------------- cell 7
+\subsection{Cell 7 (\S7): The models}
+\textbf{Comparison models (``baselines'')}, from small to large:
+\begin{itemize}
+  \item \textbf{SimpleCNN}: a tiny model we wrote ourselves (0.14 million numbers).
+  \item \textbf{ResNet18, MobileNetV2, EfficientNet-B0, ConvNeXt-Tiny}: famous published models. They come \emph{pre-trained} on ImageNet (a million everyday photos), so they already know edges and textures.
+\end{itemize}
+
+\textbf{Problem:} those famous models expect 3 colours, but we have 13. The function \texttt{adapt\_first\_conv} rebuilds the model's first layer for 13 bands by averaging its RGB knowledge and spreading it across all 13.
+
+\begin{idea}[: what is a CNN?]
+A CNN (convolutional neural network) slides many small ``magnifying glasses'' over the photo. The first ones spot simple things (edges, bright spots), later ones combine them into textures and shapes (rows of crops, curves of a river). Learning means adjusting what each magnifying glass looks for.
+\end{idea}
+
+\textbf{Our model} (class \texttt{GraphAttentionNet}). Follow Figure~\ref{fig:model}:
+\begin{enumerate}
+  \item \textbf{Stem (pattern finder)}: the first part of a pre-trained ResNet18 turns the photo into a map of features.
+  \item \textbf{8\,$\times$\,8 grid}: the feature map is pooled into 64 pieces (``nodes'').
+  \item \textbf{Graph convolution (GCN), 2 layers}: each piece mixes information with its 8 neighbours. \emph{Like asking the houses next door what they see.}
+  \item \textbf{Multi-head self-attention (MHSA)}: every piece can look at every other piece and decide which matter. \emph{Like a group discussion where everyone can listen to everyone, and pays more attention to the useful speakers.}
+  \item \textbf{Attention pooling}: pieces vote, but important pieces get a bigger vote.
+  \item \textbf{Residual global fusion}: the stem's overall summary is added back, so nothing useful is lost.
+  \item \textbf{Classifier}: turns the result into 10 scores, one per land type.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=4mm, box/.style={draw,rounded corners,fill=soft,align=center,minimum height=11mm,font=\small,text width=19mm}, >=Stealth]
+\node[box,fill=pa!12] (in) {Photo\\13 bands};
+\node[box,right=of in] (stem) {Pattern\\finder\\(ResNet18 stem)};
+\node[box,right=of stem] (grid) {8\,$\times$\,8 grid\\= 64 pieces};
+\node[box,right=of grid] (gcn) {Graph:\\talk to\\neighbours};
+\node[box,right=of gcn] (att) {Attention:\\talk to\\everyone};
+\node[box,right=of att,fill=pb!12] (out) {Vote\\$\rightarrow$ 10 land\\types};
+\foreach \a/\b in {in/stem,stem/grid,grid/gcn,gcn/att,att/out} \draw[->,thick] (\a) -- (\b);
+\node[box,below=8mm of stem,fill=green!10,text width=30mm] (mask) {Which bands are present? (mask)};
+\draw[->,thick,green!50!black] (mask) -- node[right,font=\scriptsize]{FiLM} (stem);
+\draw[->,thick,dashed] (stem.north) to[bend left=18] node[above,font=\scriptsize]{residual: add overall summary} (out.north);
+\end{tikzpicture}
+\caption{Our model v2-SA. The green part is what makes it ``spectral-aware''.}
+\label{fig:model}
+\end{figure}
+
+\textbf{v1, v2, v2-SA.} These are all the same class with different switches: v1 has a small home-made stem (0.33\,M numbers); v2 uses the pre-trained ResNet18 stem (0.90\,M); \textbf{v2-SA} is v2 plus three tricks:
+\begin{enumerate}
+  \item \textbf{Band dropout} during training (the football example above).
+  \item \textbf{Rescaling}: if only 4 of 13 bands are present, the input is multiplied by 13/4, so the overall brightness stays similar. \emph{Like turning up the volume when some speakers are switched off.}
+  \item \textbf{FiLM}: a tiny extra network (about 18,000 numbers) reads a list of 13 yes/no flags (which bands are present) and adjusts the pattern finder accordingly. It starts at ``do nothing'', so it begins exactly as v2. \emph{Like telling a doctor ``the X-ray is missing'' so they rely more on the other tests.}
+\end{enumerate}
+
+\begin{lstlisting}
+if self.rescale:                     # trick 2
+    x = x * (13 / number_of_bands_present)
+feat = self.stem(x)                  # pattern finder
+if self.film:                        # trick 3
+    gamma, beta = self.film_mlp(mask)
+    feat = feat * (1 + gamma) + beta
+\end{lstlisting}
+(Simplified from the real code; the real lines handle whole batches at once.)
+
+\textbf{``+SA'' wrappers.} \texttt{SpectralAwareCNN} adds the same rescaling and FiLM tricks to ResNet18, MobileNetV2 and EfficientNet-B0, to test whether the tricks help other models too.
+
+% ---------------------------------------------------------------- cell 8
+\subsection{Cell 8 (\S8): How a model learns, and how we score it}
+\textbf{Training loop} (function \texttt{train}). Repeated for up to 30 \emph{epochs} (an epoch is one pass over all training photos):
+\begin{enumerate}
+  \item Show the model a batch of 64 photos; it guesses.
+  \item Measure how wrong the guesses are (the \textbf{loss}; we use \emph{cross-entropy}, which punishes confident wrong answers most).
+  \item Nudge all the model's numbers slightly in the direction that reduces the error (\textbf{backpropagation} + the \textbf{AdamW} optimiser).
+  \item After each epoch, take the practice test (validation). Keep a copy of the best version so far.
+  \item \textbf{Early stopping}: if the practice score has not improved for 7 epochs, stop and go back to the best copy.
+\end{enumerate}
+
+\begin{idea}
+A student studies a chapter, takes a practice quiz, and keeps notes from their best day. If seven quizzes in a row are no better, they stop, because more studying is just memorising.
+\end{idea}
+
+Other details: the \textbf{learning rate} (how big each nudge is) rises for the first epoch, then slowly decreases (``warm-up then cosine''); \textbf{mixed precision} (AMP) uses shorter numbers to run faster on the GPU.
+
+\textbf{Scores} (\texttt{metrics}):
+\begin{itemize}
+  \item \textbf{Accuracy}: share of photos answered correctly.
+  \item \textbf{Macro-F1}: an average over classes that does not let a large class hide a weak small one.
+  \item \textbf{ECE (calibration error)}: if the model says ``90\% sure'' on 100 photos, about 90 should be right. ECE measures how far off that is. Lower is better.
+  \item \textbf{Temperature scaling}: one number that ``cools down'' over-confident answers, fitted on validation only.
+  \item \textbf{AURC}: if the model may skip the photos it is least sure about, how few mistakes remain? Lower is better.
+\end{itemize}
+
+% ---------------------------------------------------------------- cell 9
+\subsection{Cell 9 (\S9): Choosing the learning rate fairly}
+Each model tries three learning rates (0.001, 0.0003, 0.0001) for 10 epochs, and the one with the best \emph{validation} score wins. The test set is never touched. Every model gets the same three choices and the same budget, so no model gets extra help. The cell also estimates how long the next job takes and does not start it if the 9.5-hour budget would be exceeded.
+
+% ---------------------------------------------------------------- cell 10
+\subsection{Cell 10 (\S10): The experiment runner}
+\texttt{run\_experiment} does one complete job: build a model, train it, test it on the normal test set \emph{and} on every band scenario, then save the result as a small file. If that file already exists, it skips the job. This is how the work survives across many 12-hour Kaggle sessions.
+
+The main loop runs: every model $\times$ both photo sizes (64 and 224) $\times$ 3 seeds. Jobs are ordered by importance (our model first), so the most important results finish first.
+
+\begin{say}{pa}
+``So now we have the data, the models, and a fair way to train them: every model trained 3 times, with settings chosen only on practice tests. [Name] will show you what we found.''
+\end{say}
+
+\newpage
+% ================================================================ PART 4
+\section{Part 4: Code walkthrough, second half (\B): cells 11--27}
+
+% ---------------------------------------------------------------- cell 11-13
+\subsection{Cells 11--13 (\S11--\S13): Size, speed, and the main results table (RQ0)}
+For each model the notebook measures:
+\begin{itemize}
+  \item \textbf{Parameters}: how many adjustable numbers the model has (its ``brain size'').
+  \item \textbf{GFLOPs}: billions of calculations to classify one photo.
+  \item \textbf{CPU latency}: milliseconds per photo on a normal processor using one core, the way a cheap device would run it.
+\end{itemize}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Model (64\,px photos)} & \textbf{Correct (\%)} & \textbf{Size (million)} & \textbf{GFLOPs} & \textbf{ms / photo} \\
+\midrule
+SimpleCNN & 98.30 & 0.14 & 0.26 & 6.1 \\
+\textbf{v2-SA (ours)} & \textbf{98.20} & \textbf{0.92} & \textbf{0.25} & \textbf{7.4} \\
+MobileNetV2 & 98.94 & 2.24 & 0.05 & 8.0 \\
+EfficientNet-B0 & 98.69 & 4.02 & 0.07 & 11.5 \\
+ResNet18 & 98.70 & 11.21 & 0.36 & 13.2 \\
+ConvNeXt-Tiny & 98.66 & 27.84 & 0.74 & 32.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{How to read it:} on ordinary photos everybody scores about 98--99\%. The differences are below one point. So accuracy alone cannot pick a winner, and this is why the rest of the study looks at \emph{reliability}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{accuracy_vs_cost.png}
+\caption{Accuracy against cost. Models towards the top left are both accurate and cheap.}
+\end{figure}
+
+% ---------------------------------------------------------------- cell 14
+\subsection{Cell 14 (\S14): Is a difference real or luck? (statistics)}
+\begin{itemize}
+  \item \textbf{McNemar test}: looks only at photos where the two models disagree. If model A is right and B wrong much more often than the reverse, the difference is real. The result is a \emph{p-value}; small (below 0.05) means ``unlikely to be luck''.
+  \item \textbf{Bootstrap confidence interval}: re-draws the test set 2,000 times at random and sees how much the accuracy difference moves. If the range does not include zero, the difference is reliable.
+\end{itemize}
+
+\begin{idea}
+If two students both score 98 and 99, is one really better? Look at the questions where they disagree. If one wins 30 of 31 such questions, yes. If it is 16 to 15, it is a coin toss.
+\end{idea}
+
+% ---------------------------------------------------------------- cell 15
+\subsection{Cell 15 (\S15): Where does our model make mistakes?}
+Draws a \textbf{confusion matrix}: a table where rows are the true land type and columns the model's answer. The diagonal holds correct answers; anything off the diagonal is a mix-up (for example, Pasture mistaken for Herbaceous Vegetation, which really do look alike). Also plots the \textbf{training curves} (score per epoch) to show the model learned without memorising.
+
+% ---------------------------------------------------------------- cell 16
+\subsection{Cell 16 (\S16): Ablation, taking parts out one at a time}
+Each part of v2-SA is removed in turn and the model is retrained (3 seeds each), to see what each part contributes.
+
+\begin{idea}
+To find out which ingredient makes a cake good, bake it again without sugar, then without eggs, and taste each one.
+\end{idea}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Removed part} & \textbf{Normal test (\%)} & \textbf{Missing bands (\%)} \\
+\midrule
+Nothing (full v2-SA) & 98.20 & 97.35 \\
+Band dropout & 98.57 & \textbf{70.57} (\textcolor{red}{$-$26.8}) \\
+Pre-trained stem (start from scratch) & 97.05 & 94.06 ($-$3.3) \\
+Residual global fusion & 97.71 & 96.48 ($-$0.9) \\
+Rescaling & 98.29 & 97.07 ($-$0.3) \\
+FiLM & 98.07 & 97.16 ($-$0.2) \\
+Graph layers (GCN) & 98.31 & 97.38 (+0.0) \\
+Attention (MHSA) & 98.10 & 97.26 ($-$0.1) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{honest}
+Band dropout and the pre-trained stem do most of the work. Removing the graph or attention layers changes almost nothing on EuroSAT. Say this openly: it is an honest finding, and faculty respect that more than an inflated claim. Choices about \emph{which} part to remove were judged on validation scores, never on the test set.
+\end{honest}
+
+% ---------------------------------------------------------------- cell 17-18
+\subsection{Cells 17--18 (\S17): RQ2, missing bands and other satellites}
+Every trained model was tested with bands blanked out. The ``+SD'' models are the famous models trained with band dropout too, so the comparison is fair.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{All 13 bands} & \textbf{Only RGB} & \textbf{Average, bands missing} \\
+\midrule
+SimpleCNN & 98.30 & 25.01 & 56.52 \\
+ResNet18 & 98.70 & 57.28 & 82.22 \\
+v2 (no tricks) & 98.19 & 50.17 & 74.02 \\
+\textbf{v2-SA (ours)} & \textbf{98.20} & \textbf{95.97} & \textbf{97.35} \\
+ResNet18 + band dropout & 98.07 & 95.23 & 97.00 \\
+MobileNetV2 + band dropout + SA & 98.79 & 97.54 & 98.35 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Meaning:} without training for it, losing bands is a disaster (SimpleCNN with only RGB is right 1 time in 4). Our model barely notices. The key ingredient is band dropout; when the same training is given to bigger models, they also become robust, and adding our SA tricks to MobileNetV2 helped it further.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{spectral_robustness.png}
+\caption{Accuracy for each missing-band scenario. Flat lines near the top are good.}
+\end{figure}
+
+% ---------------------------------------------------------------- cell 19-20
+\subsection{Cells 19--20 (\S18): RQ1, unseen places}
+The models are retrained on the spatial-block and east hold-out splits, using the learning rates chosen earlier (no extra tuning).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Random split} & \textbf{Unseen 50\,km blocks} & \textbf{Unseen east} \\
+\midrule
+SimpleCNN & 98.30 & 93.91 & 92.71 \\
+MobileNetV2 & 98.94 & 95.24 & 96.79 \\
+EfficientNet-B0 & 98.69 & 95.69 & 96.65 \\
+\textbf{v2-SA (ours)} & \textbf{98.20} & \textbf{93.50} & \textbf{94.64} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Meaning:} every model loses about 2--6 points on new places. The usual random split \emph{over-reports} how good models are. Here MobileNetV2 and EfficientNet-B0 do better than ours; say so.
+
+% ---------------------------------------------------------------- cell 21
+\subsection{Cell 21 (\S19): RQ3, can we trust the confidence?}
+On the random split, all models are well calibrated (ECE below 1\%). On unseen places the error grows to about 1.4--5\%: models become \textbf{over-confident} exactly when they are on unfamiliar ground. Temperature scaling (fitted on validation) reduces this but does not remove it. Our v2-SA is better calibrated than v1 and v2 under shift (east hold-out ECE 2.7\% vs 4.7\% and 3.7\%).
+
+\begin{idea}
+A weather forecaster who says ``90\% chance of rain'' should be right on 9 days out of 10. Ours is a good forecaster at home, but a little overconfident when sent to a new city.
+\end{idea}
+
+% ---------------------------------------------------------------- cell 22
+\subsection{Cell 22 (\S20): RQ4a, shrinking the model (int8)}
+Models normally store each number with 32 bits. \textbf{Int8 quantisation} rounds them to 8 bits, so the file is about 4 times smaller and runs faster on cheap processors. The code calibrates the rounding with 20 batches of training photos.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Before (\%)} & \textbf{After int8 (\%)} & \textbf{Before (MB)} & \textbf{After (MB)} \\
+\midrule
+\textbf{v2-SA (ours)} & \textbf{98.20} & \textbf{98.02} & \textbf{3.53} & \textbf{1.17} \\
+ResNet18 & 98.78 & 98.57 & 42.85 & 10.82 \\
+MobileNetV2 & 98.93 & 90.17 & 8.77 & 2.53 \\
+EfficientNet-B0 & 98.67 & \textcolor{red}{33.85} & 15.63 & 4.56 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{idea}
+Like saving a photo as a smaller JPEG. Ours still looks the same; EfficientNet-B0 becomes unrecognisable.
+\end{idea}
+
+% ---------------------------------------------------------------- cell 23-24
+\subsection{Cells 23--24 (\S21): RQ4b, the Bangladesh test}
+Our group collected \textbf{695 Sentinel-2 photos of Bangladesh} with Google Earth Engine, in the same 13-band format, sorted into the matching classes (for example, rice paddy $\rightarrow$ Annual Crop). The models trained on Europe were applied \emph{without any retraining} (``zero-shot'').
+
+\textbf{Result:} all 23 trained models fell from about 98\% to \textbf{41--49\%}. Our model scored 47.7\%. Bangladesh's farms, rivers and towns look very different from Europe's (monsoon fields, wide braided rivers, dense mixed settlements), and the light and season differ too.
+
+\textbf{Meaning:} high scores on a European benchmark do not travel to South Asia. Local training data is needed. This is an important, honest message for anyone wanting to use these models in Bangladesh.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\linewidth]{bangladesh_samples.png}
+\caption{Example photos from our Bangladesh test set.}
+\end{figure}
+
+% ---------------------------------------------------------------- cell 25
+\subsection{Cell 25 (\S22): Why did the model decide that? (explainability)}
+\begin{itemize}
+  \item \textbf{Band importance}: blank out one band at a time and see how much accuracy drops. Big drop = important band.
+  \item \textbf{Grad-CAM}: a heat map over the photo showing which areas pushed the model towards its answer (for a River photo, the river itself should glow).
+  \item \textbf{LIME}: cuts the photo into patches, hides some, and sees which patches change the answer.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{gradcam_proposed.png}
+\caption{Grad-CAM: warm colours show where the model ``looked''.}
+\end{figure}
+
+% ---------------------------------------------------------------- cell 26-27
+\subsection{Cells 26--27 (\S23--\S24): Writing the paper's tables automatically}
+The notebook writes every table and number straight into LaTeX files that the paper reads. No number is ever typed by hand, so there are no copy mistakes. If a result is missing, the paper shows a bold ``??'' instead of a wrong number. The last cell lists every output file.
+
+\begin{say}{pb}
+``To sum up: our model is small, fast, and keeps working when bands are missing or when it is shrunk. But every model, ours included, loses accuracy in unseen places and fails in Bangladesh without local data. Reliability, not the last 0.1\% of accuracy, is what matters for real use. Thank you, we are happy to take questions.''
+\end{say}
+
+\newpage
+% ================================================================ PART 5
+\section{Part 5: Questions faculty may ask}
+
+\begin{description}[style=nextline,leftmargin=0pt,itemsep=6pt]
+\item[``Your model is not the most accurate. Why propose it?'']
+On normal photos all models are within one point of each other. Ours is 12 times smaller than ResNet18, stays at 96--98\% with missing bands (others drop to 25--57\% on RGB-only), and survives int8 shrinking with a 0.2-point loss.
+
+\item[``Do the graph and attention parts actually help?'']
+On EuroSAT, not much: the ablation shows removing them changes results by about 0.1 points. Most of the robustness comes from band dropout and the pre-trained stem. We report this honestly.
+
+\item[``How do you know you did not cheat by looking at the test set?'']
+Learning rate, early stopping, temperature, and design decisions all use validation only. The test set is used once at the end. A code check ensures no photo is in two parts.
+
+\item[``Why three seeds?'']
+One run can be lucky. Three runs give an average and a spread ($\pm$), and the McNemar test and bootstrap show whether differences are real.
+
+\item[``Why 64 and 224 pixel inputs?'']
+64 is the native size. 224 is what pre-trained models were built for (and was requested earlier). 224 costs about 10 times more computation for small or no gains, so 64 is used for most experiments.
+
+\item[``Why did Bangladesh go so badly?'']
+Different landscapes, crops, seasons and building styles than Europe. Models learned ``what Europe looks like''. The fix is to add Bangladeshi training data, which is future work.
+
+\item[``What is the difference between +SD and +SA?'']
++SD = trained with band dropout only. +SA = band dropout plus our rescaling and FiLM. Comparing them shows what our extra tricks add on top of band dropout.
+
+\item[``Where does the code run?'']
+On Kaggle with a free GPU. The full study needs several 12-hour sessions; the notebook saves its progress and continues where it stopped.
+\end{description}
+
+% ================================================================ PART 6
+\section{Part 6: Small dictionary}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\bfseries}p{3.6cm} >{\raggedright\arraybackslash}p{12.2cm}}
+Accuracy & Share of photos the model labels correctly. \\
+Attention (MHSA) & Lets each part of the photo look at all other parts and weigh how useful they are. \\
+Augmentation & Small random changes (flips, rotations) to training photos so the model sees more variety. \\
+Band & One ``colour'' slice of a satellite photo; Sentinel-2 has 13. \\
+Band dropout & Hiding some bands on purpose during training so the model copes when they are missing. \\
+Baseline & A known model used for comparison. \\
+Batch & A small group of photos processed together (here 64). \\
+Calibration / ECE & Whether the model's stated confidence matches how often it is right. \\
+Class & A land-type category, e.g.\ Forest. \\
+CNN & A neural network that slides small pattern detectors over an image. \\
+Confusion matrix & A table showing which classes are mixed up with which. \\
+Early stopping & Stopping training when the practice score stops improving. \\
+Epoch & One full pass over all training photos. \\
+FiLM & A small add-on that adjusts the model based on which bands are present. \\
+GCN (graph) & Lets each grid piece share information with its neighbours. \\
+GPU & A graphics chip that does the maths of learning very fast. \\
+Int8 quantisation & Storing the model's numbers with fewer bits so it is smaller and faster. \\
+Label & The correct answer for a photo. \\
+Learning rate & How big each learning step is. \\
+Loss & A number that measures how wrong the model's guesses are. \\
+Normalisation & Putting all bands on a similar scale. \\
+Parameters & The adjustable numbers inside a model (its ``size''). \\
+Pre-trained & A model that already learned from a large photo collection (ImageNet). \\
+Seed & A number that fixes random choices so results can be repeated. \\
+Sentinel-2 & The European satellite that took the photos. \\
+Split & Dividing photos into training, validation and test sets. \\
+Test set & Photos kept aside for the final exam, used only once. \\
+Validation set & Photos used for practice tests and choosing settings. \\
+Zero-shot & Using a model on new data without any retraining. \\
+\end{tabular}
+
+\end{document}

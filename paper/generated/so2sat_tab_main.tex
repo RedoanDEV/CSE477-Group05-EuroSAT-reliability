@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{So2Sat LCZ42: Random-split test results (mean $\pm$ std over seeds) and cost. CPU latency is single-threaded, batch 1.}
+\label{tab:so2sat_main}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Input} & \textbf{Acc. (\%)} & \textbf{Macro-F1 (\%)} & \textbf{Params} & \textbf{GFLOPs} & \textbf{CPU ms} \\
+\midrule
+CNN-GCN-Att v1 & 64 & 85.12 $\pm$ 0.35 & 80.50 $\pm$ 0.60 & 0.33M & 0.28 & 7.61 \\
+\textbf{v2-SA (ours)} & \textbf{64} & \textbf{81.61 $\pm$ 0.44} & \textbf{75.35 $\pm$ 0.74} & \textbf{0.92M} & \textbf{0.25} & \textbf{7.39} \\
+CNN-GCN-Att v2 & 64 & 86.83 $\pm$ 0.53 & 82.33 $\pm$ 0.59 & 0.90M & 0.25 & 7.26 \\
+ConvNeXtTiny & 64 & 89.53 $\pm$ 0.13 & 85.82 $\pm$ 0.47 & 27.85M & 0.74 & 33.75 \\
+EfficientNetB0 & 64 & 87.83 $\pm$ 0.81 & 83.59 $\pm$ 1.18 & 4.03M & 0.07 & 11.83 \\
+MobileNetV2 & 64 & 87.89 $\pm$ 0.58 & 83.99 $\pm$ 1.05 & 2.25M & 0.05 & 8.05 \\
+ResNet18 & 64 & 88.69 $\pm$ 0.59 & 84.41 $\pm$ 1.12 & 11.22M & 0.36 & 13.39 \\
+SimpleCNN & 64 & 84.32 $\pm$ 0.46 & 79.42 $\pm$ 0.63 & 0.15M & 0.26 & 5.93 \\
+\bottomrule
+\end{tabular}}
+\end{table}

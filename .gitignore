@@ -23,3 +23,12 @@ __pycache__/
 *.pth
 kaggle.json
 .env
+# working backups (the 11-page paper main_11pages_full.* is kept on purpose)
+paper/main_before_*.tex
+paper/main_before_*.pdf
+paper/refs_before_citations.bib
+paper/generated_before_so2sat/
+# rebuilt from paper/ whenever needed
+Group05_paper_overleaf.zip
+# LaTeX build files
+*.toc

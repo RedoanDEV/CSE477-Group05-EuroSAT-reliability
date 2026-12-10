@@ -1,11 +1,11 @@
-# Group05 — Reliability of lightweight land-cover classifiers on Sentinel-2 (EuroSAT, So2Sat LCZ42, Bangladesh)
+# Group 04 — Reliability of lightweight land-cover classifiers on Sentinel-2 (EuroSAT, So2Sat LCZ42, Bangladesh)
 
 CSE477 project, East West University.
 
 | Path | What it is |
 |---|---|
-| `Group05_EuroSAT_paper_pipeline.ipynb` | Full EuroSAT pipeline: splits, training, evaluation, every table, figure and number in the paper |
-| `Group05_So2Sat_paper_pipeline.ipynb` | Same pipeline in So2Sat LCZ42 mode (42 training cities, 10 unseen test cities) |
+| `EuroSAT_paper_pipeline.ipynb` | Full EuroSAT pipeline: splits, training, evaluation, every table, figure and number in the paper |
+| `So2Sat_paper_pipeline.ipynb` | Same pipeline in So2Sat LCZ42 mode (42 training cities, 10 unseen test cities) |
 | `paper/` | LaTeX source (`main.tex`, `refs.bib`); `paper/generated/` holds the tables and number macros written by the pipeline |
 | `kaggle_output2/` | Results of the final EuroSAT run (CSV files, figures, `split.json`) |
 | `kaggle_output/` | Results of the earlier 64 px run |

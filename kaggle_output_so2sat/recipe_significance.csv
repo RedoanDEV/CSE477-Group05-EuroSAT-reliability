@@ -1,0 +1,19 @@
+A,B,mean_diff_pp,seeds_p_below_005,max_p,verdict,scenario
+EfficientNetB0+SD@64,EfficientNetB0+SA@64,-1.4000000000000012,2/3,0.3572329004846706,no significant difference,full
+ResNet18+SD@64,ResNet18+SA@64,0.027777777777778418,0/3,1.0,no significant difference,full
+MobileNetV2+SD@64,MobileNetV2+SA@64,0.5166666666666653,1/3,0.6868062229358706,no significant difference,full
+EfficientNetB0+SD@64,EfficientNetB0+SA@64,-0.3722222222222256,1/3,0.7387356195201621,no significant difference,landsat8_like
+ResNet18+SD@64,ResNet18+SA@64,1.2111111111111146,2/3,0.09497021430826832,no significant difference,landsat8_like
+MobileNetV2+SD@64,MobileNetV2+SA@64,1.5388888888888932,2/3,0.8740899952918426,no significant difference,landsat8_like
+EfficientNetB0+SD@64,EfficientNetB0+SA@64,-0.43333333333333,1/3,0.4183705455194336,no significant difference,rgb_nir
+ResNet18+SD@64,ResNet18+SA@64,1.0055555555555522,2/3,0.24940890074803534,no significant difference,rgb_nir
+MobileNetV2+SD@64,MobileNetV2+SA@64,1.200000000000001,1/3,0.6973403605816155,no significant difference,rgb_nir
+EfficientNetB0+SD@64,EfficientNetB0+SA@64,0.5611111111111122,1/3,0.19691289323311295,no significant difference,rgb
+ResNet18+SD@64,ResNet18+SA@64,2.2166666666666632,2/3,0.08587402974807844,no significant difference,rgb
+MobileNetV2+SD@64,MobileNetV2+SA@64,1.3000000000000012,2/3,0.33531974904667755,no significant difference,rgb
+EfficientNetB0+SD@64,EfficientNetB0+SA@64,-1.1055555555555558,2/3,0.9038040688337794,no significant difference,no_red_edge
+ResNet18+SD@64,ResNet18+SA@64,0.8111111111111106,1/3,0.6736314431821239,no significant difference,no_red_edge
+MobileNetV2+SD@64,MobileNetV2+SA@64,1.0000000000000009,1/3,1.0,no significant difference,no_red_edge
+EfficientNetB0+SD@64,EfficientNetB0+SA@64,-1.011111111111107,2/3,0.4701293941488044,no significant difference,no_swir
+ResNet18+SD@64,ResNet18+SA@64,1.2333333333333307,2/3,0.2818610192813213,no significant difference,no_swir
+MobileNetV2+SD@64,MobileNetV2+SA@64,1.7666666666666646,2/3,0.11259469983262371,no significant difference,no_swir

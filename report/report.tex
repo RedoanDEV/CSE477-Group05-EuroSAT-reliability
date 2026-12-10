@@ -1,0 +1,752 @@
+% =====================================================================================
+% CSE477 Group 04 -- Project report for the course instructor.
+% Every result number is a macro from ../paper/generated/*.tex (written by the pipeline),
+% exactly as in the paper; no result is typed by hand.
+% Build (in this folder):  pdflatex report ; bibtex report ; pdflatex report ; pdflatex report
+% =====================================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{pifont}
+\usepackage{adjustbox}
+\usepackage{caption}
+\usepackage[section]{placeins}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+
+\setstretch{1.15}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{../paper/generated/}}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+
+% Generated tables are written for a two-column paper (\resizebox{\columnwidth}{!}{...}).
+% In this one-column report they are only shrunk when too wide, never enlarged.
+\newcommand{\shrinkbox}[3]{\adjustbox{max width=\textwidth}{#3}}
+\newcommand{\gentable}[1]{\IfFileExists{../paper/generated/#1.tex}%
+  {\begingroup\let\resizebox\shrinkbox\input{../paper/generated/#1.tex}\endgroup}%
+  {\textcolor{red}{[table #1 missing]}}}
+\newcommand{\genfig}[2]{\IfFileExists{../paper/generated/#1}{\includegraphics[width=#2]{#1}}%
+  {\fbox{\textcolor{red}{[figure #1 missing]}}}}
+
+\input{../paper/generated/numbers.tex}
+\input{../paper/generated/so2sat_numbers.tex}
+\IfFileExists{../paper/generated/extra_numbers.tex}{\input{../paper/generated/extra_numbers.tex}}{}
+
+\begin{document}
+
+% -------------------------------------------------------------------------------------
+% Title page
+% -------------------------------------------------------------------------------------
+\begin{titlepage}
+\centering
+{\large East West University\par}
+{\large Department of Computer Science and Engineering\par}
+\vspace{1.2cm}
+{\Large\bfseries CSE477 Project Report\par}
+\vspace{1.5cm}
+\rule{\textwidth}{0.6pt}\par\vspace{0.4cm}
+{\LARGE\bfseries Beyond the Random Split:\\[0.2cm]
+Reliable Lightweight Land-Cover Classification\\[0.2cm]
+from Multispectral Sentinel-2 Imagery\par}
+\vspace{0.4cm}\rule{\textwidth}{0.6pt}\par
+\vspace{1.5cm}
+{\large\bfseries Group 04\par}
+\vspace{0.8cm}
+{\large Submitted by\par}
+\vspace{0.3cm}
+\begin{tabular}{ll}
+\toprule
+\textbf{Name} & \textbf{Student ID} \\
+\midrule
+Redoanul Alam Mozumder & 2023-1-60-046 \\
+Rawan Hasan & 2022-3-60-174 \\
+\bottomrule
+\end{tabular}
+\par\vspace{1.5cm}
+{\large Submitted to\par}
+\vspace{0.3cm}
+{\large\bfseries Md Saddam Hossain\par}
+Department of Computer Science and Engineering\par
+East West University, Dhaka, Bangladesh\par
+\texttt{md.hossain@ewubd.edu}\par
+\vfill
+{\large Date of submission: \today\par}
+\end{titlepage}
+
+% -------------------------------------------------------------------------------------
+\begin{abstract}
+\noindent
+Land-cover classification of Sentinel-2 satellite tiles is usually judged by accuracy on the EuroSAT
+benchmark, where published models already reach about 99\%. That number is measured under three
+convenient assumptions: test tiles come from the same places as training tiles, all 13 spectral bands are
+always available, and all images are from Europe. In this project we built a complete, reproducible
+pipeline to test what happens to lightweight models when these assumptions are broken. We trained eight
+models (five standard CNNs and three compact CNN + graph-convolution + self-attention networks, one of them
+our own design, v2-SA) with \NumSeeds{} seeds each, and evaluated them on spatially separated test sets,
+with missing or substituted bands, for calibration of their confidence, after int8 quantisation, on a second
+dataset (So2Sat LCZ42) and on a new Sentinel-2 test set from Bangladesh that we created and checked by hand.
+On EuroSAT, moving to unseen locations costs \MeanGapEast--\MeanGapBlock{} accuracy points on average and
+calibration error grows up to \ECEShiftMax\%; on So2Sat the loss on unseen cities is \SoMeanGapCity{} points.
+Models trained on all bands keep only \PlainRobustMin--\PlainRobustMax\% accuracy when bands are missing,
+while training with sensor-mixture band dropout restores \SDRobustMin--\SDRobustMax\% for every architecture.
+Our own architecture did not beat pretrained efficient CNNs: its graph and attention parts add nothing
+measurable, and its strength comes from the pretrained stem and band dropout. On Bangladesh, every
+Europe-trained model falls to \BDAccMin--\BDAccMax\% accuracy while staying confident. The main lesson is
+that random-split accuracy does not tell whether a land-cover model can be trusted in practice.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+% -------------------------------------------------------------------------------------
+\section{Introduction}
+\subsection{Background}
+Land-use/land-cover (LULC) maps show where there are crops, forests, rivers, towns and so on. They are used
+for agriculture statistics, flood and disaster planning, urban planning and environmental monitoring. The
+European Space Agency's Sentinel-2 satellites photograph the whole Earth every five days at 10--60\,m
+resolution in 13 spectral bands, from visible light to short-wave infrared, and the data are free. This makes
+automatic LULC classification with deep learning attractive, especially for countries such as Bangladesh
+where up-to-date ground surveys are expensive.
+
+The standard benchmark for this task is EuroSAT~\cite{helber2019eurosat}: 27{,}000 small Sentinel-2 tiles
+($64\times64$ pixels) from 34 European countries, each labelled with one of ten classes. Published models
+reach between 98.5\% and 99.6\% accuracy on it, so the benchmark is effectively solved.
+
+\subsection{Problem statement}
+The EuroSAT accuracy is measured on a \emph{random split}: tiles are shuffled and divided into training and
+test sets. This hides three problems that a real user of such a model would face:
+\begin{enumerate}
+\item \textbf{New locations.} Neighbouring tiles look almost identical, so a random split puts near-copies of
+  training tiles into the test set. A model used for mapping, however, is applied to places it has never seen.
+\item \textbf{Missing bands.} In practice some bands are discarded (the 60\,m atmospheric bands), lost to
+  cloud masking or saturation, or simply do not exist because the image comes from a different satellite
+  (Landsat-8, PlanetScope). A model that needs all 13 bands cannot be used in these cases.
+\item \textbf{Untrustworthy confidence.} A map producer needs to know when a prediction is likely wrong. Deep
+  networks are often over-confident~\cite{guo2017calibration}, and nobody checks this on EuroSAT.
+\end{enumerate}
+In addition, EuroSAT contains only European landscapes. Bangladesh, with its monsoon climate, small paddy
+fields, tea estates, wide rivers and dense settlements, looks very different.
+
+\subsection{Objectives}
+The aim of the project is to measure \emph{reliability} rather than peak accuracy, for \emph{lightweight}
+models that could run on a normal CPU or an edge device. Concretely, we set out to:
+\begin{enumerate}
+\item build one leakage-free evaluation protocol (fixed splits, several random seeds, model selection on
+  validation data only, statistical significance tests) and apply it to all models;
+\item design a compact model (v2-SA) intended to stay accurate when bands are missing, and test fairly
+  whether its design actually helps;
+\item evaluate all models on spatial splits, missing-band scenarios, calibration, int8 deployment and a
+  second dataset;
+\item create a small, hand-checked Sentinel-2 test set from Bangladesh and use it to test zero-shot transfer
+  from Europe.
+\end{enumerate}
+
+\subsection{Research questions}
+Table~\ref{tab:rq} lists the research questions that structure the experiments and this report.
+\begin{table}[ht]
+\centering
+\caption{Research questions of the project.}
+\label{tab:rq}
+\begin{tabular}{>{\bfseries}l p{12.5cm}}
+\toprule
+RQ0 & How accurate and how costly are the models on the usual random split, and does upsampling the tiles
+      to $224\times224$ help? \\
+RQ1 & How much accuracy is lost at locations not seen in training (spatial splits)? \\
+RQ2 & How much accuracy is lost when bands are missing or come from another sensor, and what fixes it? \\
+RQ3 & Is the models' confidence reliable (calibration), on the random split and at unseen locations? \\
+RQ4 & Do the models work on another continent (Bangladesh) and after int8 quantisation for edge devices? \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Organisation of the report}
+Section~\ref{sec:background} explains the background concepts. Section~\ref{sec:data} describes the three
+datasets, including how we built the Bangladesh test set. Section~\ref{sec:method} presents the models and
+Section~\ref{sec:protocol} the experimental protocol. Section~\ref{sec:impl} describes the implementation
+and the problems we had to solve. Section~\ref{sec:results} reports the results per research question,
+Section~\ref{sec:discussion} discusses them and lists the limitations, and Section~\ref{sec:conclusion}
+concludes.
+
+% -------------------------------------------------------------------------------------
+\section{Background and Related Work}\label{sec:background}
+\subsection{Sentinel-2 spectral bands}
+Sentinel-2 measures reflected light in 13 bands (Table~\ref{tab:bands}). Visible bands show what a human
+would see; the red-edge and near-infrared (NIR) bands are very sensitive to vegetation; the short-wave
+infrared (SWIR) bands respond to moisture in soil and plants; B01, B09 and B10 are mainly used for
+atmospheric correction (aerosols, water vapour, cirrus clouds).
+\begin{table}[ht]
+\centering
+\caption{The 13 Sentinel-2 bands (central wavelength and ground resolution).}
+\label{tab:bands}
+\begin{tabular}{llrrl}
+\toprule
+\textbf{Band} & \textbf{Name} & \textbf{Wavelength (nm)} & \textbf{Resolution (m)} & \textbf{Group} \\
+\midrule
+B01 & Coastal aerosol & 443 & 60 & atmospheric \\
+B02 & Blue & 490 & 10 & visible \\
+B03 & Green & 560 & 10 & visible \\
+B04 & Red & 665 & 10 & visible \\
+B05 & Red edge 1 & 705 & 20 & red edge \\
+B06 & Red edge 2 & 740 & 20 & red edge \\
+B07 & Red edge 3 & 783 & 20 & red edge \\
+B08 & NIR & 842 & 10 & NIR \\
+B8A & Narrow NIR & 865 & 20 & NIR \\
+B09 & Water vapour & 945 & 60 & atmospheric \\
+B10 & Cirrus & 1375 & 60 & atmospheric \\
+B11 & SWIR 1 & 1610 & 20 & SWIR \\
+B12 & SWIR 2 & 2190 & 20 & SWIR \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Key concepts}
+\textbf{Graph convolutional networks (GCNs).} A GCN~\cite{kipf2017gcn} treats data as a graph of nodes and
+edges; each layer updates a node's features from its neighbours'. Vision GNN~\cite{han2022vig} applies this to
+images by treating image regions as nodes. Several remote-sensing scene classifiers combine CNN features with
+GCNs, which motivated our hybrid design.
+
+\textbf{Self-attention.} Multi-head self-attention~\cite{vaswani2017attention} lets every region of an image
+weigh the information from every other region, capturing long-range context.
+
+\textbf{FiLM conditioning.} Feature-wise linear modulation~\cite{perez2018film} scales and shifts a network's
+features with values computed from extra information; we use it to tell the network which bands are present.
+
+\textbf{Calibration.} A model is well calibrated if, among predictions made with 80\% confidence, about 80\%
+are correct. The expected calibration error (ECE) measures the average gap between confidence and accuracy;
+temperature scaling~\cite{guo2017calibration} is a simple post-hoc correction. Selective prediction rejects
+low-confidence predictions; the area under the risk--coverage curve (AURC)~\cite{geifman2017selective}
+measures how well that works (lower is better).
+
+\textbf{Spatial validation.} In ecology and mapping it is well known that randomly splitting spatially
+correlated data overestimates accuracy, and that whole regions should be held out
+instead~\cite{roberts2017cv,ploton2020spatial}. Ekim~\emph{et al.}~\cite{ekim2025shifts} recently re-split
+EuroSAT by longitude for out-of-distribution studies.
+
+\textbf{McNemar's test.} To decide whether two classifiers differ on the same test set, McNemar's
+test~\cite{dietterich1998} compares the numbers of tiles that only one of the two gets right.
+
+\subsection{Related work}
+Helber~\emph{et al.}~\cite{helber2019eurosat} introduced EuroSAT and reported 98.57\% with a fine-tuned
+ResNet-50. Later CNN, attention and transformer models push this to about 99.6\%, and preprocessing alone can
+change results by several points~\cite{corley2024revisiting}. Large pre-trained foundation models such as
+SatMAE~\cite{cong2022satmae}, SpectralGPT~\cite{hong2024spectralgpt}, CROMA~\cite{fuller2023croma},
+SSL4EO-S12~\cite{wang2023ssl4eo} and DOFA~\cite{xiong2024dofa} handle varying band sets, and recent studies
+evaluate arbitrary band combinations~\cite{anyoptical2025,relcon2026} and the calibration of geospatial
+foundation models~\cite{gfmcalib2026}. These models are far too large for edge devices. To our knowledge no
+study combines lightweight models, all 13 bands, spatial splits, missing bands, calibration and a test region
+outside Europe, which is the gap this project addresses.
+
+% -------------------------------------------------------------------------------------
+\section{Datasets}\label{sec:data}
+\subsection{EuroSAT-MS}
+EuroSAT-MS contains \NumTiles{} Sentinel-2 L1C tiles of $64\times64$ pixels at 10\,m with all 13 bands, in ten
+classes: AnnualCrop, Forest, HerbaceousVegetation, Highway, Industrial, Pasture, PermanentCrop, Residential,
+River and SeaLake. While preparing the data we noticed that several public notebooks mislabel the band order.
+We checked it from the data itself: the cirrus band B10, which is close to zero over land, is stored at
+position 10, so the file order is B01--B12 followed by B8A. All our code uses this verified order.
+
+\subsection{Data splits}
+We use three splits (Fig.~\ref{fig:splits}):
+\begin{itemize}
+\item \textbf{Random:} stratified 70/10/20 (\NumTrain{} training, \NumVal{} validation, \NumTest{} test tiles),
+  the usual EuroSAT protocol.
+\item \textbf{Spatial block:} tiles are grouped into 50\,km UTM blocks, and whole blocks are assigned to the test
+  ($\approx$20\%) and validation ($\approx$10\%) sets with stratified group $k$-fold.
+\item \textbf{East hold-out:} the easternmost 20\% of tiles by longitude form the test set.
+\end{itemize}
+In both spatial splits, training tiles closer than 5\,km to any evaluation tile are removed, so that no
+near-duplicate crosses the split. Normalisation statistics and class weights are always computed from the
+training part of the split in use. The split assignment is saved to \texttt{split.json} so that every
+experiment uses exactly the same tiles.
+\begin{figure}[ht]
+\centering
+\genfig{split_maps.png}{0.95\textwidth}
+\caption{Location of training, validation and test tiles in the three splits: (a) random, (b) 50\,km spatial
+blocks, (c) east hold-out.}
+\label{fig:splits}
+\end{figure}
+
+\subsection{Band scenarios}
+To simulate missing bands, a band is ``missing'' at test time when it is replaced by its training mean (zero
+after normalisation). We evaluate the full set; four sensor-like configurations, namely no 60\,m bands (drop
+B01, B09, B10), Landsat-8-like (B01--B04, B8A, B10--B12), RGB+NIR and RGB; two \emph{held-out} configurations
+that are never used as a configuration during training (no red edge, no SWIR), which test whether a model
+has learned to cope with missing bands in general; and $k\in\{1,3,6\}$ randomly chosen missing bands.
+
+\subsection{So2Sat LCZ42}
+To check whether the findings hold beyond EuroSAT we repeat the study on the Sentinel-2 part of So2Sat
+LCZ42~\cite{zhu2020so2sat}: $32\times32$ patches with 10 bands (B02--B08, B8A, B11, B12) from 52 cities,
+labelled with 17 local climate zones (e.g.\ compact high-rise, open low-rise, dense trees, water). We draw a
+stratified sample of \SoNumTrain{} training, \SoNumVal{} validation and \SoNumTest{} test patches from the 42
+training cities (random split) and use all \SoNumTestCity{} patches of the 10 official test cities, which never
+occur in training, as the geographic hold-out (\emph{city hold-out}). Patches are placed in the 13-band layout
+with B01, B09 and B10 permanently missing and are upsampled to $64\times64$, so exactly the same models and
+band scenarios apply.
+
+\subsection{The Bangladesh test set (created in this project)}
+No EuroSAT-compatible test set exists for South Asia, so we built one with Google Earth Engine.
+\begin{itemize}
+\item \textbf{Imagery.} Sentinel-2 L1C (harmonised collection, the same digital-number scale as EuroSAT); a
+  cloud-masked median (cloud probability below 40\%) of dry-season scenes from November 2023 to February 2024,
+  cut into $64\times64$ tiles of 10\,m pixels (UTM zone 46N) in the EuroSAT band order.
+\item \textbf{Labels.} \emph{AnnualCrop}, \emph{Forest} and \emph{Residential} are 640\,m cells in which one
+  ESA WorldCover v200~\cite{zanaga2022worldcover} class (cropland, tree cover including mangroves, built-up)
+  covers at least 70\% of the tile. \emph{PermanentCrop} (tea estates in Sylhet and Moulvibazar),
+  \emph{SeaLake} (Kaptai Lake and the Bay of Bengal) and \emph{Industrial} (export processing zones) come from
+  known locations and are kept only where the WorldCover shares fit the class (e.g.\ at least 95\% water for
+  SeaLake). \emph{River} tiles are 15--60\% water with land around it, because cells that are mostly water lie
+  on the kilometre-wide Padma, Jamuna and Meghna and look like EuroSAT's SeaLake, not its River class.
+\item \textbf{Manual check.} One team member checked tiles by eye on a web page we generated, which showed each
+  true-colour tile with a map link. All 149 River candidates were checked and only the 94 marked correct were
+  kept (22 were wrong, 33 unsure). For the other classes a random sample of 62 tiles was checked: 53 correct,
+  1 wrong (removed), 7 unsure and 1 skipped, i.e.\ 1 of 54 judged tiles was wrong.
+\item \textbf{Clean-up.} Pixels masked as cloud (at most 1\% of a tile) were filled with the median of the valid
+  neighbouring pixels.
+\end{itemize}
+The final set has \BDNumTiles{} tiles (Table~\ref{tab:bdcounts}, Fig.~\ref{fig:bdsamples}).
+HerbaceousVegetation, Highway and Pasture are not included: WorldCover yields almost no pure grassland cells
+in Bangladesh and has no road or pasture class. The set is published on Kaggle under CC BY 4.0
+(Appendix~\ref{app:links}).
+\begin{table}[ht]
+\centering
+\caption{Tiles per class in the Bangladesh test set.}
+\label{tab:bdcounts}
+\begin{tabular}{lrl}
+\toprule
+\textbf{Class} & \textbf{Tiles} & \textbf{Source of the label} \\
+\midrule
+AnnualCrop & 150 & WorldCover cropland $\geq$ 70\% \\
+Forest & 150 & WorldCover tree cover $\geq$ 70\% \\
+River & 94 & 15--60\% water, every tile checked by eye \\
+Residential & 85 & WorldCover built-up $\geq$ 70\% \\
+PermanentCrop & 79 & known tea estates (Sylhet, Moulvibazar) \\
+SeaLake & 76 & Kaptai Lake, Bay of Bengal ($\geq$ 95\% water) \\
+Industrial & 61 & export processing zones \\
+\midrule
+\textbf{Total} & \textbf{\BDNumTiles} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[ht]
+\centering
+\genfig{bangladesh_samples.png}{0.95\textwidth}
+\caption{Example tiles (true colour) from the Bangladesh test set.}
+\label{fig:bdsamples}
+\end{figure}
+
+% -------------------------------------------------------------------------------------
+\section{Models}\label{sec:method}
+\subsection{Baselines}
+We compare five standard CNNs: a small SimpleCNN trained from scratch, and ImageNet-pretrained
+ResNet-18, MobileNetV2~\cite{sandler2018mobilenetv2}, EfficientNet-B0~\cite{tan2019efficientnet} and
+ConvNeXt-Tiny~\cite{liu2022convnext}. Pretrained first layers are adapted from 3 to 13 input bands by averaging
+the RGB filters and rescaling by $3/13$.
+
+\subsection{Graph-attention networks v1 and v2}
+Our hybrid models work as follows. A convolutional stem maps the 13-band input to a $C\times H\times W$ feature
+map ($C=128$), which is pooled to an $8\times8$ grid. The 64 grid cells become graph nodes connected to their
+8 neighbours with a symmetrically normalised adjacency $\hat{A}$. Two graph convolutions
+$H' = \mathrm{LN}(\mathrm{ReLU}(\hat{A}HW))$ are followed by a 4-head self-attention block with a feed-forward
+layer, attention pooling over the nodes and a two-layer classifier.
+\begin{itemize}
+\item \textbf{v1} uses a compact 5-layer stem trained from scratch (\VoneParams{} parameters).
+\item \textbf{v2} uses the first two stages of an ImageNet-pretrained ResNet-18 as stem and adds the
+  global-average stem feature to the pooled graph feature (residual fusion).
+\end{itemize}
+
+\subsection{Our proposed model: v2-SA (spectral-availability aware)}
+v2-SA extends v2 with three additions meant to make it robust to missing bands. Let $m\in\{0,1\}^{13}$ be the
+band-availability mask and $x$ the normalised input with missing bands set to 0.
+\begin{enumerate}
+\item \textbf{Sensor-mixture band dropout} (a training technique). During training each image is, with
+  probability 0.5, given a reduced band set: half of the time one of the four sensor configurations, otherwise
+  $k\sim U\{1,\dots,6\}$ randomly chosen bands are removed.
+\item \textbf{Inverse-dropout rescaling.} $x \leftarrow x\cdot 13/\lVert m\rVert_1$, as in
+  dropout~\cite{srivastava2014dropout}, so the stem sees inputs of constant scale however many bands are present.
+\item \textbf{FiLM mask conditioning.} A two-layer MLP maps $m$ to $(\gamma,\beta)$ and the stem features $F$
+  become $F\odot(1+\gamma)+\beta$, so the network knows which bands it is looking at. The last layer is
+  zero-initialised, so training starts from plain v2.
+\end{enumerate}
+The additions cost about 18k parameters; v2-SA has \PropParams{} parameters in total.
+
+\subsection{Fair comparison baselines}
+If v2-SA is more robust than the baselines, is that because of its architecture or only because it was trained
+with band dropout? To separate the two we also trained:
+\begin{itemize}
+\item \textbf{``+ band dropout'' (+SD)} versions of ResNet-18, MobileNetV2, EfficientNet-B0 and v2, trained with
+  exactly the same band dropout as v2-SA;
+\item \textbf{``+ band dropout + SA'' (+SA)} versions of ResNet-18, MobileNetV2 and EfficientNet-B0, which
+  additionally receive v2-SA's rescaling and FiLM (5--9k extra parameters). This tests whether these two
+  components help other networks too.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\section{Experimental Protocol}\label{sec:protocol}
+\subsection{Training recipe}
+All models use one recipe so that differences come from the models, not the training: AdamW, one warm-up epoch
+followed by cosine decay, class-weighted cross-entropy, random flips and 90$^\circ$ rotations, at most 30
+epochs, and early stopping on validation loss. The learning rate is chosen per model and input size from
+$\{10^{-3},\,3\cdot10^{-4},\,10^{-4}\}$ by validation accuracy. Inputs are the native $64\times64$ tiles or,
+for one comparison in RQ0 only, bilinearly upsampled $224\times224$ tiles. The native 64\,px input is the
+primary setting for all other experiments.
+
+\subsection{Evaluation}
+\begin{itemize}
+\item \textbf{Seeds and statistics.} Every configuration is trained with \NumSeeds{} random seeds and we report
+  mean $\pm$ standard deviation. Differences are tested with McNemar's exact test for each seed; we call a
+  difference significant only if $p<0.05$ in \emph{all} seeds.
+\item \textbf{No test-set decisions.} Learning rates, early stopping and every other choice use validation data
+  only. The test sets were used only for the final numbers.
+\item \textbf{Metrics.} Accuracy and macro-F1; ECE (15 bins), negative log-likelihood, Brier score and AURC,
+  before and after temperature scaling fitted on validation data; cost as parameters, GFLOPs and single-thread
+  CPU latency.
+\item \textbf{Int8 deployment.} Post-training static quantisation~\cite{jacob2018quantization} with PyTorch FX
+  and 20 calibration batches; we report accuracy, model size and CPU speed-up.
+\item \textbf{Explainability.} Grad-CAM, LIME and a band-group importance analysis for the final model.
+\end{itemize}
+
+\subsection{A success criterion fixed in advance}
+For the most important open question, whether v2-SA's rescaling and FiLM help other networks, we wrote down the
+criterion \emph{before} running the experiment: the components help if ``+SA'' is significantly better than
+``+SD'' in all seeds on both held-out configurations (no red edge, no SWIR) for at least two of the three
+networks. Fixing the criterion first prevents us from choosing, after seeing the numbers, whichever comparison
+looks best.
+
+% -------------------------------------------------------------------------------------
+\section{Implementation}\label{sec:impl}
+\subsection{Software and hardware}
+Everything is written in Python with PyTorch, torchvision, scikit-learn, pandas and matplotlib. Training ran on
+free Kaggle GPU sessions; the Bangladesh export used the Google Earth Engine Python API. The whole study, from
+loading the data to writing the tables, figures and numbers of the paper, is one notebook (one version for
+EuroSAT and one for So2Sat). The notebook writes every result number into a \LaTeX{} macro file, so neither the
+paper nor this report contains a single hand-copied number.
+
+\subsection{Problems we had to solve}
+\begin{itemize}
+\item \textbf{Kaggle time limits.} The full EuroSAT study needs more GPU time than one Kaggle session allows. We
+  made the pipeline resumable: every finished run saves its weights and results, the saved runs are attached
+  as a Kaggle dataset to the next session, and the notebook skips everything already done.
+\item \textbf{Band order.} As described in Section~\ref{sec:data}, we found that the EuroSAT band order used in
+  several public notebooks is wrong and verified the correct one from the data.
+\item \textbf{The right So2Sat test set.} The first So2Sat copy we found contained version 3's ``random'' split,
+  in which test patches come from the same cities as training patches. That would have been mislabelled as an
+  unseen-city test, so we switched to version 2 (with separate test cities) and added a check to the code that
+  refuses same-city splits.
+\item \textbf{River labels in Bangladesh.} Automatic labels from WorldCover were unreliable for rivers (about a
+  third of the candidates were wrong or unclear), so we checked every River tile by eye and kept only the
+  correct ones.
+\item \textbf{An int8 bug on So2Sat.} So2Sat patches are $32\times32$; the int8 code did not resize them to the
+  $64\times64$ input the models were trained on, which made the So2Sat int8 numbers meaningless. We found the
+  bug from the implausible numbers and fixed it; the So2Sat int8 table is not used in our results, and the
+  EuroSAT int8 results were not affected.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\section{Results}\label{sec:results}
+\subsection{RQ0: Accuracy and cost on the random split}
+\gentable{tab_main}
+Table~\ref{tab:main} shows the usual random-split results. All models lie within about one point of each
+other. At 64\,px, v2-SA reaches \PropAccLow\% with \PropParams{} parameters, while the best baseline,
+\BestBaselineNameLow, reaches \BestBaselineAccLow\%. The differences are small but real:
+\NumSigBetterThanPropLow{} of the other models are significantly more accurate than v2-SA in all seeds and none
+is significantly less accurate. So v2-SA is not the most accurate model.
+
+\textbf{Upsampling to 224\,px.} A Sentinel-2 pixel covers 10\,m; upsampling a $64\times64$ tile to
+$224\times224$ only interpolates between the same 4{,}096 measurements. Accuracy changes by \ResGainMinPP{} to
++\ResGainMaxPP{} points (Fig.~\ref{fig:cost}); for v2-SA the gain of \PropResGainPP{} points is not significant in
+all seeds and costs \PropResFlopRatio$\times$ the computation (\PropGFLOPsLow{} vs.\ \PropGFLOPsHigh{} GFLOPs).
+Native 64\,px input is therefore the sensible choice for lightweight models.
+\begin{figure}[ht]
+\centering
+\genfig{accuracy_vs_cost.png}{0.8\textwidth}
+\caption{Test accuracy (mean $\pm$ std over seeds) against (a) compute in GFLOPs per image and (b) model size
+in parameters. Circles are 64\,px and squares 224\,px input; a line joins the two sizes of each model.
+v2 and v2-SA have almost the same cost and are shifted slightly sideways so both remain visible.}
+\label{fig:cost}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\genfig{resolution_effect.png}{0.8\textwidth}
+\caption{Effect of upsampling from 64 to 224\,px on test accuracy for each model.}
+\label{fig:res}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\genfig{training_curves_proposed.png}{0.9\textwidth}
+\caption{Training and validation curves of v2-SA: (a) loss and (b) accuracy per epoch.}
+\label{fig:curves}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\genfig{confusion_matrix_proposed.png}{0.7\textwidth}
+\caption{Confusion matrix of v2-SA on the EuroSAT random-split test set.}
+\label{fig:cm}
+\end{figure}
+
+\subsection{RQ1: Unseen locations}
+\gentable{tab_spatial}
+Moving from the random split to unseen locations lowers accuracy by \MeanGapBlock{} points on average for 50\,km
+blocks (up to \MaxGapBlock) and by \MeanGapEast{} points for the east hold-out (up to \MaxGapEast)
+(Table~\ref{tab:spatial}, Fig.~\ref{fig:spatial}). This is several times the spread between models on the random
+split, and every model is affected. The pretrained efficient CNNs hold up best: EfficientNet-B0 reaches
+\EffAccBlock\% (blocks) and \EffAccEast\% (east), MobileNetV2 \MobAccBlock\% and \MobAccEast\%; v2-SA reaches
+\PropAccBlock\% and \PropAccEast\%. Ranking models by random-split accuracy would not have reliably picked the best
+model for new locations. Confidence also degrades: v2-SA's ECE rises from \PropECERandomLow\% to \PropECEBlock\%
+and \PropECEEast\%.
+\begin{figure}[ht]
+\centering
+\genfig{spatial_generalisation.png}{0.9\textwidth}
+\caption{Accuracy on the random split and on the two spatial splits.}
+\label{fig:spatial}
+\end{figure}
+
+\subsection{RQ2: Missing bands and other sensors}
+\gentable{tab_spectral}
+\textbf{Without band dropout, models break.} Models trained on all 13 bands keep only
+\PlainRobustMin--\PlainRobustMax\% accuracy averaged over the band scenarios. With RGB only, ResNet-18 keeps
+\ResNetRGBAcc\% and plain v2 \VtwoRGBAcc\% (Table~\ref{tab:spectral}, Fig.~\ref{fig:spectral}). Such a model is
+unusable outside the exact sensor setup it was trained on.
+
+\textbf{Band dropout fixes it for every architecture.} Averaged over all scenarios, EfficientNet-B0 + band dropout
+keeps \EffSDRobustAcc\%, MobileNetV2 \MobSDRobustAcc\%, ResNet-18 \ResNetSDRobustAcc\% and v2 \VtwoSDRobustAcc\%,
+against \PropRobustAcc\% for v2-SA. The same holds for the two held-out configurations never seen as such in
+training: v2-SA keeps \PropNoRedEdgeAcc\% (no red edge) and \PropNoSwirAcc\% (no SWIR), EfficientNet-B0 + band
+dropout \EffSDNoRedEdgeAcc\% and \EffSDNoSwirAcc\%. The models therefore learn to handle missing bands in general,
+not only a fixed list of sensors. v2-SA is not the most robust model: EfficientNet-B0 + band dropout is
+significantly better in \NumScenEffSDSigBetter{} of the \NumScenarios{} scenarios and never significantly worse.
+
+\textbf{Do rescaling and FiLM help other networks?} By the criterion fixed in advance, no: it held for
+\RecipeNetsWin{} of \RecipeNets{} networks. The effect is not zero, though. Over the \RecipeScenTotal{}
+network--scenario comparisons ``+SA'' is \RecipeMeanDiffPP{} points more accurate on average, significantly better in
+\RecipeScenSigBetter{} of them (all with only RGB or RGB+NIR left) and never significantly worse, and
+\BestRobustName{} is the most robust model of the whole study (\BestRobustAcc\%). Rescaling and FiLM thus add a
+small benefit when most bands are gone, but band dropout provides nearly all of the robustness.
+\begin{figure}[ht]
+\centering
+\genfig{spectral_robustness.png}{\textwidth}
+\caption{Test accuracy when bands are missing at test time. (a) Sensor-like configurations
+(* never used as a configuration in training). (b) $k$ random bands missing.}
+\label{fig:spectral}
+\end{figure}
+
+\subsection{RQ3: Calibration and selective prediction}
+\gentable{tab_calibration}
+On the random split all models are well calibrated (ECE \ECERandomMin--\ECERandomMax\%; v2-SA \PropECE\%, and
+\PropECETS\% after temperature scaling; Table~\ref{tab:calibration}). At unseen locations the ECE grows to
+\ECEShiftMin--\ECEShiftMax\%: the models are wrong more often \emph{and} stay confident when they are. Temperature
+scaling reduces but does not remove this (v2-SA: \PropECEBlock{} $\to$ \PropECETSBlock\% on blocks,
+\PropECEEast{} $\to$ \PropECETSEast\% on the east hold-out), because the validation data used to fit it do not
+show the shift either. The AURC rises from \PropAURCRandom\% on the random split to \PropAURCBlock\% and
+\PropAURCEast\% at unseen locations, so rejecting low-confidence predictions works worst exactly where it is
+needed. EfficientNet-B0 is the best calibrated model under shift (ECE \EffECEBlock\% and \EffECEEast\%).
+\begin{figure}[ht]
+\centering
+\genfig{calibration.png}{\textwidth}
+\caption{(a)--(c) Reliability diagrams of v2-SA on (a) the random split, (b) the 50\,km blocks and (c) the
+east hold-out, before and after temperature scaling. (d) Risk--coverage curves of all models on the random split.}
+\label{fig:calibration}
+\end{figure}
+
+\subsection{Ablation study of v2-SA}
+\gentable{tab_ablation}
+Table~\ref{tab:ablation} and Fig.~\ref{fig:ablation} remove one component of v2-SA at a time. Two components
+matter:
+\begin{itemize}
+\item \textbf{Band dropout} is responsible for almost all of the missing-band robustness: without it v2-SA keeps
+  only \AblNoSDRobust\% (\AblNoSDRobustDelta{} points), although its clean accuracy is slightly higher
+  (\AblNoSDTest\% vs.\ \AblFullTest\%).
+\item \textbf{The pretrained stem}: trained from scratch, v2-SA reaches \AblScratchTest\% clean and
+  \AblScratchRobust\% with missing bands.
+\end{itemize}
+The components that motivated the architecture do not matter: removing the graph convolutions
+(\AblNoGCNTest\%, \AblNoGCNRobust\%) or the self-attention (\AblNoMHSATest\%, \AblNoMHSARobust\%) changes accuracy
+and robustness by about a tenth of a point, as do the alternative graph designs. Removing both (CNN stem only:
+\AblCNNOnlyTest\%, \AblCNNOnlyRobust\%) costs \AblCNNOnlyRobustDelta{} points of robustness. Rescaling and FiLM
+each add a little (\AblNoRescaleRobustDelta{} and \AblNoFiLMRobustDelta{} points when removed).
+\begin{figure}[ht]
+\centering
+\genfig{ablation.png}{0.9\textwidth}
+\caption{Ablation of v2-SA: change in (a) clean validation accuracy and (b) mean test accuracy with bands
+missing, for each removed component.}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{RQ4: Bangladesh}
+\gentable{tab_bangladesh}
+Applied to the \BDNumTiles{} Bangladesh tiles without any retraining, every model fails
+(Table~\ref{tab:bangladesh}): accuracy falls from at least \EuroAccMin\% on EuroSAT to \BDAccMin--\BDAccMax\% across
+all \BDNumModels{} model and input-size combinations (v2-SA at 64\,px: \BDAccProp\%). Restricting the predictions
+to the seven classes that occur in Bangladesh helps little (\BDRestrictedMin--\BDRestrictedMax\%), and the
+differences between models are small compared with the drop.
+
+The confusion matrix (Fig.~\ref{fig:bd}) shows which classes transfer. SeaLake, most River tiles and most
+Residential tiles are recognised. The two crop classes fail almost completely: AnnualCrop tiles are predicted as
+Pasture or Residential, PermanentCrop (tea) as Forest or Residential, and about a third of the Forest tiles are
+labelled Residential. Dry-season cropland in Bangladesh (small rice and vegetable plots, many of them fallow) and
+village landscapes with homestead trees have no close counterpart in Europe. The models are also confidently
+wrong: their ECE is \BDECEMin--\BDECEMax\%, against at most \ECERandomMax\% on the random split.
+\begin{figure}[ht]
+\centering
+\genfig{confusion_matrix_bangladesh.png}{0.7\textwidth}
+\caption{v2-SA (64\,px, seed 0) on the Bangladesh test set without retraining. Rows are true classes;
+HerbaceousVegetation, Highway and Pasture do not occur in the test set.}
+\label{fig:bd}
+\end{figure}
+
+\subsection{RQ4: Int8 edge deployment}
+\gentable{tab_int8}
+After int8 quantisation v2-SA loses \PropIntEightDrop{} points (\PropIntEightAcc\%), takes only
+\PropIntEightMB\,MB and runs \PropIntEightSpeedup$\times$ faster on one CPU thread (Table~\ref{tab:int8}).
+ResNet-18 also quantises well (\ResNetIntEightDrop{} points lost, \ResNetIntEightSpeedup$\times$ faster) but needs
+\ResNetIntEightMB\,MB. With the same simple procedure MobileNetV2 loses \MobIntEightDrop{} points and
+EfficientNet-B0 collapses to \EffIntEightAcc\%. We attribute this to the procedure rather than the architectures:
+depthwise convolutions and EfficientNet's SiLU and squeeze-excitation layers are known to need per-channel or
+quantisation-aware training, which we did not apply.
+
+\subsection{What the model looks at}
+Removing one band group at a time from the final v2-SA model (validation set) costs at most \BandDropVis{} points
+(visible bands); SWIR (\BandDropSWIR), red edge (\BandDropRedEdge), NIR (\BandDropNIR) and the atmospheric bands
+(\BandDropAtm) matter less (Fig.~\ref{fig:bandimp}). These drops are small because band dropout trains the model to
+use the bands redundantly. Grad-CAM (Fig.~\ref{fig:xai}) shows the image regions that drive individual
+predictions.
+\begin{figure}[ht]
+\centering
+\genfig{band_importance.png}{0.8\textwidth}
+\caption{Band importance of v2-SA: validation accuracy lost when (a) a single band or (b) a band group is
+removed.}
+\label{fig:bandimp}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\genfig{gradcam_proposed.png}{0.6\textwidth}
+\caption{Grad-CAM explanations of v2-SA for (a) a correctly classified and (b) a misclassified EuroSAT test
+tile; left the tile in true colour, right the regions that drove the prediction.}
+\label{fig:xai}
+\end{figure}
+
+\subsection{Second dataset: So2Sat LCZ42}
+The So2Sat results (Fig.~\ref{fig:so2sat}, Tables~\ref{tab:so2sat_main}--\ref{tab:so2sat_ablation}) repeat the
+EuroSAT findings on a harder, 17-class task:
+\begin{itemize}
+\item \textbf{Random split.} v2-SA reaches \SoPropAccRandom\% against \SoBestBaselineAcc\% for
+  \SoBestBaselineName{} and is significantly less accurate than every baseline in all seeds.
+\item \textbf{Unseen cities.} Accuracy falls by \SoMeanGapCity{} points on average (up to \SoMaxGapCity), far more
+  than between European regions; v2-SA reaches \SoPropAccCity\%, and its ECE rises from \SoPropECE\% to
+  \SoPropECECity\%.
+\item \textbf{Missing bands.} v2-SA keeps \SoPropRobustAcc\% averaged over the band scenarios, against
+  \SoVtwoRobustAcc\% for v2 and \SoResNetRobustAcc\% for ResNet-18 trained without band dropout. Again band dropout
+  makes the difference, and by our criterion rescaling and FiLM help none of the three networks.
+\item \textbf{Ablation.} As on EuroSAT, band dropout and the pretrained stem matter most, and the graph and
+  attention parts change little (Table~\ref{tab:so2sat_ablation}).
+\end{itemize}
+\begin{figure}[ht]
+\centering
+\genfig{so2sat_summary.png}{\textwidth}
+\caption{So2Sat LCZ42. (a) Accuracy on the training cities (random split) and on the 10 unseen test
+cities. (b) Mean accuracy with bands missing, without band dropout, with band dropout, and with band
+dropout plus rescaling and FiLM (``+ SA''; for v2 this is v2-SA). Error bars: standard deviation over seeds.}
+\label{fig:so2sat}
+\end{figure}
+\gentable{so2sat_tab_main}
+\gentable{so2sat_tab_spatial}
+\gentable{so2sat_tab_spectral}
+\gentable{so2sat_tab_ablation}
+
+% -------------------------------------------------------------------------------------
+\section{Discussion and Limitations}\label{sec:discussion}
+\subsection{Discussion}
+\textbf{Random-split accuracy does not select reliable models.} On the EuroSAT random split all models lie within
+about one point. Moving to unseen locations costs 2--6 points, removing bands from a model trained on all of them
+costs far more, and moving to Bangladesh costs about half of the accuracy. Whether a model is fit for use is
+decided by these shifts, which the standard protocol does not measure.
+
+\textbf{Robustness comes from the training recipe, not the architecture.} Sensor-mixture band dropout made every
+network robust to missing bands. Our own architectural ideas (graph convolutions and self-attention) added nothing
+measurable in a controlled comparison, even though such hybrid models are common in the EuroSAT literature. This
+is a negative result for our design, but a useful one for practitioners: an existing efficient CNN trained with
+band dropout is a strong, simple default. v2-SA's remaining advantage is its small size after int8 quantisation.
+
+\textbf{Models for Bangladesh need data from Bangladesh.} Every Europe-trained model falls below 50\% on our
+Bangladesh set and stays confident while doing so. Spatial splits within Europe understate this shift by an order
+of magnitude, so a small, hand-checked test set from the target region is essential before such a model is used.
+
+\subsection{Limitations}
+\begin{itemize}
+\item Missing bands are simulated by mean imputation on Sentinel-2 data, not real Landsat imagery, which also
+  differs in spatial resolution and radiometry.
+\item The Bangladesh labels were checked by one person, fully for River and on a sample for the other classes,
+  so we cannot report inter-annotator agreement, and some label errors may remain. Three EuroSAT classes are
+  absent.
+\item The Bangladesh tiles are dry-season median composites while EuroSAT tiles are single scenes, and their NIR
+  and SWIR bands are on average about a quarter darker than EuroSAT's; part of the transfer gap may therefore be
+  radiometric rather than due to the landscape.
+\item The int8 study uses one post-training procedure, and three seeds give limited power for differences of a
+  few tenths of a point.
+\item So2Sat is used through a subsample of its training cities (\SoNumTrain{} training patches), not its full
+  training set, because of the GPU time available.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\section{Conclusion and Future Work}\label{sec:conclusion}
+We built a reproducible pipeline that evaluates lightweight land-cover classifiers far beyond the usual random
+split, on two datasets and a new Bangladesh test set. The main findings are:
+\begin{enumerate}
+\item At unseen locations accuracy drops by \MeanGapEast--\MeanGapBlock{} points on EuroSAT and \SoMeanGapCity{}
+  points on So2Sat, and confidence becomes unreliable.
+\item Models trained on all bands fall to \PlainRobustMin--\PlainRobustMax\% when bands are missing; sensor-mixture
+  band dropout fixes this for every architecture.
+\item The graph and attention components of our proposed v2-SA did not improve accuracy or robustness over
+  pretrained efficient CNNs; its advantage is a \PropIntEightMB\,MB int8 model.
+\item Every Europe-trained model falls to \BDAccMin--\BDAccMax\% on Bangladesh while remaining confident, with crops
+  failing most.
+\end{enumerate}
+\textbf{Future work.} The natural next steps are (i) fine-tuning on a small labelled set from Bangladesh and
+measuring how many local tiles are needed; (ii) testing on real Landsat-8 and PlanetScope images instead of
+simulated band loss; (iii) quantisation-aware training for the efficient CNNs; and (iv) a larger Bangladesh test
+set, labelled by several people and covering more seasons and the missing classes.
+
+% -------------------------------------------------------------------------------------
+\appendix
+\section{Code, Data and Reproducibility}\label{app:links}
+\begin{itemize}
+\item EuroSAT pipeline (Kaggle notebook):\\
+  \url{https://www.kaggle.com/code/redoanmozumder/land-cover-eurosat-finale}
+\item So2Sat LCZ42 pipeline (Kaggle notebook):\\
+  \url{https://www.kaggle.com/code/nadimsrabon6/so2sat-finale}
+\item Bangladesh Sentinel-2 test set (CC BY 4.0):\\
+  \url{https://www.kaggle.com/datasets/redoanmozumder/bangladesh-s2-test}
+\end{itemize}
+To reproduce the study, run the notebook on a Kaggle GPU. With the saved-runs dataset attached it reuses the
+trained models; to train everything from scratch, set \texttt{ALLOW\_FRESH\_START = True} in the first code cell.
+The fixed-seed splits are written to \texttt{split.json}, and every table, figure and number in this report and
+in the accompanying paper is generated by the notebook.
+
+\section{Project Files}
+\begin{tabular}{>{\ttfamily\small}l p{7cm}}
+\toprule
+\textrm{\textbf{File / folder}} & \textbf{Content} \\
+\midrule
+EuroSAT\_paper\_pipeline.ipynb & complete EuroSAT pipeline \\
+So2Sat\_paper\_pipeline.ipynb & the same pipeline in So2Sat mode \\
+paper/ & conference paper (\LaTeX{} source and PDF) \\
+report/ & this report \\
+kaggle\_output2/, kaggle\_output\_so2sat/ & result files (CSV, figures) of the final runs \\
+bangladesh\_s2/ & Bangladesh test set with metadata and review results \\
+tools/ & Earth Engine export, tile-review page, extra paper numbers \\
+\bottomrule
+\end{tabular}
+
+\bibliographystyle{ieeetr}
+\bibliography{../paper/refs}
+
+\end{document}

@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{So2Sat LCZ42: Ablation of v2-SA (64px, 3 seeds).}
+\label{tab:so2sat_ablation}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Variant} & \textbf{Val acc.} & \textbf{Test acc.} & \textbf{Missing-band acc.} & \textbf{$\Delta$ val} & \textbf{$\Delta$ missing} \\
+\midrule
+\textbf{full} & \textbf{80.24 $\pm$ 0.71} & \textbf{81.61 $\pm$ 0.44} & \textbf{77.26 $\pm$ 0.10} & \textbf{0.00} & \textbf{0.00} \\
+no\_gcn & 79.97 $\pm$ 0.81 & 81.28 $\pm$ 0.06 & 76.19 $\pm$ 0.42 & -0.28 & -1.07 \\
+no\_mhsa & 79.24 $\pm$ 0.07 & 80.22 $\pm$ 0.03 & 75.92 $\pm$ 0.42 & -1.00 & -1.34 \\
+mean\_pooling & 80.43 $\pm$ 0.34 & 81.32 $\pm$ 0.22 & 77.00 $\pm$ 0.19 & 0.19 & -0.26 \\
+no\_residual\_fusion & 79.98 $\pm$ 0.37 & 81.50 $\pm$ 0.77 & 77.16 $\pm$ 0.33 & -0.27 & -0.10 \\
+scratch\_stem & 75.87 $\pm$ 0.44 & 77.20 $\pm$ 0.31 & 70.10 $\pm$ 0.39 & -4.38 & -7.16 \\
+cnn\_only & 79.43 $\pm$ 0.39 & 80.36 $\pm$ 0.09 & 75.36 $\pm$ 0.17 & -0.81 & -1.90 \\
+graph\_4\_neighbour & 79.94 $\pm$ 0.30 & 81.47 $\pm$ 0.63 & 77.15 $\pm$ 0.20 & -0.30 & -0.11 \\
+graph\_learned & 80.31 $\pm$ 0.51 & 81.41 $\pm$ 0.43 & 77.22 $\pm$ 0.16 & 0.07 & -0.04 \\
+grid\_4x4 & 79.82 $\pm$ 0.82 & 81.53 $\pm$ 0.74 & 76.87 $\pm$ 0.51 & -0.42 & -0.39 \\
+no\_film & 79.74 $\pm$ 0.36 & 81.34 $\pm$ 0.26 & 76.41 $\pm$ 0.17 & -0.50 & -0.85 \\
+no\_rescale & 80.86 $\pm$ 0.23 & 82.76 $\pm$ 0.48 & 76.80 $\pm$ 0.25 & 0.61 & -0.45 \\
+no\_band\_dropout & 85.97 $\pm$ 0.22 & 86.83 $\pm$ 0.28 & 34.64 $\pm$ 1.02 & 5.72 & -42.62 \\
+strong\_augmentation & 80.37 $\pm$ 1.05 & 81.35 $\pm$ 0.48 & 77.24 $\pm$ 0.05 & 0.12 & -0.02 \\
+\bottomrule
+\end{tabular}}
+\end{table}

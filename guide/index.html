@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Land-Cover Project Guide</title>
+<meta name="claude:search" content="A plain-language guide to a satellite land-cover classification research project, written for readers with little or no coding experience. It explains the data, the models, how the code notebook is organised, how it was run on Kaggle and how the results became the paper, with route-map style diagrams, figures, a question-and-answer section and a glossary. Similar to a field manual or study guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm study guide for teammates and examiners, plain words, no jargon left unexplained
+   IDEA a field survey map: the project is a route with stations, the legend explains the symbols
+   PICTURE the route map of the whole study (data, splits, training, testing, paper) across the first screen
+   COLOUR land #fbfbf2 ground, sea #bfe3ee bands, ink #13242e, contour brown #a8551b, route magenta #d6127e
+   TYPE Overpass 800 for headings, Overpass 400 for text
+   LAYOUT title strip, full-width route map, then sections each with text beside its drawing; stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e4eef2);--sea:light-dark(#bfe3ee,#123544);--sea2:light-dark(#e3f2f7,#10293a);--brown:light-dark(#a8551b,#e0955c);--mag:light-dark(#d6127e,#ff5fb0);--line:light-dark(#c9cfc6,#2c4552);--soft:light-dark(#4a5a63,#a9bcc5);--panel:light-dark(#ffffff,#122631)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-top:.2em}
+h3{font-size:20px;margin-top:1.4em}
+p{margin:0 0 1em;max-width:70ch}
+a{color:var(--mag)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--sea)}
+.lead{font-size:19px;max-width:62ch}
+.meta{color:var(--soft);font-size:15px;margin-top:6px}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:15px;padding:8px 12px;border:1px solid var(--line);border-radius:20px;min-height:40px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--mag);color:var(--mag);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.map{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;margin-top:22px}
+.scrollx{overflow-x:auto}
+.scrollx svg{min-width:720px}
+svg{display:block;width:100%;height:auto;color:var(--ink)}
+svg text{font-family:Overpass,system-ui,sans-serif;fill:currentColor}
+figure{margin:18px 0}
+figcaption{font-size:15px;color:var(--soft);margin-top:8px;max-width:70ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.alt{background:var(--sea2)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.card h3{margin-top:0}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:10px}
+.key{display:flex;gap:12px;align-items:flex-start}
+.dot{flex:none;width:30px;height:30px;border-radius:50%;background:var(--mag);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+code{font-family:Consolas,Menlo,monospace;font-size:.92em;background:var(--sea2);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.track{height:18px;background:var(--sea2);border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--brown)}
+.fill.m{background:var(--mag)}
+.val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 46px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+summary:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+details p{margin:10px 0 0}
+dl{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:8px 20px;margin:0}
+dt{font-weight:800}
+dd{margin:0}
+img{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff}
+.note{font-size:15px;color:var(--soft)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.bar{grid-template-columns:minmax(0,1fr) 4.2em}.bar .track{grid-column:1/-1;grid-row:2}dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:8px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l)": ";font-weight:800}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<h1>How our land-cover project works, explained without code</h1>
+<p class="lead">We teach computer models to recognise what is on the ground (fields, forests, rivers, towns) in satellite photos, and then test whether they can still be trusted when the photos come from new places, when some colour channels are missing, and when the photos come from Bangladesh instead of Europe.</p>
+<p class="meta">A guide to the CSE477 project and paper for readers with little or no programming experience. Read it from top to bottom once; later, use the section links.</p>
+<div class="map scrollx">
+<svg viewBox="0 0 1180 300" role="img" aria-label="Route map of the study: five stations from the satellite data, through the splits, training and testing, to the paper.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path id="route" d="M95 150 C 230 70, 300 230, 355 150 S 520 70, 590 150 S 760 230, 830 150 S 1000 70, 1085 150" fill="none" stroke="var(--mag)" stroke-width="7" stroke-linecap="round"/>
+<circle id="token" r="9" fill="var(--brown)"><animateMotion id="ride" dur="9s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+<g font-size="15">
+<g transform="translate(95 150)"><circle r="40" fill="var(--sea)" stroke="currentColor" stroke-width="2"/><text y="6" text-anchor="middle" font-weight="800" font-size="20">1</text><text y="70" text-anchor="middle" font-weight="800">Satellite tiles</text><text y="90" text-anchor="middle">EuroSAT, So2Sat,</text><text y="108" text-anchor="middle">Bangladesh</text></g>
+<g transform="translate(355 150)"><circle r="40" fill="var(--sea)" stroke="currentColor" stroke-width="2"/><text y="6" text-anchor="middle" font-weight="800" font-size="20">2</text><text y="-58" text-anchor="middle" font-weight="800">Split the tiles</text><text y="-76" text-anchor="middle">train / check / test</text></g>
+<g transform="translate(590 150)"><circle r="40" fill="var(--sea)" stroke="currentColor" stroke-width="2"/><text y="6" text-anchor="middle" font-weight="800" font-size="20">3</text><text y="70" text-anchor="middle" font-weight="800">Train 8 models</text><text y="90" text-anchor="middle">3 times each</text><text y="108" text-anchor="middle">(3 seeds)</text></g>
+<g transform="translate(830 150)"><circle r="40" fill="var(--sea)" stroke="currentColor" stroke-width="2"/><text y="6" text-anchor="middle" font-weight="800" font-size="20">4</text><text y="-58" text-anchor="middle" font-weight="800">Stress tests</text><text y="-76" text-anchor="middle">new places, missing bands</text></g>
+<g transform="translate(1085 150)"><circle r="40" fill="var(--brown)" stroke="currentColor" stroke-width="2"/><text y="6" text-anchor="middle" font-weight="800" font-size="20" style="fill:#fff">5</text><text y="70" text-anchor="middle" font-weight="800">Paper and report</text><text y="90" text-anchor="middle">tables and numbers</text><text y="108" text-anchor="middle">written by the code</text></g>
+</g>
+</svg>
+</div>
+<p class="note">The whole project is one route. Every section of this guide is one stop on it.</p>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#idea">The idea</a><a href="#basics">Basic ideas</a><a href="#data">The data</a><a href="#models">The models</a><a href="#code">How the code works</a><a href="#kaggle">How we ran it</a><a href="#paper">From results to paper</a><a href="#found">What we found</a><a href="#faq">Questions</a><a href="#words">Glossary</a>
+</nav>
+
+<section class="band" id="idea">
+<div class="wrap two">
+<div>
+<h2>The idea: high accuracy on a benchmark is not the same as being trustworthy</h2>
+<p>EuroSAT is a famous collection of 27,000 small satellite pictures from Europe, each labelled with what it shows. Many papers report about 99% accuracy on it, so the benchmark is basically "solved".</p>
+<p>But that number is measured in an easy way. The test pictures are taken from the same places as the training pictures, every picture always has all 13 colour channels, and every picture is from Europe. In real use none of that is guaranteed.</p>
+<p>So instead of trying to win by another 0.1%, we asked: <strong>what happens when these easy conditions are taken away?</strong> That is why the paper is called "Beyond the Random Split".</p>
+</div>
+<div class="card">
+<h3>The five research questions</h3>
+<div class="legend" style="grid-template-columns:minmax(0,1fr)">
+<div class="key"><span class="dot">0</span><div><strong>Accuracy and cost.</strong> How good and how heavy is each model in the usual test?</div></div>
+<div class="key"><span class="dot">1</span><div><strong>New places.</strong> How much worse is it on areas it never saw?</div></div>
+<div class="key"><span class="dot">2</span><div><strong>Missing bands.</strong> What if some colour channels are missing, as with other satellites?</div></div>
+<div class="key"><span class="dot">3</span><div><strong>Confidence.</strong> When a model says "90% sure", is it right 90% of the time?</div></div>
+<div class="key"><span class="dot">4</span><div><strong>Bangladesh and small devices.</strong> Does it work on our own country's images, and after being shrunk for a phone?</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="basics">
+<div class="wrap">
+<h2>Basic ideas you need first</h2>
+<div class="two">
+<div>
+<h3>A tile and its 13 bands</h3>
+<p>A <strong>tile</strong> is a small square cut from a satellite photo: 64 × 64 pixels, where each pixel covers 10 m × 10 m of ground, so one tile shows about 640 m × 640 m.</p>
+<p>A normal camera records 3 colours (red, green, blue). The Sentinel-2 satellite records <strong>13 bands</strong>: the 3 visible colours plus infrared light our eyes cannot see. Plants reflect a lot of near-infrared light, water absorbs it, and wet soil looks different from dry soil in short-wave infrared. That extra information is why 13 bands are useful.</p>
+<p>So for the computer, one tile is a stack of 13 grids of numbers, one grid per band.</p>
+</div>
+<figure>
+<svg viewBox="0 0 520 300" role="img" aria-label="A tile drawn as a stack of 13 band layers, grouped into visible, red edge, near-infrared, short-wave infrared and atmospheric bands.">
+<g font-size="14">
+<g fill="none" stroke="currentColor" stroke-width="1.4">
+<path d="M60 230 l120 -40 l120 40 l-120 40z" fill="var(--sea)"/>
+</g>
+<path d="M60 214 l120 -40 l120 40 l-120 40z" fill="#b5d99c" stroke="currentColor" stroke-width="1.2"/>
+<path d="M60 198 l120 -40 l120 40 l-120 40z" fill="#9cc6e0" stroke="currentColor" stroke-width="1.2"/>
+<path d="M60 182 l120 -40 l120 40 l-120 40z" fill="#e8c27a" stroke="currentColor" stroke-width="1.2"/>
+<path d="M60 166 l120 -40 l120 40 l-120 40z" fill="#d98c6a" stroke="currentColor" stroke-width="1.2"/>
+<path d="M60 150 l120 -40 l120 40 l-120 40z" fill="#c76b8f" stroke="currentColor" stroke-width="1.2"/>
+<path d="M60 134 l120 -40 l120 40 l-120 40z" fill="#8a7bc9" stroke="currentColor" stroke-width="1.2"/>
+<path d="M60 118 l120 -40 l120 40 l-120 40z" fill="#5e8fd6" stroke="currentColor" stroke-width="1.2"/>
+<path d="M60 102 l120 -40 l120 40 l-120 40z" fill="#58b36a" stroke="currentColor" stroke-width="1.2"/>
+<path d="M60 86 l120 -40 l120 40 l-120 40z" fill="#e05b4f" stroke="currentColor" stroke-width="1.2"/>
+<line x1="320" y1="100" x2="360" y2="100" stroke="currentColor"/><text x="368" y="105">visible: blue, green, red</text>
+<line x1="320" y1="145" x2="360" y2="145" stroke="currentColor"/><text x="368" y="150">red edge and near-infrared</text>
+<line x1="320" y1="190" x2="360" y2="190" stroke="currentColor"/><text x="368" y="195">short-wave infrared</text>
+<line x1="320" y1="232" x2="360" y2="232" stroke="currentColor"/><text x="368" y="237">atmospheric bands</text>
+<text x="180" y="292" text-anchor="middle" font-weight="800">one tile = 13 stacked grids of 64 × 64 numbers</text>
+</g>
+</svg>
+<figcaption>Each layer is one band. The models read all 13 layers at once.</figcaption>
+</figure>
+</div>
+
+<div class="two">
+<div>
+<h3>Training, checking and testing</h3>
+<p>A model learns from examples, like a student. We divide the tiles into three piles:</p>
+<ul>
+<li><strong>Training set</strong>: the textbook. The model studies these tiles and their correct labels.</li>
+<li><strong>Validation set</strong>: practice exams. We use them to choose settings and to decide when to stop training.</li>
+<li><strong>Test set</strong>: the final exam. Never seen during training and never used to make any choice. Only the final numbers come from it.</li>
+</ul>
+<p>Using the test set to make choices would be cheating, so our code never does that.</p>
+<h3>Why the usual "random split" is too easy</h3>
+<p>In a <strong>random split</strong>, tiles are shuffled and dealt into the piles. But neighbouring tiles look almost the same, so the final exam contains near-copies of the textbook pages. In a <strong>spatial split</strong> we hold out whole regions, and we also remove training tiles closer than 5 km to any test tile. Now the exam really is about new places.</p>
+</div>
+<figure>
+<svg viewBox="0 0 520 290" role="img" aria-label="Two maps of the same area. Left, random split: test tiles are scattered between training tiles. Right, spatial split: a whole block of tiles is held out for testing, with a buffer around it.">
+<g font-size="14">
+<text x="125" y="22" text-anchor="middle" font-weight="800">Random split</text>
+<text x="395" y="22" text-anchor="middle" font-weight="800">Spatial split</text>
+<g id="gridL"></g><g id="gridR"></g>
+<rect x="20" y="262" width="16" height="16" fill="var(--sea)" stroke="currentColor"/><text x="42" y="275">training tile</text>
+<rect x="160" y="262" width="16" height="16" fill="var(--mag)"/><text x="182" y="275">test tile</text>
+<rect x="290" y="262" width="16" height="16" fill="none" stroke="currentColor" stroke-dasharray="3 2"/><text x="312" y="275">removed (5 km buffer)</text>
+</g>
+</svg>
+<figcaption>Left: test tiles sit right next to training tiles, so the test is easy. Right: a whole region is kept apart, with a gap around it.</figcaption>
+</figure>
+</div>
+
+<div class="two">
+<div>
+<h3>Missing bands</h3>
+<p>Sometimes a band is not available: it is lost to clouds or saturation, it is thrown away because it is low resolution, or the picture comes from another satellite (Landsat-8 has fewer bands, some sensors only have red, green, blue and near-infrared). We simulate this by replacing a band with its average value, so it carries no information, and see what the model does.</p>
+<h3>Confidence (calibration)</h3>
+<p>Each model also says how sure it is. A model is <strong>well calibrated</strong> if, when it says 90%, it is right about 90% of the time. We measure the gap with a number called <strong>ECE</strong> (expected calibration error): 0% is perfect, larger is worse.</p>
+</div>
+<div>
+<h3>Seeds and significance tests</h3>
+<p>Training involves randomness (the starting values and the order of examples). The <strong>seed</strong> fixes that randomness so a run can be repeated exactly. We train every model with <strong>3 seeds</strong> (0, 1 and 2) and report the average and the spread, written as "98.20 ± 0.07".</p>
+<p>To decide whether one model is really better than another, we use <strong>McNemar's test</strong>. It looks only at the test tiles where the two models disagree. We call a difference "significant" only if the test says so for <em>all three</em> seeds.</p>
+<h3>Why so careful?</h3>
+<p>On the random split all models are within about 1 percentage point of each other. With differences that small, luck can decide the ranking. Repeating with seeds and testing significance stops us from reading luck as skill.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="data">
+<div class="wrap">
+<h2>The data: two public datasets and one we built</h2>
+<div class="table scrollx">
+<table class="stack">
+<thead><tr><th>Dataset</th><th>What it is</th><th class="n">Tiles</th><th>Classes</th><th>How we used it</th></tr></thead>
+<tbody>
+<tr><td data-l="Dataset"><strong>EuroSAT-MS</strong></td><td data-l="What it is">Sentinel-2 tiles from 34 European countries, all 13 bands, 64 × 64 px</td><td class="n" data-l="Tiles">27,000</td><td data-l="Classes">10 (AnnualCrop, Forest, HerbaceousVegetation, Highway, Industrial, Pasture, PermanentCrop, Residential, River, SeaLake)</td><td data-l="How we used it">Main dataset. Random split 70/10/20 (18,900 / 2,700 / 5,400), plus two spatial splits: 50 km blocks, and the easternmost 20% held out</td></tr>
+<tr><td data-l="Dataset"><strong>So2Sat LCZ42</strong></td><td data-l="What it is">Sentinel-2 patches from 52 cities worldwide, 10 bands, 32 × 32 px</td><td class="n" data-l="Tiles">54,188 used</td><td data-l="Classes">17 "local climate zones" (e.g. compact high-rise, open low-rise, dense trees, water)</td><td data-l="How we used it">Second dataset to check our findings are not EuroSAT quirks. 21,000 / 3,000 / 6,000 from the 42 training cities, and 24,188 patches from 10 cities never used in training</td></tr>
+<tr><td data-l="Dataset"><strong>Bangladesh (ours)</strong></td><td data-l="What it is">Sentinel-2 tiles from Bangladesh in the EuroSAT format, Nov 2023 to Feb 2024</td><td class="n" data-l="Tiles">695</td><td data-l="Classes">7 of EuroSAT's 10 (no HerbaceousVegetation, Highway, Pasture)</td><td data-l="How we used it">Test only. Models trained on Europe are tried on Bangladesh without any retraining</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="two" style="margin-top:28px">
+<div>
+<h3>One surprise while preparing EuroSAT</h3>
+<p>Several public notebooks list EuroSAT's bands in the wrong order. We checked the order from the data itself: the cirrus band (B10) is nearly zero over land, and in the files it sits at position 10. So the true order is B01 to B12 followed by B8A, and all our code uses that.</p>
+<h3>How the Bangladesh set was built</h3>
+<ol class="steps">
+<li><strong>Get the images.</strong> A Python script (<code>tools/bangladesh_gee_export.py</code>) asked Google Earth Engine for cloud-free dry-season Sentinel-2 images of Bangladesh and cut them into 64 × 64 tiles in EuroSAT's band order.</li>
+<li><strong>Give each tile a first label.</strong> Crops, forest and towns came from the ESA WorldCover land map: a tile was kept only if one class covered at least 70% of it. Tea estates, lakes, the sea and export processing zones came from known locations.</li>
+<li><strong>Check by eye.</strong> A script built a web page showing each tile in true colour with a map link. One team member checked all 149 River candidates (94 kept) and a random sample of the other classes (1 wrong out of 54 judged).</li>
+<li><strong>Clean up and publish.</strong> Small cloud gaps were filled from neighbouring pixels, and the set was published on Kaggle.</li>
+</ol>
+</div>
+<figure>
+<img src="img/bangladesh_samples.png" alt="Grid of example true-colour tiles from the Bangladesh test set." loading="lazy">
+<figcaption>Example tiles from our Bangladesh test set (true colour).</figcaption>
+</figure>
+</div>
+<figure>
+<img src="img/split_maps.png" alt="Three maps of Europe showing training, validation and test tiles for the random split, the spatial-block split and the east hold-out split." loading="lazy">
+<figcaption>Where the training, validation and test tiles lie in each EuroSAT split: (a) random, (b) 50 km blocks, (c) east hold-out. In (a) test tiles are mixed in; in (b) and (c) whole regions are held out.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band alt" id="models">
+<div class="wrap">
+<h2>The models: 8 base models, plus fair-comparison versions</h2>
+<p>A <strong>model</strong> is a program with millions of adjustable numbers (parameters). Training adjusts them until the model's answers match the labels. A <strong>CNN</strong> (convolutional neural network) does this by sliding small pattern detectors over the image: early layers find edges and colours, later layers find shapes and textures. <strong>Pretrained</strong> means the model has already learned general image patterns on millions of ordinary photos (ImageNet) before we teach it satellite tiles.</p>
+<div class="scrollx">
+<table>
+<thead><tr><th>#</th><th>Model</th><th>Type</th><th class="n">Parameters</th><th>In plain words</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>SimpleCNN</td><td>small CNN, from scratch</td><td class="n">0.15 M</td><td>a tiny CNN that learns everything from our data</td></tr>
+<tr><td>2</td><td>ResNet-18</td><td>pretrained CNN</td><td class="n">11.2 M</td><td>a classic, reliable image model</td></tr>
+<tr><td>3</td><td>MobileNetV2</td><td>pretrained CNN</td><td class="n">2.2 M</td><td>designed to run on phones</td></tr>
+<tr><td>4</td><td>EfficientNet-B0</td><td>pretrained CNN</td><td class="n">4.0 M</td><td>designed for the best accuracy per unit of compute</td></tr>
+<tr><td>5</td><td>ConvNeXt-Tiny</td><td>pretrained CNN</td><td class="n">27.8 M</td><td>a modern, larger CNN</td></tr>
+<tr><td>6</td><td>v1 (ours)</td><td>CNN + graph + attention</td><td class="n">0.33 M</td><td>our hybrid with a small stem trained from scratch</td></tr>
+<tr><td>7</td><td>v2 (ours)</td><td>CNN + graph + attention</td><td class="n">0.90 M</td><td>our hybrid with a pretrained ResNet-18 stem</td></tr>
+<tr><td>8</td><td>v2-SA (ours, proposed)</td><td>v2 + missing-band parts</td><td class="n">0.92 M</td><td>v2 made aware of which bands are present</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note" style="margin-top:10px">Extra versions for the missing-band tests: four models retrained with band dropout ("+ band dropout": ResNet-18, MobileNetV2, EfficientNet-B0, v2) and three with band dropout plus v2-SA's rescaling and FiLM ("+ SA": ResNet-18, MobileNetV2, EfficientNet-B0).</p>
+
+<h3>How our proposed model v2-SA works</h3>
+<figure class="map scrollx">
+<svg viewBox="0 0 1180 300" role="img" aria-label="v2-SA pipeline: the tile is rescaled, passed through a pretrained stem, adjusted by FiLM using the band mask, turned into a grid of 64 nodes, processed by graph convolution and attention, and classified.">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="14" text-anchor="middle">
+<g id="boxes"></g>
+</g>
+</svg>
+<figcaption>Pink boxes handle missing bands; blue boxes are the graph and attention parts. Our tests later showed the pink parts (especially band dropout during training) matter, and the blue parts add almost nothing.</figcaption>
+</figure>
+<div class="legend">
+<div class="card"><h3>Band dropout (training trick)</h3><p>During training, half of the images are shown with some bands hidden, as if they came from another satellite. Like a student practising with some pages of the textbook torn out, the model learns not to depend on any single band.</p></div>
+<div class="card"><h3>Rescaling</h3><p>When bands are missing, the total input signal is weaker. Rescaling multiplies the input by 13 divided by the number of bands present, so the model always sees inputs of the same overall strength.</p></div>
+<div class="card"><h3>FiLM (telling the model what is missing)</h3><p>A small extra network reads a list of which bands are present (the "band mask") and adjusts the model's internal features accordingly. It is like telling the student which pages are missing.</p></div>
+<div class="card"><h3>Graph and attention</h3><p>The image is cut into an 8 × 8 grid. Each of the 64 cells is a "node" linked to its neighbours. Graph convolution lets each cell share information with its neighbours; attention lets every cell look at every other cell.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="code">
+<div class="wrap">
+<h2>How the code works: one notebook, 24 sections, run from top to bottom</h2>
+<div class="two">
+<div>
+<p>All the work is in one <strong>Jupyter notebook</strong> (<code>EuroSAT_paper_pipeline.ipynb</code>). A notebook is a document made of cells: some cells are text, some are Python code. Pressing "Run All" runs every code cell in order, top to bottom. Each section prepares something the next section needs.</p>
+<p>The So2Sat notebook is the same code with one setting changed (<code>DATASET = "so2sat"</code>).</p>
+<p>The program is written in <strong>Python</strong> and uses these libraries (ready-made toolkits):</p>
+<ul>
+<li><strong>PyTorch</strong> and <strong>torchvision</strong>: build and train the models, download pretrained weights</li>
+<li><strong>NumPy</strong> and <strong>pandas</strong>: handle numbers and tables</li>
+<li><strong>scikit-learn</strong>: splits, scores and some statistics</li>
+<li><strong>matplotlib</strong>: draw the figures</li>
+<li><strong>rasterio</strong> and <strong>h5py</strong>: read the satellite image files</li>
+</ul>
+</div>
+<div class="card">
+<h3>The settings at the top (section 1)</h3>
+<p>Most behaviour is controlled by a few lines you can change without touching the rest:</p>
+<dl>
+<dt><code>DATASET</code></dt><dd>"eurosat" or "so2sat"</dd>
+<dt><code>SEEDS</code></dt><dd>[0, 1, 2]: how many times each model is trained</dd>
+<dt><code>MODELS</code></dt><dd>which models to train</dd>
+<dt><code>EPOCHS</code>, <code>PATIENCE</code></dt><dd>at most 30 passes over the data; stop early after 7 passes without improvement</dd>
+<dt><code>RUN_…</code> switches</dt><dd>turn whole experiments on or off (spatial, ablation, int8, Bangladesh, explainability)</dd>
+<dt><code>TIME_BUDGET_HOURS</code></dt><dd>9.5: stop starting new training before Kaggle's 12-hour limit</dd>
+<dt><code>ALLOW_FRESH_START</code></dt><dd>False: a safety switch so a run without saved results does not start all over by accident</dd>
+</dl>
+</div>
+</div>
+
+<h3>What each section does</h3>
+<div class="scrollx">
+<table class="stack">
+<thead><tr><th>Sections</th><th>What happens, in plain words</th></tr></thead>
+<tbody>
+<tr><td data-l="Sections">1</td><td data-l="What happens">Load the libraries and read the settings above.</td></tr>
+<tr><td data-l="Sections">2 – 3</td><td data-l="What happens">Find every tile file and load all tiles into memory as one big array of numbers.</td></tr>
+<tr><td data-l="Sections">4</td><td data-l="What happens">Read each tile's location and make the three splits (random, 50 km blocks, east hold-out), with the 5 km buffer. Save them to <code>split.json</code> so every run uses exactly the same tiles.</td></tr>
+<tr><td data-l="Sections">5</td><td data-l="What happens">Verify the band order and compute the average and spread of each band from the training tiles only (used to scale the inputs).</td></tr>
+<tr><td data-l="Sections">6</td><td data-l="What happens">Prepare how tiles are fed to the models: random flips and rotations for training, and the list of band scenarios (RGB only, Landsat-like and so on).</td></tr>
+<tr><td data-l="Sections">7</td><td data-l="What happens">Define all models: the five standard CNNs, v1, v2, v2-SA and the "+ band dropout" and "+ SA" versions.</td></tr>
+<tr><td data-l="Sections">8 – 9</td><td data-l="What happens">The training recipe used for every model, and the choice of learning rate (how big each learning step is) from three options, judged on validation tiles.</td></tr>
+<tr><td data-l="Sections">10</td><td data-l="What happens">The experiment runner: trains every model with every seed, in priority order, saves each finished run, and skips runs that are already saved.</td></tr>
+<tr><td data-l="Sections">11 – 15</td><td data-l="What happens">Measure size and speed, build the main results table, the accuracy-versus-cost figure, McNemar tests, and the confusion matrix and training curves of v2-SA.</td></tr>
+<tr><td data-l="Sections">16</td><td data-l="What happens">Ablation: retrain v2-SA with one part removed at a time to see which parts matter.</td></tr>
+<tr><td data-l="Sections">17 – 19</td><td data-l="What happens">The stress tests: missing bands (RQ2), new places (RQ1), and confidence (RQ3).</td></tr>
+<tr><td data-l="Sections">20 – 21</td><td data-l="What happens">Shrink models to 8-bit numbers for small devices (int8), and test on the Bangladesh tiles.</td></tr>
+<tr><td data-l="Sections">22</td><td data-l="What happens">Explainability: which bands matter most, and Grad-CAM and LIME pictures of where the model looks.</td></tr>
+<tr><td data-l="Sections">23 – 24</td><td data-l="What happens">Write every table and number for the paper as LaTeX files, and list all output files.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>What one training run looks like</h3>
+<ol class="steps">
+<li>Build the model; if pretrained, load its ImageNet weights and widen its first layer from 3 to 13 input bands.</li>
+<li>For each epoch (one pass over all training tiles): show tiles in small batches of 64, compare the model's answers with the labels, and nudge the parameters to reduce the error. The optimiser that does the nudging is called AdamW.</li>
+<li>After each epoch, score the model on the validation tiles. Keep the best version so far.</li>
+<li>Stop after 30 epochs, or earlier if validation has not improved for 7 epochs (early stopping).</li>
+<li>Score the best version on the test tiles and save the model weights and all results to a <code>.json</code> file.</li>
+</ol>
+</div>
+</section>
+
+<section class="band alt" id="kaggle">
+<div class="wrap two">
+<div>
+<h2>How we ran it on Kaggle</h2>
+<p>Training 8 models × 3 seeds × several experiments needs a strong graphics card (GPU). Kaggle lends one for free, but each session stops after 12 hours, and the EuroSAT study needed several sessions. So the notebook can <strong>resume</strong>: each finished run is saved, and the next session loads them and continues where it stopped.</p>
+<ol class="steps">
+<li>Upload the notebook to Kaggle and attach the data (EuroSAT, the Bangladesh set).</li>
+<li>Turn on the GPU and internet (internet is needed to download pretrained weights).</li>
+<li>Click <strong>Save Version → Save &amp; Run All</strong>. Kaggle runs every cell in the background.</li>
+<li>When it finishes, save the Output as a Kaggle dataset ("New Dataset", later "New Version").</li>
+<li>Attach that dataset to the next session and run again. Finished runs are skipped. Repeat until section 10 prints "All scheduled training runs are finished".</li>
+</ol>
+<p>The So2Sat notebook ran separately on a second Kaggle account and took about 7 hours in one session.</p>
+</div>
+<figure>
+<svg viewBox="0 0 520 330" role="img" aria-label="Resume loop: session 1 trains some runs and saves them as a dataset; session 2 loads that dataset, skips finished runs, trains more and saves a new version; this repeats until all runs are done.">
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="14" text-anchor="middle">
+<rect x="20" y="30" width="200" height="70" rx="6" fill="var(--panel)" stroke="currentColor"/><text x="120" y="60" font-weight="800">Kaggle session</text><text x="120" y="80">trains up to 9.5 h</text>
+<rect x="300" y="30" width="200" height="70" rx="6" fill="var(--sea)" stroke="currentColor"/><text x="400" y="60" font-weight="800">Saved runs</text><text x="400" y="80">Kaggle dataset</text>
+<rect x="160" y="210" width="200" height="70" rx="6" fill="var(--panel)" stroke="currentColor"/><text x="260" y="240" font-weight="800">Next session</text><text x="260" y="260">skips finished runs</text>
+<line x1="220" y1="65" x2="296" y2="65" stroke="currentColor" stroke-width="2" marker-end="url(#ar3)"/><text x="258" y="55">saves</text>
+<path d="M400 100 C 400 170, 380 230, 364 240" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#ar3)"/><text x="442" y="170">attached</text>
+<path d="M160 245 C 90 230, 90 150, 110 104" fill="none" stroke="var(--mag)" stroke-width="2.5" marker-end="url(#ar3)"/><text x="62" y="180" style="fill:var(--mag)">repeat</text>
+<text x="260" y="314" font-size="13">until every run is done, then all tables are built</text>
+</g>
+</svg>
+<figcaption>The resume loop. Because every run is saved as soon as it ends, a session that stops early loses at most the run in progress.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band" id="paper">
+<div class="wrap two">
+<div>
+<h2>From results to the paper, with no number typed by hand</h2>
+<p>Copying numbers by hand from results into a paper causes mistakes. So section 23 of the notebook writes each number as a small LaTeX command. For example, it writes a file <code>numbers.tex</code> containing a line that defines <code>\PropAccRandom</code> as "98.20 ± 0.07". The paper text then says <code>\PropAccRandom</code>, and when the paper is built the real number appears.</p>
+<p>The tables (for example <code>tab_main.tex</code>) and figures (<code>.png</code> files) are written the same way. A small extra script, <code>tools/paper_extra_numbers.py</code>, computes a few more numbers from the saved result tables.</p>
+<p>The paper itself is <code>paper/main.tex</code>, written in <strong>LaTeX</strong>, a typesetting language used for scientific papers. A LaTeX program (MiKTeX on a PC, or the Overleaf website) turns it into <code>main.pdf</code>. If the experiments are rerun, the PDF updates itself after the next build.</p>
+</div>
+<figure>
+<svg viewBox="0 0 520 320" role="img" aria-label="Flow from the notebook to the PDF: the notebook writes numbers, tables and figures; the paper source includes them; LaTeX builds the PDF.">
+<defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="14" text-anchor="middle">
+<rect x="160" y="16" width="200" height="54" rx="6" fill="var(--sea)" stroke="currentColor"/><text x="260" y="48" font-weight="800">Notebook (section 23)</text>
+<rect x="16" y="120" width="150" height="54" rx="6" fill="var(--panel)" stroke="currentColor"/><text x="91" y="144">numbers.tex</text><text x="91" y="162" font-size="12">each result as a command</text>
+<rect x="185" y="120" width="150" height="54" rx="6" fill="var(--panel)" stroke="currentColor"/><text x="260" y="144">tab_*.tex</text><text x="260" y="162" font-size="12">ready-made tables</text>
+<rect x="354" y="120" width="150" height="54" rx="6" fill="var(--panel)" stroke="currentColor"/><text x="429" y="144">*.png</text><text x="429" y="162" font-size="12">figures</text>
+<rect x="160" y="222" width="200" height="40" rx="6" fill="var(--panel)" stroke="currentColor"/><text x="260" y="247" font-weight="800">main.tex (the paper)</text>
+<rect x="190" y="282" width="140" height="34" rx="6" fill="var(--brown)" stroke="currentColor"/><text x="260" y="304" font-weight="800" style="fill:#fff">main.pdf</text>
+<line x1="220" y1="70" x2="105" y2="116" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar4)"/>
+<line x1="260" y1="70" x2="260" y2="116" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar4)"/>
+<line x1="300" y1="70" x2="415" y2="116" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar4)"/>
+<line x1="105" y1="174" x2="215" y2="219" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar4)"/>
+<line x1="260" y1="174" x2="260" y2="219" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar4)"/>
+<line x1="415" y1="174" x2="305" y2="219" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar4)"/>
+<line x1="260" y1="262" x2="260" y2="279" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar4)"/>
+</g>
+</svg>
+<figcaption>Every number in the paper comes from the code, so the paper and the results cannot disagree.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band alt" id="found">
+<div class="wrap">
+<h2>What we found, in five sentences</h2>
+<div class="two">
+<div>
+<ol class="steps">
+<li><strong>On the easy test, everyone looks the same.</strong> All models score about 98–99% on EuroSAT's random split. Our v2-SA gets 98.20%; the best (MobileNetV2) gets 98.94%.</li>
+<li><strong>New places cost accuracy.</strong> On held-out regions of Europe accuracy drops by about 4 points on average (3.70–4.25), and on So2Sat's unseen cities by about 24 points, and models become over-confident.</li>
+<li><strong>Missing bands break normal models, and band dropout fixes it.</strong> Models trained on all bands keep only 56.5–88.3% on average when bands are missing. Trained with band dropout, every model keeps 97.0–98.0%.</li>
+<li><strong>Our graph and attention parts did not help.</strong> Removing them changes almost nothing. v2-SA's real strengths are its pretrained stem, band dropout, and its small size (1.2 MB after shrinking to 8-bit numbers, losing only 0.19 points).</li>
+<li><strong>Europe-trained models fail in Bangladesh.</strong> Every model falls to 41.1–49.3% accuracy while staying confident. Crops fail most: Bangladeshi paddy fields and tea estates look nothing like European fields.</li>
+</ol>
+</div>
+<div>
+<h3>Average accuracy when bands are missing (EuroSAT)</h3>
+<div class="bars" role="img" aria-label="Bar chart: plain v2 74.0 percent, ResNet-18 82.2, v2 with band dropout 97.1, v2-SA 97.4, MobileNetV2 with band dropout and SA 98.4.">
+<div class="bar"><span>v2, all bands only</span><div class="track"><div class="fill" style="width:74.02%"></div></div><span class="val">74.0%</span></div>
+<div class="bar"><span>ResNet-18, all bands only</span><div class="track"><div class="fill" style="width:82.22%"></div></div><span class="val">82.2%</span></div>
+<div class="bar"><span>v2 + band dropout</span><div class="track"><div class="fill m" style="width:97.07%"></div></div><span class="val">97.1%</span></div>
+<div class="bar"><span>v2-SA (ours)</span><div class="track"><div class="fill m" style="width:97.35%"></div></div><span class="val">97.4%</span></div>
+<div class="bar"><span>MobileNetV2 + band dropout + SA</span><div class="track"><div class="fill m" style="width:98.35%"></div></div><span class="val">98.4%</span></div>
+</div>
+<p class="note">Pink: trained with band dropout. Averages over all missing-band scenarios, 3 seeds.</p>
+</div>
+</div>
+<div class="two" style="margin-top:20px">
+<figure>
+<img src="img/spectral_robustness.png" alt="Bar and line charts of test accuracy for every model under each missing-band scenario." loading="lazy">
+<figcaption>Accuracy when bands are missing. (a) Sensor-like scenarios. (b) 1 to 6 random bands missing. Models without band dropout drop steeply.</figcaption>
+</figure>
+<figure>
+<img src="img/confusion_matrix_bangladesh.png" alt="Confusion matrix of v2-SA on the Bangladesh test set." loading="lazy">
+<figcaption>v2-SA on Bangladesh. Rows are the true class, columns what the model said. Lakes and rivers are mostly right; crops are mostly wrong.</figcaption>
+</figure>
+</div>
+<figure>
+<img src="img/spatial_generalisation.png" alt="Grouped bar chart of each model's accuracy on the random split and the two spatial splits." loading="lazy" style="max-width:820px">
+<figcaption>Every model loses accuracy when the test region is new (random split versus the two spatial splits).</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band" id="faq">
+<div class="wrap">
+<h2>Questions you may be asked, with short answers</h2>
+<div class="two">
+<div>
+<details><summary>Why did you not just report accuracy like other papers?</summary><p>Because on EuroSAT everyone already gets about 99%, and that number hides the problems a real user meets: new places, missing bands, unreliable confidence and other countries.</p></details>
+<details><summary>Why a 5 km buffer in the spatial split?</summary><p>Tiles right next to each other look almost identical. Removing training tiles within 5 km of a test tile makes sure the test really measures new places, not near-copies.</p></details>
+<details><summary>Why three seeds?</summary><p>Results change a little from run to run. With differences of a few tenths of a point between models, repeating three times shows whether a difference is real or luck.</p></details>
+<details><summary>What does McNemar's test do?</summary><p>It compares two models on the same test tiles, looking only at tiles where one model is right and the other is wrong. If the split is very uneven, the better model is really better.</p></details>
+<details><summary>Why does band dropout work?</summary><p>If a model always sees all 13 bands, it learns to rely on a few of them. Hiding random bands during training forces it to spread its knowledge, so losing a band at test time hurts much less.</p></details>
+<details><summary>What does FiLM do?</summary><p>It reads which bands are present and scales and shifts the model's internal features to match, like adjusting a recipe when an ingredient is missing.</p></details>
+</div>
+<div>
+<details><summary>Your own model was not the best. Is that a failure?</summary><p>No. The study is about reliability, and we report honestly that the graph and attention parts did not help. The useful findings are the evaluation method, that band dropout is what gives robustness, and the Bangladesh test set.</p></details>
+<details><summary>How reliable are the Bangladesh labels?</summary><p>Labels came from the WorldCover map and known locations, and were checked by one person: every River tile, and a sample of the others (1 wrong out of 54 judged). Some errors may remain; the paper says so.</p></details>
+<details><summary>Why are Bangladesh results so low?</summary><p>The models never saw South Asian landscapes. Small paddy plots, many fallow in the dry season, and villages with homestead trees have no close match in Europe. The images are also seasonal composites and slightly darker in infrared, which may explain part of the gap.</p></details>
+<details><summary>What is int8 quantisation?</summary><p>Storing the model's numbers with 8 bits instead of 32. v2-SA became about 3 times smaller (3.5 MB to 1.2 MB) and 1.39 times faster on one processor core, losing only 0.19 points of accuracy.</p></details>
+<details><summary>Why 64 × 64 pixels and not 224?</summary><p>That is the tile's real size. Enlarging it to 224 only interpolates the same measurements; it gained at most about half a point and cost about 11 times more computation.</p></details>
+<details><summary>Was AI used?</summary><p>Yes. AI tools helped write code, produce tables and figures, and draft text, as stated in the paper's acknowledgment. The authors are responsible for checking everything and must be able to explain it, which is what this guide is for.</p></details>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Glossary</h2>
+<dl>
+<dt>Accuracy</dt><dd>Share of test tiles the model labels correctly.</dd>
+<dt>Ablation</dt><dd>Removing one part of a model at a time to see how much that part matters.</dd>
+<dt>Band</dt><dd>One colour channel recorded by the satellite; Sentinel-2 has 13.</dd>
+<dt>Batch</dt><dd>A small group of tiles (64 here) processed together in one training step.</dd>
+<dt>Calibration / ECE</dt><dd>How well the model's confidence matches how often it is right; ECE is the average gap.</dd>
+<dt>CNN</dt><dd>Convolutional neural network: an image model that slides small pattern detectors over the picture.</dd>
+<dt>Epoch</dt><dd>One full pass over all training tiles.</dd>
+<dt>Early stopping</dt><dd>Stopping training when validation results stop improving, to avoid memorising the training tiles.</dd>
+<dt>Graph convolution (GCN)</dt><dd>A layer where each image region updates itself from its neighbouring regions.</dd>
+<dt>Kaggle</dt><dd>A website that runs notebooks on free GPUs and hosts datasets.</dd>
+<dt>Learning rate</dt><dd>How big a step the model takes each time it adjusts its parameters.</dd>
+<dt>Macro (LaTeX)</dt><dd>A named placeholder such as <code>\PropAccRandom</code> that the code fills with a real number.</dd>
+<dt>Parameters</dt><dd>The adjustable numbers inside a model; more parameters usually means a bigger, slower model.</dd>
+<dt>Pretrained</dt><dd>Already trained on millions of ordinary photos (ImageNet) before training on our tiles.</dd>
+<dt>Seed</dt><dd>A number that fixes the randomness of a run so it can be repeated exactly.</dd>
+<dt>Self-attention</dt><dd>A layer where every image region can look at every other region.</dd>
+<dt>Sentinel-2</dt><dd>The European Space Agency's satellites that took all our images.</dd>
+<dt>Split</dt><dd>How tiles are divided into training, validation and test sets.</dd>
+<dt>Validation set</dt><dd>Tiles used for choices during training; never used for final results.</dd>
+</dl>
+<p class="note" style="margin-top:20px">All numbers on this page are from the project's final results (EuroSAT at 64 px, 3 seeds), the same ones used in the paper.</p>
+</div>
+</section>
+
+<script>
+{
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const a=document.getElementById("ride");if(a)a.remove();
+  const t=document.getElementById("token");if(t)t.setAttribute("transform","translate(1085 150)");
+}
+const grid=(g,ox,spatial)=>{
+  let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;let h="";
+  for(let y=0;y<8;y++)for(let x=0;x<9;x++){
+    const px=ox+x*25,py=40+y*25;
+    let fill="var(--sea)",stroke="currentColor",dash="";
+    if(spatial){
+      const inT=x>=5&&x<=7&&y>=2&&y<=5;const near=!inT&&x>=4&&x<=8&&y>=1&&y<=6;
+      if(inT)fill="var(--mag)";else if(near){fill="none";dash=' stroke-dasharray="3 2"';}
+    }else if(r()<0.22)fill="var(--mag)";
+    h+=`<rect x="${px}" y="${py}" width="21" height="21" fill="${fill}" stroke="${stroke}" stroke-width="0.8"${dash}/>`;
+  }
+  g.innerHTML=h;
+};
+grid(document.getElementById("gridL"),12,false);
+grid(document.getElementById("gridR"),282,true);
+const parts=[
+  ["13-band tile","64 × 64","var(--panel)"],
+  ["Rescale","× 13 / bands present","pink"],
+  ["Pretrained stem","ResNet-18 layers","var(--panel)"],
+  ["FiLM","adjust by band mask","pink"],
+  ["8 × 8 grid","64 nodes","blue"],
+  ["Graph conv.","neighbours share","blue"],
+  ["Attention","all cells look","blue"],
+  ["Classifier","10 classes","var(--panel)"]
+];
+const col={pink:"light-dark(#fbd3e6,#5a1f3d)",blue:"light-dark(#cfe3fb,#1d3a5c)"};
+let b="",w=120,gap=24,x0=14,y=110;
+parts.forEach((p,i)=>{
+  const x=x0+i*(w+gap);const f=col[p[2]]||p[2];
+  b+=`<rect x="${x}" y="${y}" width="${w}" height="80" rx="6" style="fill:${f}" stroke="currentColor" stroke-width="1.4"/>`;
+  b+=`<text x="${x+w/2}" y="${y+35}" font-weight="800">${p[0]}</text><text x="${x+w/2}" y="${y+56}" font-size="12">${p[1]}</text>`;
+  if(i<parts.length-1)b+=`<line x1="${x+w}" y1="${y+40}" x2="${x+w+gap-3}" y2="${y+40}" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar2)"/>`;
+});
+const fx=x0+3*(w+gap);
+b+=`<rect x="${fx}" y="230" width="${w}" height="54" rx="6" style="fill:${col.pink}" stroke="currentColor" stroke-width="1.4"/><text x="${fx+w/2}" y="254" font-weight="800">Band mask</text><text x="${fx+w/2}" y="272" font-size="12">which bands exist</text>`;
+b+=`<line x1="${fx+w/2}" y1="230" x2="${fx+w/2}" y2="${y+83}" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar2)"/>`;
+b+=`<text x="${x0+w/2}" y="${y-36}" font-size="13" font-weight="800">training only:</text><text x="${x0+w/2}" y="${y-18}" font-size="13">band dropout hides bands</text>`;
+document.getElementById("boxes").innerHTML=b;
+}
+</script>
+</body>
+</html>
